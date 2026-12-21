@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#060b12" />
+<meta name="description" content="Futbol Karyera: 16 yoshdan dunyo yulduzigacha. 3D futbol karyera o'yini." />
+<link rel="manifest" href="/manifest.webmanifest" />
+<link rel="icon" type="image/png" href="/icon-192.png" />
+<link rel="apple-touch-icon" href="/icon-192.png" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Karyera" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<script>
+/* O'yin vaqti: pauza paytida taymerlar, animatsiya va soat to'xtaydi */
+(function(){var W=window,st0=W.setTimeout.bind(W),ct0=W.clearTimeout.bind(W),si0=W.setInterval.bind(W),raf0=W.requestAnimationFrame.bind(W),caf0=W.cancelAnimationFrame.bind(W),pn=performance.now.bind(performance);
+var off=0,pa=0,m=new Map(),id=1e6,q=new Map(),rid=1e6,live=new Map();
+performance.now=function(){return(pa||pn())-off};
+function arm(k,o){o.s=pn();o.h=st0(function(){m.delete(k);o.f.apply(W,o.a)},o.d)}
+W.setTimeout=function(f,d){if(typeof f!=="function")return st0(f,d);var k=++id,o={f:f,d:+d||0,a:[].slice.call(arguments,2)};m.set(k,o);if(!pa)arm(k,o);return k};
+W.clearTimeout=function(k){var o=m.get(k);if(o){ct0(o.h);m.delete(k)}else ct0(k)};
+W.setInterval=function(f,d){var a=[].slice.call(arguments,2);return si0(function(){if(!pa)f.apply(W,a)},d)};
+W.requestAnimationFrame=function(f){var k=++rid;if(pa){q.set(k,f);return k}live.set(k,raf0(function(){live.delete(k);if(pa)q.set(k,f);else f(performance.now())}));return k};
+W.cancelAnimationFrame=function(k){q.delete(k);if(live.has(k)){caf0(live.get(k));live.delete(k)}};
+W.__raw={st:st0,raf:raf0};
+W.__pause=function(){if(pa)return;pa=pn();m.forEach(function(o){ct0(o.h);o.d=Math.max(0,o.d-(pa-o.s))});document.documentElement.classList.add("paused")};
+W.__resume=function(){if(!pa)return;off+=pn()-pa;pa=0;m.forEach(function(o,k){arm(k,o)});var c=Array.from(q.values());q.clear();c.forEach(function(f){W.requestAnimationFrame(f)});document.documentElement.classList.remove("paused")};
+W.__isPaused=function(){return!!pa};
+try{W.__cfg=JSON.parse(localStorage.getItem("fk-cfg"))||{}}catch(e){W.__cfg={}}})();
+</script>
+<title>Futbol Karyera</title>
+<link rel="stylesheet" href="/src/style.css" />
+<link rel="stylesheet" href="/src/extra.css" />
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div id="hud" hidden>
+  <div id="sb">
+    <div class="sb-team"><span id="sbA"></span></div>
+    <div class="sb-score"><b id="sbS1">0</b><i>:</i><b id="sbS2">0</b></div>
+    <div class="sb-team r"><span id="sbB"></span></div>
+    <div class="sb-min"><span id="sbMin">0'</span></div>
+  </div>
+  <div id="hudCoinsWrap" class="chip gold"><span class="coin-ic"></span><b id="hudCoins">0</b></div>
+  <div id="momTag"></div>
+  <div id="banner"></div>
+  <div id="comm"></div>
+  <div id="hintBar"><div id="hint"></div></div>
+  <div id="powerWrap"><div id="power"></div><div id="sweet"></div></div>
+</div>
+
+<div id="top">
+  <div class="brand"><span class="logo-ball"></span><b>FUTBOL</b><i>KARYERA</i></div>
+  <div class="top-r">
+    <button class="chip gold" data-act="shop" aria-label="Do'kon"><span class="coin-ic"></span><b class="coin-val">0</b><span class="plus">+</span></button>
+    <button class="iconbtn" id="muteBtn" aria-label="Tovush"></button>
+  </div>
+</div>
+
+<div id="ui"></div>
+<div id="modal" hidden></div>
+<div id="toasts"></div>
+<div id="fx"></div>
+
+<div id="rotate"><div><div class="ph"></div><h2>Telefonni gorizontal buring</h2><p>O'yin yotiq holatda ishlaydi</p></div></div>
+<script type="module" src="/src/main.js"></script>
+<script type="module" src="/src/lvl.js"></script>
+<script type="module" src="/src/x2.js"></script>
+<script type="module" src="/src/pro.js"></script>
+</body>
+</html>

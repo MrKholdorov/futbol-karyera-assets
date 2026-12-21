@@ -1,0 +1,101 @@
+// Motion capture player animation. Clips: mocap.cs.cmu.edu (NSF EIA-0196217).
+import*as T from"three";
+const NB=13,B=["hips","torso","head","armL","foreL","armR","foreR","legL","shinL","legR","shinR","footL","footR"];
+const PI=Math.PI,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=x=>{x=cl(x);return x*x*(3-2*x)},lerp=(a,b,t)=>a+(b-a)*t;
+const Y=new T.Vector3(0,1,0),DN=new T.Vector3(0,-1,0);
+let C=null,D=null;
+export const ready=fetch("/hero/mocap.bin").then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>{const n=new DataView(b).getUint32(0,true);C=JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,n))).c;D=new Int16Array(b,4+n);return true}).catch(()=>false);
+class Pose{constructor(){this.q=[];for(let i=0;i<NB;i++)this.q.push(new T.Quaternion);this.p=new T.Vector3}
+copy(o){for(let i=0;i<NB;i++)this.q[i].copy(o.q[i]);this.p.copy(o.p);return this}
+mix(o,t){if(t<=0)return this;for(let i=0;i<NB;i++)this.q[i].slerp(o.q[i],t);this.p.lerp(o.p,t);return this}}
+const qa=new T.Quaternion,qb=new T.Quaternion,qc=new T.Quaternion,ea=new T.Euler,va=new T.Vector3,vb=new T.Vector3,vc=new T.Vector3;
+const S55=55,HP=new T.Vector3(0,-.165,-.015);
+function samp(name,t,out,ph){const c=C[name];let f=ph!==undefined?((ph%1)+1)%1*c.n:t*c.fps;let i,j,a;
+if(c.l){f=((f%c.n)+c.n)%c.n;i=Math.floor(f);a=f-i;j=(i+1)%c.n}else{f=cl(f,0,c.n-1);i=Math.min(c.n-2,Math.floor(f));a=f-i;j=i+1}
+const x=c.o+i*S55,y=c.o+j*S55;for(let k=0;k<NB;k++){const u=x+k*4,v=y+k*4;qa.set(D[u],D[u+1],D[u+2],D[u+3]).normalize();qb.set(D[v],D[v+1],D[v+2],D[v+3]).normalize();out.q[k].copy(qa).slerp(qb,a)}
+out.p.set(lerp(D[x+52],D[y+52],a)/4e3,lerp(D[x+53],D[y+53],a)/4e3,lerp(D[x+54],D[y+54],a)/4e3);return out}
+const dur=n=>C[n].n/C[n].fps;
+const P1=new Pose,P2=new Pose,P3=new Pose;
+// read the pose the game code built by hand, folding root tilt into the hips
+function read(a,out){for(let i=0;i<NB;i++){const b=a[B[i]];b?out.q[i].copy(b.quaternion):out.q[i].identity()}
+out.p.set(0,a.hips.position.y,0);const r=a.root.rotation;if(r.x||r.z){qc.setFromEuler(ea.set(r.x,r.y,r.z));qb.setFromAxisAngle(Y,-r.y);qc.premultiply(qb);out.q[0].premultiply(qc);out.p.applyQuaternion(qc)}return out}
+const GAIT=["walk","jog","run","sprint"];
+function gait(s,v,dt,out){const c=GAIT.map(n=>C[n]);let i=0;while(i<2&&v>c[i+1].v)i++;const w=cl((v-c[i].v)/(c[i+1].v-c[i].v));const vv=lerp(c[i].v,c[i+1].v,w),d=lerp(dur(GAIT[i]),dur(GAIT[i+1]),w);
+s.ph+=dt/d*cl(v/vv,.55,1.75);samp(GAIT[i],0,out,s.ph);if(w>.01){samp(GAIT[i+1],0,P3,s.ph);out.mix(P3,w)}return out}
+const e=(q,x,y=0,z=0)=>q.setFromEuler(ea.set(x,y,z));
+// goalkeeper dive. pr 0..1 take-off to full stretch, af = seconds after the reach
+function dive(a,s,d,out){const{pr,af,dir,th,hy0,hx,hy,tgt}=d;samp("gk",0,out);const load=Math.sin(PI*cl(pr/.38)),go=ss((pr-.18)/.82);
+let ang=lerp(.12*load,th,go),y=lerp(out.p.y-.16*load,hy,Math.sin(go*PI/2)),x=lerp(0,hx,go);
+if(af>0){const fall=y-3.6*af*af-.5*af,gr=.2;const k=cl((y-Math.max(gr,fall))/Math.max(.05,y-gr));y=Math.max(gr,fall);if(y<=gr+.001&&!s.lt)s.lt=af;ang=lerp(ang,Math.max(th,1.5),k);x+=dir*.42*(1-Math.exp(-4*af))*(th>.5?1:0);if(th<=.5){y=Math.max(.8,hy-2.5*af*af);ang=lerp(d.th,0,ss(af*3))}}
+out.p.set(x,y,.0);const k=ss(go*1.3);const tilt=e(new T.Quaternion,.06*go,dir*.25*go,-dir*ang);
+out.q[0].slerp(tilt,k);out.q[1].slerp(e(qa,.05,0,-dir*.18*go),k);out.q[2].slerp(e(qa,-.12,dir*.2,dir*.25*go),k);
+const nr=dir>0?[9,10,12]:[7,8,11],fr=dir>0?[7,8,11]:[9,10,12],f=af>0?ss(af*2.5):0;
+out.q[nr[0]].slerp(e(qa,lerp(-.12,-.55,f),0,dir*.1),k);out.q[nr[1]].slerp(e(qa,lerp(.25,.95,f)),k);out.q[nr[2]].slerp(e(qa,.7),k);
+out.q[fr[0]].slerp(e(qa,lerp(-.85,-.6,f),0,-dir*.22),k);out.q[fr[1]].slerp(e(qa,lerp(1.25,1.05,f)),k);out.q[fr[2]].slerp(e(qa,.5),k);
+// both hands to the ball
+if(tgt){const w=ss((pr-.1)/.5),hug=d.hug?ss((af-.25)*3):0;for(const m of[-1,1]){const A=m<0?3:5;va.set(tgt.x+m*.09,tgt.y+(m*dir>0?-.03:.07),tgt.z);// in root space, metres of the rig
+vb.set(m*.215,.5,0).applyQuaternion(out.q[1]).applyQuaternion(out.q[0]).add(out.p);va.sub(vb);const L=va.length();qc.copy(out.q[0]).multiply(out.q[1]).invert();va.normalize().applyQuaternion(qc);qa.setFromUnitVectors(DN,va);const bend=Math.acos(cl(L/.62,.35,1));qa.multiply(e(qb,bend*.9));out.q[A].slerp(qa,w);out.q[A+1].slerp(e(qb,-bend*1.9-.06),w);
+if(hug>0){out.q[A].slerp(e(qb,-.95,0,m*-.22),hug);out.q[A+1].slerp(e(qb,-1.75,0,-m*.35),hug)}}}
+return out}
+const hand=(a,m,o)=>o.set(0,-.33,0).applyMatrix4((m<0?a.foreL:a.foreR).matrixWorld);
+const KM=["k3","k6","k11"];
+const seqKick=.36;// seconds of wind-up before contact in passing play
+function key(a,st,s,isK,i){const m=a.mode;if(m==="celebrate")return"c:"+(a.celeb||"hop");return m}
+function target(a,st,s,dt,v,isK,i,out){const m=a.mode;read(a,out);s.kick&&m!=="kick"&&m!=="run"&&st.mode!=="replay"&&(s.kick=null);
+if(s.kick)return samp(s.kick.n,s.kick.t,out),out.p.x=out.p.z=0,out;
+switch(m){
+case"run":return v<.35?samp("idle",s.t+i*1.7,out):gait(s,v,dt,out);
+case"airplane":{P2.copy(out);v<.35?samp("idle",s.t,out):gait(s,v,dt,out);const w=ss(s.mt*3);for(const k of[3,4,5,6])out.q[k].slerp(P2.q[k],w);return out}
+case"idle":if(v>.35)return gait(s,v,dt,out);return samp(i%3===1?"idle2":"idle",s.t*(.92+i%5*.04)+i*1.7,out);
+case"ready":{if(isK){samp("gk",s.t,out);for(const k of[-1,1]){const A=k<0?3:5;out.q[A].slerp(e(qa,-.5,0,k*.62),.75);out.q[A+1].slerp(e(qa,-.75),.7)}}else if(v>1.2)return gait(s,v,dt,out);else samp("ready",s.t+i*.9,out);
+const vv=cl(s.vs/1.2,-1,1);if(Math.abs(vv)>.08){s.sp=(s.sp||0)+dt*1.9;const q=Math.sin(s.sp*2*PI),am=Math.abs(vv);out.q[7].premultiply(e(qa,-.16*am*Math.max(0,q),0,-.16*am*q));out.q[9].premultiply(e(qa,-.16*am*Math.max(0,-q),0,.16*am*q));out.q[8].multiply(e(qa,.35*am*Math.max(0,q)));out.q[10].multiply(e(qa,.35*am*Math.max(0,-q)))}return out}
+case"kick":{const c=C[KM[i%3]];const t=c.k-seqKick+s.mt;samp(KM[i%3],t,out);out.p.x=out.p.z=0;return out}
+case"celebrate":{const t=s.mt,c=a.celeb||"hop";if(a===st.actors.shooter||c!=="hop"){
+if(c==="flip"){const L=dur("flip");if(t<L-.05){samp("flip",t,out);out.p.z*=.35;out.p.x*=.35;return out}samp("flip",L,P3);const zx=P3.p.z*.35;samp("yes",(t-L)%6<3?(t-L)%6+.35:6.35-(t-L)%6,out);P3.mix(out,ss((t-L+.05)/.35));out.copy(P3);out.p.z=zx+out.p.z*0;return out}
+if(c==="siu"){const L=dur("spin");if(t<L-.42){samp("spin",t,out);out.p.x*=.3;out.p.z*=.3;return out}const u=t-L+.42,w=ss(u*6);samp("spin",t,out);e(P2.q[0],0);P2.copy(out);e(P2.q[0],-.05);e(P2.q[1],-.14);e(P2.q[2],-.22);for(const k of[-1,1]){const A=k<0?3:5,Lg=k<0?7:9;e(P2.q[A],.42,0,k*.62);e(P2.q[A+1],-.12);e(P2.q[Lg],-.05,0,k*.34);e(P2.q[Lg+1],.1);e(P2.q[k<0?11:12],0,k*.2,-k*.3)}P2.p.set(0,.83+Math.sin(u*2.2)*.006,0);return out.mix(P2,w)}
+if(c!=="hop"){return out}}
+const n=a===st.actors.shooter?"joy":i%2?"yes":"joy",L=dur(n),u=(t+(i%4)*.35)%(2*L);return samp(n,u<L?u:2*L-u,out),out.p.x*=.5,out.p.z*=.5,out}
+case"sad":{const n=i%2||a===st.actors.shooter?"upset":"sad",L=dur(n),u=s.mt+i%3*.2;return u<L?samp(n,u,out):samp("idle",u,out)}
+case"fall":{samp("roll",s.mt,out);out.p.x*=.4;out.p.z*=.55;return out}
+case"wallJump":{P2.copy(out);samp("jump",.62+cl(a.k)*.78,out);for(const k of[3,4,5,6])out.q[k].slerp(P2.q[k],.85);out.p.x=out.p.z=0;return out}
+case"slide":{const w=ss(s.mt*4);e(out.q[0],-.95,0,.28);out.p.set(0,lerp(.7,.27,w),0);e(out.q[1],.5,.25,0);e(out.q[2],.35);e(out.q[9],-.72,0,.06);e(out.q[10],.12);e(out.q[7],-1.05,0,-.3);e(out.q[8],1.65);e(out.q[11],.3);e(out.q[12],.25);e(out.q[3],.75,0,-.55);e(out.q[4],-.35);e(out.q[5],-.45,0,.95);e(out.q[6],-.5);return out}
+default:return out}}
+function keeperDive(a,st,s,dt,out){const f=st.mode==="fly"||s.f?st.flight||s.f:null;const sc=a.root.scale.x,bx=st.ball.position;let d;
+if(st.mode==="replay"&&st._rp){const r=st._rp;s.f=r.f;const u=Math.min(1,r.t/r.f.dur);d=mk(r.f,u,Math.max(0,r.t-r.f.dur),r.ks.x)}
+else if(f&&st.mode!=="seq"){if(st.flight)s.f=st.flight;const u=Math.min(1,f.t/f.dur);if(u>=1)s.af=(s.af||0)+dt;else s.af=0;d=mk(f,u,s.af,(st.keeperStart||a.root.position).x)}
+else{const k=cl(a.k),dir=a.dir||1;if(k>=1)s.af=(s.af||0)+dt;else s.af=0;va.copy(bx).sub(a.root.position).divideScalar(sc);d={pr:k,af:s.af,dir,th:1.25-.35*(a.high||0),hx:dir*.25,hy:.62+.5*(a.high||0),tgt:{x:cl(va.x*Math.cos(a.root.rotation.y)-va.z*Math.sin(a.root.rotation.y),-1.6,1.6),y:cl(va.y,.1,2.2),z:.12},hug:0};s.rx=null}
+function mk(f,u,af,x0){const save=f.result==="save",dx=f.kx-x0,dir=Math.sign(dx)||1,ad=Math.abs(dx);const th=ad<.45?.12:cl(.45+(ad-.45)*.62+(f.ky<.7?.35:0)-(f.ky>1.5?.12:0),.3,1.52);const R=1.06;const hx=(dx-dir*R*sc*Math.sin(th)),hy=cl(f.ky/sc-R*Math.cos(th),.3,1.3);s.rx=x0;const pr=save?cl((u-.22)/.78):cl((u-.18)/.7);
+const tg={x:dx/sc,y:f.ky/sc,z:.14};if(af>0){tg.x+=dir*.42*(1-Math.exp(-4*af));tg.y=Math.max(.12,tg.y-3.6*af*af-.5*af)}return{pr,af:save||u>=1?af:0,dir,th,hx:hx/sc,hy,tgt:tg,hug:save}}
+s.dv=d;if(af0(d))s.lt=0;return dive(a,s,d,out)}
+const af0=d=>d.af<=0;
+function foot(a,p){let lo=9;for(let k=0;k<2;k++){const x=k?.092:-.092,L=k?9:7,F=k?12:11;va.set(x,-.05,0).applyQuaternion(p.q[0]).add(p.p);qa.copy(p.q[0]).multiply(p.q[L]);va.add(vb.set(0,-.4,0).applyQuaternion(qa));qa.multiply(p.q[L+1]);va.add(vb.set(0,-.37,0).applyQuaternion(qa));qa.multiply(p.q[F]);lo=Math.min(lo,va.y+vb.set(0,-.06,.155).applyQuaternion(qa).y,va.y+vb.set(0,-.06,-.05).applyQuaternion(qa).y)}return lo}
+const SW={kick:.12,fall:.12,slide:.14,dive:.07,celebrate:.22,run:.16,airplane:.2,wallJump:.12};
+function step(a,st,i,dt,isK){let s=a._m;const R=a.root,p=R.position;if(!s){s=a._m={t:Math.random()*20,ph:Math.random(),mt:0,k:"",o:new Pose,fr:new Pose,tg:new Pose,b:1,bd:.2,lp:p.clone(),v:0,vs:0,yaw:R.rotation.y,fresh:1}}
+s.t+=dt;s.mt+=dt;const dx=p.x-s.lp.x,dz=p.z-s.lp.z,ds=Math.hypot(dx,dz);const jump=ds>1.2;if(dt>0){const v=jump?0:ds/dt/R.scale.x;s.v+=(Math.min(9,v)-s.v)*Math.min(1,dt*14);const c=Math.cos(R.rotation.y),n=Math.sin(R.rotation.y);s.vs+=((jump?0:(dx*c-dz*n)/dt)-s.vs)*Math.min(1,dt*10)}s.lp.copy(p);
+const isDive=isK&&(a.mode==="dive"||a.mode==="hold"&&s.f&&st.mode!=="seq"||st.mode==="replay"&&st._rp);let k=isDive?"dive":key(a,st,s,isK,i);if(s.kick)k="kick!"+s.kick.id;
+if(k!==s.k){s.fr.copy(s.o);s.b=s.fresh||jump?1:0;s.bd=SW[k.split(":")[0]]||(s.kick?.2:.24);s.k=k;s.mt=0;s.af=0;s.fresh=0;if(!isDive)s.f=null}else if(jump)s.b=1;
+isDive?keeperDive(a,st,s,dt,s.tg):target(a,st,s,dt,s.v,isK,i,s.tg);
+s.b=Math.min(1,s.b+dt/s.bd);s.o.copy(s.tg);if(s.b<1){P1.copy(s.fr).mix(s.tg,ss(s.b));s.o.copy(P1)}
+const o=s.o;if(!isDive&&a.mode!=="fall"&&a.mode!=="slide"){const lo=foot(a,o);if(lo<0)o.p.y-=lo}
+// eyes on the ball
+if(st.ball&&!["celebrate","airplane","fall","sad"].includes(a.mode)){const bx=st.ball.position.x-p.x,bz=st.ball.position.z-p.z;let y=Math.atan2(bx,bz)-R.rotation.y;y=Math.atan2(Math.sin(y),Math.cos(y));y=Math.abs(y)>2.2?0:cl(y,-.9,.9)*.6;s.hy=(s.hy||0)+(y-(s.hy||0))*Math.min(1,dt*5);if(!isDive)o.q[2].premultiply(qa.setFromAxisAngle(Y,s.hy))}
+let dy=R.rotation.y-s.yaw;dy=Math.atan2(Math.sin(dy),Math.cos(dy));s.yaw=jump||s.kick?R.rotation.y:s.yaw+dy*Math.min(1,dt*11);
+return s}
+function write(a,s){const o=s.o;for(let i=0;i<NB;i++){const b=a[B[i]];b&&b.quaternion.copy(o.q[i])}a.hips.position.copy(o.p);va.copy(HP).applyQuaternion(o.q[2]);a.head.position.set(HP.x-va.x,.74+HP.y-va.y,HP.z-va.z)}
+export function pose(a,st,dt,i=0){if(!D)return;const s=step(a,st,i,dt,false);write(a,s);a.root.rotation.x=a.root.rotation.z=0}
+export function install(t){if(t._mc)return;t._mc=1;const r=t.renderer,rd=r.render.bind(r);let last=performance.now();const sv=[];
+r.render=function(sc,cam){const now=performance.now();let dt=Math.min(.05,(now-last)/1e3);last=now;const A=t.actors;if(!D||!A||sc!==t.scene)return rd(sc,cam);if(window.__mcdt!==undefined)dt=window.__mcdt;
+if(t.mode==="fly"&&t.ts<1)dt*=t.ts;sv.length=0;const L=[A.shooter,A.keeper,A.ref,A.chaser,...A.mates,...A.opps];const rp=t.mode==="replay"&&t._rp;
+const ks=A.shooter._m;if(ks&&ks.kick)kickStep(t,A.shooter,ks,dt);
+L.forEach((a,i)=>{if(!a||!a.root.visible)return;const R=a.root;if(rp&&i>3&&(t.cfg?.type!=="free"||i<7)){R.visible=!1;sv.push([a,1]);return}
+try{const s=step(a,t,i,dt,i===1);const y=R.rotation.y,py=R.position.y,px=R.position.x;sv.push([a,0,y,px,py,R.position.z]);R.rotation.set(0,s.yaw,0);write(a,s);if(s.k==="dive"){R.position.y=0;R.rotation.y=t.mode==="seq"?s.yaw:0;if(s.rx!=null)R.position.x=s.rx}
+if(rp&&i===0&&t._rk){const q=t._rk;samp(q.n,q.t,P1);place(t,a,q,P1);P1.p.x=P1.p.z=0;s.o.copy(P1);write(a,s);R.rotation.y=q.yaw}}catch(x){window.__mcerr=x}});
+const ka=A.keeper,k=ka._m;if(k&&k.k==="dive"&&t.flight&&t.flight.result==="save"&&t.flight.done&&t.mode!=="replay"){ka.root.updateMatrixWorld(!0);hand(ka,-1,va);hand(ka,1,vb);t.ball.position.copy(va).add(vb).multiplyScalar(.5);t.ball.position.z+=.07;t.ball.position.y=Math.max(.115,t.ball.position.y)}
+try{rd(sc,cam)}finally{for(const q of sv){const a=q[0],R=a.root;if(q[1]){R.visible=!0;continue}if(a===A.shooter&&a._m.kick){continue}R.rotation.y=q[2];R.position.set(q[3],q[4],q[5])}}}}
+function place(t,a,q,P){const c=Math.cos(q.yaw),n=Math.sin(q.yaw),k=a.root.scale.x,x=P.p.x*k,z=P.p.z*k;a.root.position.set(q.bx+x*c+z*n,0,q.bz-x*n+z*c)}
+let kid=0;const LEAD=.82,CT=.34+.58*.46;
+export function startKick(t){const a=t.actors.shooter;if(!D||!t.pre||!a._m)return;const f=t.pre.flight,b=t.ballHome,ty=t.cfg?.type;const n=ty==="penalty"?"k6":ty==="free"?"k11":KM[kid%3];const s=a._m;s.kick={id:++kid,n,t:C[n].k-LEAD,yaw:Math.atan2(f.tx-b.x,-b.z),bx:b.x,bz:b.z,fx:a.root.position.x,fz:a.root.position.z,a:0};t._kk=s.kick}
+function kickStep(t,a,s,dt){const q=s.kick,c=C[q.n];if(t.mode==="pre"&&t.pre)q.t=Math.max(q.t,c.k-Math.max(0,CT-t.pre.t)/CT*LEAD);else q.t+=dt;if(a.mode!=="kick"&&a.mode!=="run"||t.mode==="aim"||t.mode==="seq"){s.kick=null;return}
+if(q.t>=dur(q.n)-.02){if(t.mode!=="replay"&&t.mode!=="pre"){a.mode="idle";s.kick=null;return}}samp(q.n,q.t,P1);place(t,a,q,P1);q.a=Math.min(1,q.a+dt/.28);const w=ss(q.a);a.root.position.x=lerp(q.fx,a.root.position.x,w);a.root.position.z=lerp(q.fz,a.root.position.z,w);a.root.rotation.y=q.yaw}
+// called right after the original frame step
+export function after(t,dt){if(t.mode==="pre"&&t.pre&&t.actors.shooter._m?.kick)t.pre.t-=dt*(1-CT/LEAD);const r=t._rp;if(!r)t._rk=null;else if(t._kk&&D){if(!t._rk){t._rk={...t._kk,t:C[t._kk.n].k-.55,k:C[t._kk.n].k};r.sp0=r.sp;r.sp=0}const q=t._rk;if(r.sp===0){q.t+=dt*.62;if(q.t>=C[q.n].k){r.sp=r.sp0}}else q.t+=dt*r.sp}}
