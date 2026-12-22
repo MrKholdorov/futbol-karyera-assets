@@ -1,5 +1,5 @@
 // Motion capture player animation. Clips: mocap.cs.cmu.edu (NSF EIA-0196217).
-import*as T from"three";
+import*as T from"three";import{cad}from"./sim.js";
 const NB=13,B=["hips","torso","head","armL","foreL","armR","foreR","legL","shinL","legR","shinR","footL","footR"];
 const PI=Math.PI,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=x=>{x=cl(x);return x*x*(3-2*x)},lerp=(a,b,t)=>a+(b-a)*t;
 const Y=new T.Vector3(0,1,0),DN=new T.Vector3(0,-1,0);
@@ -20,8 +20,11 @@ const P1=new Pose,P2=new Pose,P3=new Pose;
 function read(a,out){for(let i=0;i<NB;i++){const b=a[B[i]];b?out.q[i].copy(b.quaternion):out.q[i].identity()}
 out.p.set(0,a.hips.position.y,0);const r=a.root.rotation;if(r.x||r.z){qc.setFromEuler(ea.set(r.x,r.y,r.z));qb.setFromAxisAngle(Y,-r.y);qc.premultiply(qb);out.q[0].premultiply(qc);out.p.applyQuaternion(qc)}return out}
 const GAIT=["walk","jog","run","sprint"];
-function gait(s,v,dt,out){const c=GAIT.map(n=>C[n]);let i=0;while(i<2&&v>c[i+1].v)i++;const w=cl((v-c[i].v)/(c[i+1].v-c[i].v));const vv=lerp(c[i].v,c[i+1].v,w),d=lerp(dur(GAIT[i]),dur(GAIT[i+1]),w);
-s.ph+=dt/d*cl(v/vv,.55,1.75)*(s.rev?-1:1);samp(GAIT[i],0,out,s.ph);if(w>.01){samp(GAIT[i+1],0,P3,s.ph);out.mix(P3,w)}return out}
+/* "sprint" klipida ikki qadam sikli bor: yarim faza bilan olinadi. Qadam chastotasi tezlikka bog'liq (cad) */
+const PH0=-.055,gs_=(n,ph,o)=>samp(n,0,o,n==="sprint"?ph/2:ph);
+function gait(s,v,dt,out){let i=0;while(i<2&&v>C[GAIT[i+1]].v)i++;const a=C[GAIT[i]].v,b=C[GAIT[i+1]].v,w=cl((v-a)/(b-a));
+s.ph+=dt*cad(v)*(s.rev?-1:1);if(s.lk!=null&&!s.rev){let d=s.lk+PH0-s.ph;d-=Math.round(d);s.ph+=d*Math.min(1,dt*6)}
+gs_(GAIT[i],s.ph,out);if(w>.01){gs_(GAIT[i+1],s.ph,P3);out.mix(P3,w)}return out}
 const e=(q,x,y=0,z=0)=>q.setFromEuler(ea.set(x,y,z));
 // goalkeeper dive. pr 0..1 take-off to full stretch, af = seconds after the reach
 function dive(a,s,d,out){const{pr,af,dir,th,hy0,hx,hy,tgt}=d;samp("gk",0,out);const load=Math.sin(PI*cl(pr/.38)),go=ss((pr-.18)/.82);
@@ -104,7 +107,7 @@ export function after(t,dt){if(t.mode==="pre"&&t.pre&&t.actors.shooter._m?.kick)
 const LS={mode:"play",ball:null,actors:{shooter:null}};
 export function live(a,q,dt,i,ball,hero){if(!D)return;const R=a.root;LS.ball=ball;LS.actors.shooter=hero;a.lv=q.v;let s=a._m,m="run",dv=false;
 const k=q.act,kk=k==="pass"||k==="shot"||k==="long";
-if(s){s.rev=q.rev;s.ld=null;if(kk&&s.aid!==q.aid){s.aid=q.aid;const n=k==="pass"?"k3":KM[(q.aid+i)%3],w=Math.max(.1,q.w);s.kick={id:++kid,n,t:C[n].k-w-.03,lv:1,w:k==="pass"?.85:1,e:C[n].k+(k==="pass"?.2:.42)}}
+if(s){s.rev=q.rev;s.lk=q.tk!=null&&!k?q.tk:null;s.ld=null;if(kk&&s.aid!==q.aid){s.aid=q.aid;const n=k==="pass"?"k3":KM[(q.aid+i)%3],w=Math.max(.1,q.w);s.kick={id:++kid,n,t:C[n].k-w-.03,lv:1,w:k==="pass"?.85:1,e:C[n].k+(k==="pass"?.2:.42)}}
 if(s.kick){s.kick.t+=dt*(s.kick.t<C[s.kick.n].k?1:1.25);if(s.kick.t>s.kick.e)s.kick=null}}
 if(k==="cele")m="celebrate",a.celeb=q.celeb||"hop";else if(k==="sad")m="sad";else if(k==="fall")m="idle";else if(k==="slide")m="slide";else if(k==="head"){m="wallJump";a.k=cl(q.at/.75)}
 else if(k==="dive"&&q.dive){m="dive";dv=true}else if(q.v<1.15&&!kk&&!(s&&s.kick))m=q.guard?"ready":"idle";
@@ -122,6 +125,11 @@ if(fk==="step"){/* oyoqlar to'p ustidan aylanadi */const c=cl(fu/.8)*2,L1=c<1,a=
 else if(fk==="roul"){o.p.y-=.07*u;o.q[1].premultiply(e(qa,.12*u,q.fx*.3*u,0));o.q[9].slerp(e(qa,-.55,0,.18),u*.6);o.q[7].slerp(e(qa,.2,0,-.2),u*.5);arms(u)}
 else if(fk==="drag"){const w=Math.sin(PI*cl(fu/.6));o.q[9].slerp(e(qa,lerp(-.95,.1,cl(fu/.5)),0,.08),w);o.q[10].slerp(e(qa,.35),w);o.q[7].slerp(e(qa,-.4),w*.8);o.q[8].slerp(e(qa,.8),w*.8);o.p.y-=.13*w;o.q[1].premultiply(e(qa,.2*w));arms(w*.8)}
 else if(fk==="knock"){const w=Math.sin(PI*cl(fu/.45));o.q[9].slerp(e(qa,-.85,0,.05),w);o.q[10].slerp(e(qa,.15),w);o.q[1].premultiply(e(qa,.18*u))}
+else if(fk==="elast"){/* tashqariga itarib, birdan ichkariga */const Rg=q.fx<0,H=Rg?[7,8,11]:[9,10,12],K=Rg?[9,10]:[7,8],so=Rg?-1:1,a1=Math.sin(PI*cl(fu/.42)),a2=Math.sin(PI*cl((fu-.32)/.5));o.q[H[0]].slerp(e(qa,-.55,so*.5*a1,so*(.62*a1-.42*a2)),Math.min(1,a1+a2)*.95);o.q[H[1]].slerp(e(qa,.4),.85*Math.min(1,a1+a2));o.q[K[0]].slerp(e(qa,-.3),.6*u);o.q[K[1]].slerp(e(qa,.7),.6*u);o.p.y-=.11*u;o.q[1].premultiply(e(qa,.12*u,q.fx*(.3*a1-.35*a2),q.fx*(-.2*a1+.22*a2)));arms(u*.85)}
+else if(fk==="croq"){/* bir oyoqdan ikkinchisiga */const Lf=q.fx>0,A=Lf?[9,10]:[7,8],Z=Lf?[7,8]:[9,10],so=Lf?1:-1,a1=Math.sin(PI*cl(fu/.45)),a2=Math.sin(PI*cl((fu-.3)/.6));o.q[A[0]].slerp(e(qa,-.4,0,-so*.42),a1*.95);o.q[A[1]].slerp(e(qa,.35),a1*.9);o.q[Z[0]].slerp(e(qa,-.5,0,-so*.4),a2*.95);o.q[Z[1]].slerp(e(qa,.45),a2*.9);o.p.y-=.09*u;o.q[1].premultiply(e(qa,.1*u,0,q.fx*.12*u));arms(u*.7)}
+else if(fk==="body"){/* yelka bir tomonga, chiqish boshqa tomonga */const a1=Math.sin(PI*cl(fu/.52)),a2=Math.sin(PI*cl((fu-.4)/.6)),H=q.fx>0?[9,10]:[7,8],so=q.fx>0?1:-1;o.q[H[0]].slerp(e(qa,-.4,0,so*.62),a1*.95);o.q[H[1]].slerp(e(qa,.45),a1*.9);o.p.y-=.14*a1;o.q[0].premultiply(e(qa,.04,0,q.fx*(.2*a1-.16*a2)));o.q[1].premultiply(e(qa,.16*a1,q.fx*(.45*a1-.3*a2),q.fx*(.3*a1-.14*a2)));arms(a1*.8)}
+else if(fk==="rain"){/* tovon bilan orqadan bosh ustidan */const a1=Math.sin(PI*cl(fu/.3)),a2=Math.sin(PI*cl((fu-.2)/.42));o.q[7].slerp(e(qa,.35*a2-.3*a1,0,-.05),Math.max(a1,a2)*.95);o.q[8].slerp(e(qa,.5*a1+1.75*a2),Math.max(a1,a2)*.95);o.q[9].slerp(e(qa,-.45*a1-.2*a2),Math.max(a1,a2)*.8);o.q[10].slerp(e(qa,.7*a1+.35*a2),Math.max(a1,a2)*.8);o.p.y+=.07*a2-.08*a1;o.q[1].premultiply(e(qa,.34*Math.max(a1,a2)));arms(Math.max(a1,a2)*.9)}
+else if(fk==="fake"){/* zarbaga siltanib, tepmaydi */const a1=Math.sin(PI*cl(fu/.5)),a2=Math.sin(PI*cl((fu-.42)/.58));o.q[7].slerp(e(qa,.75,0,-.12),a1*.95);o.q[8].slerp(e(qa,1.35),a1*.95);o.q[9].slerp(e(qa,-.45),a1*.8);o.q[10].slerp(e(qa,.55),a1*.8);o.q[7].slerp(e(qa,-.4,0,q.fx*.35),a2*.7);o.p.y-=.07*u;o.q[1].premultiply(e(qa,-.12*a1+.12*a2,-.35*a1,0));o.q[5].slerp(e(qa,-.5,0,1.15),a1*.9);o.q[3].slerp(e(qa,.7,0,-.4),a1*.9)}
 else{/* yolg'on qadam va keskin burilish */const f1=Math.sin(PI*cl(fu/.5)),f2=Math.sin(PI*cl((fu-.35)/.65)),H=q.fx>0?[7,8]:[9,10],sg=q.fx>0?-1:1;o.q[H[0]].slerp(e(qa,-.35,0,sg*.75),f1*.9);o.q[H[1]].slerp(e(qa,.35),f1*.9);o.p.y-=.13*u;o.q[0].premultiply(e(qa,.05,0,q.fx*(.3*f1-.34*f2)));o.q[1].premultiply(e(qa,.1,q.fx*(.4*f2-.3*f1),q.fx*(.22*f1-.1*f2)));arms(u*.8)}}
 else if(k==="head"){const u=Math.sin(PI*cl((q.at-.1)/.4));o.q[1].premultiply(e(qa,.34*u));o.q[2].premultiply(e(qa,.3*u));o.p.y+=.0}
 /* to'p qabul qilish, kurash, zarba turlari */
