@@ -1,11 +1,11 @@
-import*as a from"three";import{mergeGeometries}from"three/examples/jsm/utils/BufferGeometryUtils.js";import{Stadium as L}from"./game3d.js";import"./efb.css";import"./daily2.js";import{install as __mi,startKick as __mk,after as __ma}from"./mocap.js";const h=L.prototype,S=h.frame,C=h.updateCamera,_=h.finish,B=h.fire,P=h.startMoment;let m=null;const v=document.createElement("style");v.textContent=`#fkspd{position:fixed;right:14px;top:84px;z-index:60;display:none;padding:7px 12px;border-radius:12px;background:rgba(8,14,26,.72);border:1px solid rgba(34,199,255,.55);color:#d6f4ff;font:800 14px/1 "Barlow Condensed",system-ui,sans-serif;letter-spacing:.08em;backdrop-filter:blur(6px)}
-#fkspd b{color:#22c7ff}
+import*as a from"three";import{mergeGeometries}from"three/examples/jsm/utils/BufferGeometryUtils.js";import{Stadium as L}from"./game3d.js";import"./daily2.js";import{install as __mi,startKick as __mk,after as __ma}from"./mocap.js";const h=L.prototype,S=h.frame,C=h.updateCamera,_=h.finish,B=h.fire,P=h.startMoment;let m=null;const v=document.createElement("style");v.textContent=`#fkspd{position:fixed;right:14px;top:84px;z-index:60;display:none;padding:7px 12px;border-radius:12px;background:rgba(8,14,26,.72);border:1px solid rgba(34,199,255,.55);color:#d6f4ff;font:800 14px/1 Archivo,system-ui,sans-serif;letter-spacing:.08em;backdrop-filter:blur(6px)}
+#fkspd b{color:#19d3c8}
 #fkrp{position:fixed;inset:0;z-index:55;pointer-events:none;opacity:0;transition:opacity .25s}
 #fkrp.on{opacity:1}
 #fkrp i{position:absolute;left:0;right:0;height:0;background:#000;transition:height .35s}
 #fkrp.on i{height:9vh}
 #fkrp i:first-child{top:0}#fkrp i:nth-child(2){bottom:0}
-#fkrp span{position:absolute;left:22px;top:calc(9vh + 12px);color:#fff;font:900 22px/1 "Barlow Condensed",system-ui,sans-serif;letter-spacing:.2em;text-shadow:0 2px 8px #000;display:flex;align-items:center;gap:10px}
+#fkrp span{position:absolute;left:22px;top:calc(9vh + 12px);color:#fff;font:900 22px/1 Archivo,system-ui,sans-serif;letter-spacing:.2em;text-shadow:0 2px 8px #000;display:flex;align-items:center;gap:10px}
 #fkrp span:before{content:"";width:12px;height:12px;border-radius:50%;background:#ff3b4a;animation:fkb .8s infinite alternate}
 #fkrp em{position:absolute;right:22px;bottom:calc(9vh + 10px);color:#fffa;font:700 13px/1 system-ui;font-style:normal;letter-spacing:.06em}
 body.fkrp #hud,body.fkrp #toasts,body.fkrp #banner,body.fkrp #comm,body.fkrp #hintBar,body.fkrp #top{opacity:0!important;transition:opacity .2s}

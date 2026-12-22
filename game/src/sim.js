@@ -84,12 +84,12 @@ const st=this.set&&this.set.tk===p&&this.set.rel!==1?this.set.type:null;if(this.
 b.own=null;b.held=false;b.hdp=0;b.last=p;b.shot=null;b.tgt=null;b.spin=0;b.bn=0;b.st=st;if(b.h<.05)b.h=0;k.fn(b);p.cool=.5;b.kt=this.t;
 const T=this.T[p.t];if(k.kind!=="shot"){T.s.pass++;b.pass=1}else b.pass=0;
 this.offs=null;if(st!=="goalkick"&&st!=="corner"&&st!=="throw"){const ln=this.oline(T,p);const s=T.p.filter(q=>q!==p&&!q.off&&q.x*T.dir>ln+.25&&q.x*T.dir>0);if(s.length)this.offs=s}
-this.emit("kick",{p,pw:hy(b.vx,b.vy,b.vh)/32,kind:k.kind});this.predict();if(b.tgt&&p.t===this.human)this.ctl(b.tgt)}
+this.emit("kick",{p,pw:hy(b.vx,b.vy,b.vh)/32,kind:k.kind,thr:b.th});b.th=0;this.predict();if(b.tgt&&p.t===this.human)this.ctl(b.tgt)}
 oline(T,p){const xs=this.T[1-T.t].p.filter(q=>!q.off).map(q=>q.x*T.dir).sort((a,c)=>c-a);return Math.max(xs[1]??0,p.x*T.dir,0)}
 err(p,at){const pr=this.press(p);return(.012+.055*(1-at))*(1+(pr<1.6?.8:pr<3?.3:0))*(1+(hy(p.vx,p.vy)>7?.25:0))}
 doPass(p,m,o={}){const thr=o.thr,b=this.b;if(this.set&&this.phase==="set"&&this.set.type==="throw")return this.doThrow(p,m);if(b.held&&b.own===p)return this.doHand(p,m,thr);
 return this.kick(p,"pass",o.fast?.06:.1,B=>{let tx=m.x,ty=m.y,v=10;const v1=thr?6.2:9.8;for(let i=0;i<3;i++){const D=hy(tx-B.x,ty-B.y);v=rollV(D,v1);const t=rollT(D,v);if(thr){const s=6.4+2.5*m.pace,dx=thr.x,dy=thr.y;tx=m.x+dx*s*t*.95+dx*1.2;ty=m.y+dy*s*t*.95+dy*1.2}else{tx=m.x+m.vx*t*.75;ty=m.y+m.vy*t*.75}}
-tx=cl(tx,-L+1.5,L-1.5);ty=cl(ty,-W+1,W-1);const D=hy(tx-B.x,ty-B.y),e=this.err(p,p.pas)*this.gs(),a=Math.atan2(ty-B.y,tx-B.x)+e;v=Math.min(27,v*(1+this.gs()*.05*(1.2-p.pas)));B.vx=Math.cos(a)*v;B.vy=Math.sin(a)*v;B.tgt=m;if(thr){m.run=1.8}})}
+tx=cl(tx,-L+1.5,L-1.5);ty=cl(ty,-W+1,W-1);const D=hy(tx-B.x,ty-B.y),e=this.err(p,p.pas)*this.gs(),a=Math.atan2(ty-B.y,tx-B.x)+e;v=Math.min(27,v*(1+this.gs()*.05*(1.2-p.pas)));B.vx=Math.cos(a)*v;B.vy=Math.sin(a)*v;B.tgt=m;if(thr){m.run=1.8;B.th=1}})}
 doHand(p,m,thr){p.f=Math.atan2(m.y-p.y,m.x-p.x);return this.kick(p,"gthrow",.26,B=>{B.h=1.9;const D0=hy(m.x-B.x,m.y-B.y),T0=.4+cl(D0,3,36)*.034,k=thr?1.1:.8,tx=cl(m.x+(m.vx||0)*T0*k,-L+2,L-2),ty=cl(m.y+(m.vy||0)*T0*k,-W+2,W-2),D=cl(hy(tx-B.x,ty-B.y),3,36),a=Math.atan2(ty-B.y,tx-B.x)+this.gs()*.02,T=.4+D*.034;B.vx=Math.cos(a)*D/T;B.vy=Math.sin(a)*D/T;B.vh=(G*T*T/2-1.75)/T;if(m.t!==undefined)B.tgt=m})}
 drop(p){const b=this.b;if(b.own!==p||!b.held)return;b.held=false;b.h=0;p.hold=0;p.fcool=.35;this.emit("drop",{p})}
 doSpace(p,dx,dy,v){if(this.b.held)return this.doHand(p,{x:p.x+dx*v*1.3,y:p.y+dy*v*1.3});return this.kick(p,"pass",.09,B=>{const l=hy(dx,dy)||1;B.vx=dx/l*v;B.vy=dy/l*v})}

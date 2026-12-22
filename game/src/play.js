@@ -3,26 +3,26 @@ import*as T from"three";import{Stadium as ST}from"./game3d.js";import{setMode as
 const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),P=ST.prototype,R=(a,b)=>a+Math.random()*(b-a),hyp=Math.hypot;
 window.__joy=()=>!(window.__cfg&&window.__cfg.ctl==="tap");
 const css=document.createElement("style");css.textContent=`
-#jy{position:fixed;inset:0;z-index:40;touch-action:none;user-select:none;-webkit-user-select:none;font-family:"Barlow Condensed",system-ui,sans-serif}
+#jy{position:fixed;inset:0;z-index:40;touch-action:none;user-select:none;-webkit-user-select:none;font-family:Archivo,system-ui,sans-serif}
 #jy[hidden]{display:none}
 #jy .z{position:absolute;left:0;top:60px;bottom:0;width:48%;touch-action:none}
 #jy .b{position:absolute;width:124px;height:124px;margin:-62px 0 0 -62px;border-radius:50%;border:2px solid rgba(255,255,255,.34);background:rgba(6,14,28,.34);pointer-events:none}
 #jy .k{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(255,255,255,.88);box-shadow:0 2px 10px rgba(0,0,0,.4)}
-#jy button{position:absolute;border-radius:50%;border:2px solid rgba(255,255,255,.42);background:rgba(6,14,28,.62);color:#fff;font:800 15px/1 "Barlow Condensed",system-ui,sans-serif;display:grid;place-items:center;touch-action:none;padding:0;-webkit-tap-highlight-color:transparent}
+#jy button{position:absolute;border-radius:50%;border:2px solid rgba(255,255,255,.42);background:rgba(6,14,28,.62);color:#fff;font:800 condensed 15px/1 Archivo,system-ui,sans-serif;display:grid;place-items:center;touch-action:none;padding:0;-webkit-tap-highlight-color:transparent}
 #jy button svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;display:block;margin:0 auto 3px}
-#jy .sh{right:calc(env(safe-area-inset-right,0px) + 22px);bottom:calc(env(safe-area-inset-bottom,0px) + 20px);width:98px;height:98px;font-size:18px;border:0;background:radial-gradient(circle at 50% 50%,#c2182f 0 41px,transparent 42px),conic-gradient(#ffd54a var(--p,0%),rgba(255,255,255,.28) 0)}
+#jy .sh{right:calc(env(safe-area-inset-right,0px) + 22px);bottom:calc(env(safe-area-inset-bottom,0px) + 20px);width:98px;height:98px;font-size:18px;border:0;background:radial-gradient(circle at 50% 50%,#c2182f 0 41px,transparent 42px),conic-gradient(#ffc21a var(--p,0%),rgba(255,255,255,.28) 0)}
 #jy .pa{right:calc(env(safe-area-inset-right,0px) + 132px);bottom:calc(env(safe-area-inset-bottom,0px) + 16px);width:76px;height:76px}
 #jy .dr{right:calc(env(safe-area-inset-right,0px) + 30px);bottom:calc(env(safe-area-inset-bottom,0px) + 128px);width:76px;height:76px}
-#jy.df .sh{background:radial-gradient(circle at 50% 50%,#0b6fb8 0 41px,transparent 42px),conic-gradient(#ffd54a var(--p,0%),rgba(255,255,255,.28) 0)}
+#jy.df .sh{background:radial-gradient(circle at 50% 50%,#0b6fb8 0 41px,transparent 42px),conic-gradient(#ffc21a var(--p,0%),rgba(255,255,255,.28) 0)}
 #jyf{position:fixed;inset:0;z-index:39;background:#04080f;opacity:0;pointer-events:none;transition:opacity .22s}
 #jy button.on{background-color:rgba(34,199,255,.75);border-color:#fff}
 #jy .dr.cd{opacity:.42}
 #jy .tm{position:absolute;left:50%;top:62px;width:150px;height:5px;margin-left:-75px;border-radius:3px;background:rgba(0,0,0,.45);overflow:hidden}
-#jy .tm i{display:block;height:100%;background:#22c7ff;transform-origin:left}
-#jy .tx{position:absolute;left:50%;top:76px;transform:translateX(-50%);white-space:nowrap;text-align:center;padding:7px 14px;border-radius:9px;background:rgba(6,12,22,.78);color:#eaf6ff;font:600 13px/1.35 Inter,system-ui,sans-serif;pointer-events:none}
+#jy .tm i{display:block;height:100%;background:#19d3c8;transform-origin:left}
+#jy .tx{position:absolute;left:50%;top:76px;transform:translateX(-50%);white-space:nowrap;text-align:center;padding:7px 14px;border-radius:9px;background:rgba(6,12,22,.78);color:#eaf6ff;font:600 13px/1.35 Archivo,system-ui,sans-serif;pointer-events:none}
 .jp #powerWrap,.jp #momTag,.jp #hint{visibility:hidden!important}
 #jy .tx:empty{display:none}
-#jy button:focus-visible{outline:3px solid #22c7ff;outline-offset:3px}`;document.head.append(css);
+#jy button:focus-visible{outline:3px solid #19d3c8;outline-offset:3px}`;document.head.append(css);
 const el=document.createElement("div");el.id="jy";el.hidden=!0;el.innerHTML=`<div class="z"></div><div class="b" hidden><div class="k"></div></div><div class="tm"><i></i></div><div class="tx" role="status"></div>
 <button class="dr" aria-label="Dribling"><span><svg viewBox="0 0 24 24"><path d="M4 19c5 0 3-7 8-7s3-7 8-7M16 3l4 2-2 4"/></svg>DRIBLING</span></button>
 <button class="pa" aria-label="Pas"><span><svg viewBox="0 0 24 24"><path d="M3 12h16M13 6l6 6-6 6"/></svg>PAS</span></button>
