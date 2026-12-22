@@ -6,7 +6,7 @@ export class Comm{
 constructor(o){Object.assign(this,o);/* sim, my, opp, me, out(line) */this.t=0;this.end=0;this.pr=0;this.q=[];this.gap=1;this.last={};this.cool={};this.own=null;this.chain=0;this.m=new Set;this.lt=-9;this.sh=null;this.first=true;this.adv=0}
 nm(p){return p?p.me?this.me:String(p.n).replace(/^\S\.\s*/,""):""}
 tm(t){return t?this.opp:this.my}
-line(k,v={}){const a=PH[k];if(!a)return null;let i=Math.random()*a.length|0;if(a.length>1&&i===this.last[k])i=(i+1)%a.length;this.last[k]=i;const s=a[i].split("|")[0],sc=this.sim.T.map(T=>T.score),[lead]=spoken(a[i]);
+line(k,v={}){const a=PH[k];if(!a)return null;let i=v.i??(Math.random()*a.length|0);if(v.i==null&&a.length>1&&i===this.last[k])i=(i+1)%a.length;this.last[k]=i;const s=a[i].split("|")[0],sc=this.sim.T.map(T=>T.score),[lead]=spoken(a[i]);
 const txt=s.replace(/\{(\w)\}/g,(_,c)=>c==="p"?this.nm(v.p):c==="a"?this.nm(v.a):c==="t"?this.tm(v.t):c==="m"?this.my:c==="o"?this.opp:c==="s"?`${sc[0]}:${sc[1]}`:"");return{k,txt,id:k+"_"+i,who:lead==="p"&&v.p&&v.p.me?"me":lead==="t"?v.t?"opp":"my":null,p:v.p}}
 /* navbat: muhimroq gap oddiysini to'xtatadi, q bo'lsa kutib turadi */
 say(k,v,pr=1,{q=0,cd=0,gap=0}={}){if(cd&&this.t<(this.cool[k]||0))return false;if(this.t<this.end+(pr===1?this.gap+gap:0)){if(q){if(this.q.length<4)this.q.push({k,v,pr,x:this.t+q});return true}if(!(pr>this.pr&&pr>1))return false;if(pr<this.pr+1)return false}
@@ -53,7 +53,7 @@ case"full":{this.q.length=0;const[A,B]=s.T.map(T=>T.score);this.say(A>B?"win":A<
 case"goal":this.goal(e);break}}
 goal(e){const s=this.sim,p=e.p,t=e.t,A=s.T[t].score,B=s.T[1-t].score,z=this.ls,pn=this.pn&&this.t-this.pn<14;this.q.length=0;this.pr=0;this.pn=0;const Q=(k,v)=>this.q.push({k,v,pr:4,x:this.t+11});
 if(e.og)this.say("og",{},6);else this.say(p.me?"goalme":t?"goalop":"goal",{p},6);
-if(!e.og){const fr=z&&this.t-this.sh<4&&z.p===p,k=pn?"gpen":fr?z.sk==="bike"?"gbike":z.sk==="volley"?"gvol":z.sk==="chip"?"gchip":z.head?"ghead":z.D>23?"gfar":0:0;k&&Q(k);p.goals>1&&Q(p.goals===2?"g2":p.goals===3?"g3":"g4",{p});e.as&&!pn&&Q("ast",{p,a:e.as})}
+if(!e.og){const fr=z&&this.t-this.sh<4&&z.p===p,k=pn?"gpen":fr?z.sk==="bike"?"gbike":z.sk==="volley"?"gvol":z.sk==="chip"?"gchip":z.fk?"gfk":z.head?"ghead":z.D>23?"gfar":0:0;k&&Q(k);p.goals>1&&Q(p.goals===2?"g2":p.goals===3?"g3":"g4",{p});e.as&&!pn&&Q("ast",{p,a:e.as})}
 if(s.min>85&&Math.abs(A-B)<2)Q("lateg");else if(A===B)Q("eq");else if(A+B>1||Math.random()<.5)Q(A===B+1?"lead":A>B?"more":"less",{t});
 /* ko'pi bilan ikkita izoh va hisob */if(this.q.length>2)this.q.splice(2);this.score()}
 replay(){this.q.length=0;this.say("replay",{},2,{q:2})}

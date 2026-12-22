@@ -1,4 +1,4 @@
-import*as T from"three";import{Stadium as ST}from"./game3d.js";import{createPlayer,randomLook,KEEPER_KITS,REF_KIT}from"./characters.js";import{sfx}from"./audio.js";import{STY,Sim,L,W}from"./sim.js";import{buildField,lighten}from"./field3d.js";import{live,hasClips,ready}from"./mocap.js";import{Comm}from"./comm.js";import{V,key}from"./voice.js";
+import*as T from"three";import{Stadium as ST}from"./game3d.js";import{createPlayer,randomLook,KEEPER_KITS,REF_KIT}from"./characters.js";import{sfx}from"./audio.js";import{STY,Sim,L,W}from"./sim.js";import{buildField,lighten}from"./field3d.js";import{live,hasClips,ready}from"./mocap.js";import"./lahza.js";import{Comm}from"./comm.js";import{V,key}from"./voice.js";
 /* Uzluksiz 11x11 o'yin: TV kamera, joystik, HUD, takror */
 const P=ST.prototype,cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),hy=Math.hypot,PI=Math.PI,CF=()=>window.__cfg||{},$c=(t,p)=>Object.assign(document.createElement(t),p),pick=a=>a[Math.random()*a.length|0],esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
 const css=$c("style",{textContent:`

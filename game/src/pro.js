@@ -15,7 +15,7 @@ if(CF.gfx==="auto"){const t=performance.now(),d=t-last;last=t;if(d>0&&d<400){acc
 const buzz=p=>{if(CF.vib&&navigator.vibrate)try{navigator.vibrate(p)}catch{}};
 for(const[k,p]of[["kick",18],["goal",[40,50,40,50,120]],["save",45],["block",35],["error",25]]){const f=sfx[k];if(f)sfx[k]=function(){buzz(p);return f.apply(this,arguments)}}
 const css=document.createElement("style");css.textContent=`
-#momTag{left:calc(env(safe-area-inset-left,0px) + 66px)!important}
+#momTag{left:auto;right:calc(env(safe-area-inset-right,0px) + 12px);top:calc(env(safe-area-inset-top,0px) + 58px)}
 html.paused *:not(#pz):not(#pz *){animation-play-state:paused!important}
 #pzb,#vcb{position:fixed;left:calc(env(safe-area-inset-left,0px) + 12px);top:calc(env(safe-area-inset-top,0px) + 10px);z-index:62;width:44px;height:44px;border-radius:5px;border:0;padding:0;background:#071040;display:grid;place-items:center;color:#fff;touch-action:manipulation}
 #vcb{top:calc(env(safe-area-inset-top,0px) + 58px);color:#ffc21a}#vcb[aria-pressed=false]{color:#c3cdf5}
