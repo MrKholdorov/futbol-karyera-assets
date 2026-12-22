@@ -112,20 +112,27 @@ a.mode=m;R.rotation.set(0,q.f,0,"YXZ");
 if(s&&dv){const d=q.dive,sc=R.scale.x,R0=1.06,dx=d.dy,dir=Math.sign(dx)||1,ad=Math.abs(dx),ky=d.h,th=ad<.45?.12:cl(.45+(ad-.45)*.62+(ky<.7?.35:0)-(ky>1.5?.12:0),.3,1.52),pr=cl(d.t/d.dur),af=Math.max(0,d.t-d.dur);const tg={x:dx/sc,y:ky/sc,z:.14};if(af>0){tg.x+=dir*.42*(1-Math.exp(-4*af));tg.y=Math.max(.12,tg.y-3.6*af*af-.5*af)}
 s.ld={pr,af,dir,th,hx:(dx-dir*R0*sc*Math.sin(th))/sc,hy:cl(ky/sc-R0*Math.cos(th),.3,1.3),tgt:tg,hug:d.hold}}
 s=step(a,LS,i,dt,dv);const o=s.o;
-if(k==="throwp"||k==="throw"){const u=k==="throw"?ss(q.at/.3):0;for(const z of[3,5]){const g=z<4?-1:1;o.q[z].slerp(e(qa,lerp(-3.02,-1.5,u),0,-g*.22),.95);o.q[z+1].slerp(e(qa,lerp(-1.05,-.15,u)),.95)}o.q[1].premultiply(e(qa,lerp(-.2,.3,u)))}
+const fk=k==="feint"?q.fk:"",fu=cl(q.at/(q.ad||.42));
+if(k==="gthrow"){const u=ss(q.at/.26),w=q.at>.34?1-ss((q.at-.34)/.16):1;o.q[3].slerp(e(qa,lerp(.75,-2.1,u),0,-.45),w);o.q[4].slerp(e(qa,lerp(-.9,-.15,u)),w);o.q[5].slerp(e(qa,lerp(-1.2,.25,u),0,.2),w*.8);o.q[1].premultiply(e(qa,lerp(-.12,.3,u)*w,lerp(-.55,.35,u)*w,0));o.q[9].slerp(e(qa,-.45,0,.05),w*.5)}
+else if(k==="throwp"||k==="throw"){const u=k==="throw"?ss(q.at/.3):0;for(const z of[3,5]){const g=z<4?-1:1;o.q[z].slerp(e(qa,lerp(-3.02,-1.5,u),0,-g*.22),.95);o.q[z+1].slerp(e(qa,lerp(-1.05,-.15,u)),.95)}o.q[1].premultiply(e(qa,lerp(-.2,.3,u)))}
 else if(q.hold){const w=.95;for(const z of[3,5]){const g=z<4?-1:1;o.q[z].slerp(e(qa,-.75,0,-g*.28),w);o.q[z+1].slerp(e(qa,-1.35,0,0),w)}}
 else if(k==="tackle"){const u=Math.sin(PI*cl(q.at/.45));o.q[0].premultiply(e(qa,-.12*u));o.q[9].slerp(e(qa,-1.05,0,.12),u*.9);o.q[10].slerp(e(qa,.12),u*.9);o.q[7].slerp(e(qa,-.35,0,-.1),u*.6);o.q[8].slerp(e(qa,.9),u*.6);o.p.y-=.12*u}
-else if(k==="feint"){const u=Math.sin(PI*cl(q.at/.42));o.q[0].premultiply(e(qa,.06*u,0,q.fx*-.3*u));o.q[1].premultiply(e(qa,0,q.fx*.35*u,q.fx*.18*u))}
+else if(k==="feint"){const u=Math.sin(PI*fu),arms=w=>{o.q[3].slerp(e(qa,-.2,0,-.85),w);o.q[4].slerp(e(qa,-.55),w);o.q[5].slerp(e(qa,-.2,0,.85),w);o.q[6].slerp(e(qa,-.55),w)};
+if(fk==="step"){/* oyoqlar to'p ustidan aylanadi */const c=cl(fu/.8)*2,L1=c<1,a=(c%1),sw=c>=2?0:Math.sin(PI*a),rd=c>=2?0:Math.sin(PI*2*a),g=(L1?1:-1)*q.fx,H=g>0?[9,10,12]:[7,8,11],K=g>0?[7,8]:[9,10],sg=g>0?1:-1;o.q[H[0]].slerp(e(qa,-.75*sw,0,sg*(.18+.62*Math.max(0,rd)-.35*Math.max(0,-rd))),.95*Math.min(1,sw*2.2));o.q[H[1]].slerp(e(qa,.55*sw),.9*Math.min(1,sw*2));o.q[K[0]].slerp(e(qa,-.32,0,0),.7);o.q[K[1]].slerp(e(qa,.62),.7);o.p.y-=.1;o.q[1].premultiply(e(qa,.16,g*.3*sw,-g*.24*sw));arms(.7)}
+else if(fk==="roul"){o.p.y-=.07*u;o.q[1].premultiply(e(qa,.12*u,q.fx*.3*u,0));o.q[9].slerp(e(qa,-.55,0,.18),u*.6);o.q[7].slerp(e(qa,.2,0,-.2),u*.5);arms(u)}
+else if(fk==="drag"){const w=Math.sin(PI*cl(fu/.6));o.q[9].slerp(e(qa,lerp(-.95,.1,cl(fu/.5)),0,.08),w);o.q[10].slerp(e(qa,.35),w);o.q[7].slerp(e(qa,-.4),w*.8);o.q[8].slerp(e(qa,.8),w*.8);o.p.y-=.13*w;o.q[1].premultiply(e(qa,.2*w));arms(w*.8)}
+else if(fk==="knock"){const w=Math.sin(PI*cl(fu/.45));o.q[9].slerp(e(qa,-.85,0,.05),w);o.q[10].slerp(e(qa,.15),w);o.q[1].premultiply(e(qa,.18*u))}
+else{/* yolg'on qadam va keskin burilish */const f1=Math.sin(PI*cl(fu/.5)),f2=Math.sin(PI*cl((fu-.35)/.65)),H=q.fx>0?[7,8]:[9,10],sg=q.fx>0?-1:1;o.q[H[0]].slerp(e(qa,-.35,0,sg*.75),f1*.9);o.q[H[1]].slerp(e(qa,.35),f1*.9);o.p.y-=.13*u;o.q[0].premultiply(e(qa,.05,0,q.fx*(.3*f1-.34*f2)));o.q[1].premultiply(e(qa,.1,q.fx*(.4*f2-.3*f1),q.fx*(.22*f1-.1*f2)));arms(u*.8)}}
 else if(k==="head"){const u=Math.sin(PI*cl((q.at-.1)/.4));o.q[1].premultiply(e(qa,.34*u));o.q[2].premultiply(e(qa,.3*u));o.p.y+=.0}
 /* yonga yurish: oyoqlar harakat tomonga, ko'krak to'pga qaragan */
 const mv=(!k||k==="tackle")&&q.v>1.1;let sd=0;if(mv){sd=Math.PI/2-Math.atan2(q.vy,q.vx)-s.yaw;sd=Math.atan2(Math.sin(sd),Math.cos(sd));if(q.rev)sd=Math.atan2(Math.sin(sd+PI),Math.cos(sd+PI));sd=cl(sd,-1.15,1.15)}
 s.sd=(s.sd||0)+(sd-(s.sd||0))*Math.min(1,dt*12);if(Math.abs(s.sd)>.02){o.q[0].premultiply(e(qa,0,s.sd));o.q[1].premultiply(e(qa,0,-s.sd*.85))}
 /* egilish: tezlanishda oldinga, tormozda orqaga, burilishda ichkariga */
 if(dt>0){const jm=s.lx===undefined||q.cut;const ax=jm?0:(q.vx-s.lx)/dt,az=jm?0:(q.vy-s.lz)/dt,w=Math.min(1,dt*9),m=Math.hypot(ax,az),c=m>26?26/m:1;s.ax=(s.ax||0)+(ax*c-(s.ax||0))*w;s.az=(s.az||0)+(az*c-(s.az||0))*w}s.lx=q.vx;s.lz=q.vy;
-const still=k==="dive"||k==="slide"||k==="fall"||k==="cele"||k==="sad"||k==="throw"||k==="throwp",sn=Math.sin(s.yaw),cs=Math.cos(s.yaw),fw=s.ax*sn+s.az*cs,lt=s.ax*cs-s.az*sn,lp=still?0:cl(fw*.017+Math.max(0,q.v-5)*.018,-.2,.3),lr=still?0:cl(-lt*.021,-.34,.34);
+const still=k==="dive"||k==="slide"||k==="fall"||k==="cele"||k==="sad"||k==="throw"||k==="throwp"||k==="gthrow",sn=Math.sin(s.yaw),cs=Math.cos(s.yaw),fw=s.ax*sn+s.az*cs,lt=s.ax*cs-s.az*sn,lp=still?0:cl(fw*.017+Math.max(0,q.v-5)*.018,-.2,.3),lr=still?0:cl(-lt*.021,-.34,.34);
 s.lp_=(s.lp_||0)+(lp-(s.lp_||0))*Math.min(1,dt*10);s.lr_=(s.lr_||0)+(lr-(s.lr_||0))*Math.min(1,dt*10);
 /* turtilganda muvozanatni yo'qotish */
 if(q.stm>0&&!still){const u=Math.sin(PI*cl(q.stm/.55));o.q[1].premultiply(e(qa,.42*u,0,.16*u*(i%2?1:-1)));o.q[3].slerp(e(qa,-.5,0,-1.05),u*.7);o.q[5].slerp(e(qa,-.3,0,1.15),u*.7);o.p.y-=.05*u}
 if(k!=="dive"&&(s.lp_||s.lr_)){o.q[2].premultiply(e(qa,-s.lp_*.6,0,-s.lr_*.55))}
-R.rotation.order="YXZ";R.rotation.set(k==="dive"?0:s.lp_,s.yaw,k==="dive"?0:s.lr_);write(a,s)}
+const spin=fk==="roul"?q.fx*PI*2*ss(fu):0;R.rotation.order="YXZ";R.rotation.set(k==="dive"?0:s.lp_,s.yaw+spin,k==="dive"?0:s.lr_);write(a,s)}
 export const hasClips=()=>!!D;
