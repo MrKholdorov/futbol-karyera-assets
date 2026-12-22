@@ -1,6 +1,6 @@
 import{Stadium as ST}from"./game3d.js";import{sfx,isMuted,toggleMute,applyVolume}from"./audio.js";
 /* Sozlamalar, pauza, tebranish va avtomatik grafika */
-const CF=window.__cfg=Object.assign({gfx:"auto",fps:30,vol:1,vib:!0,voc:!0,ctl:"joy",wx:"auto"},window.__cfg||{});
+const CF=window.__cfg=Object.assign({gfx:"auto",fps:30,vol:1,vib:!0,voc:!0,ctl:"joy",wx:"auto",len:5,cam:"mid"},window.__cfg||{});
 const save=()=>{try{localStorage.setItem("fk-cfg",JSON.stringify(CF))}catch{}};
 const touch=matchMedia("(pointer:coarse)").matches||/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
 const LV=touch?[[.8,0,512],[1,1,512],[1.25,1,1024],[1.75,1,2048]]:[[.8,0,512],[1,1,1024],[1.5,1,2048],[2,1,2048]];
@@ -47,6 +47,8 @@ ${touch?`<div class="rw"><span>Kadr tezligi</span>${seg("fps",[[30,"30"],[60,"60
 <div class="rw"><label for="pzv">Ovoz</label><input id="pzv" type="range" min="0" max="100" value="${isMuted()?0:Math.round(CF.vol*100)}"></div>
 <div class="rw"><span>Sharhlovchi</span>${seg("voc",[[!0,"Yoniq"],[!1,"O'chiq"]])}</div>
 <div class="rw"><span>Maydonda boshqarish</span>${seg("ctl",[["joy","Joystik"],["tap","Tanlov"]])}</div>
+<div class="rw"><span>O'yin vaqti</span>${seg("len",[[3,"3 daq"],[5,"5 daq"],[8,"8 daq"]])}</div>
+<div class="rw"><span>Kamera</span>${seg("cam",[["near","Yaqin"],["mid","O'rta"],["far","Uzoq"]])}</div>
 <div class="rw"><span>Ob-havo</span>${seg("wx",[["auto","Har xil"],["clear","Ochiq"]])}</div>
 <div class="rw"><span>Tebranish</span>${seg("vib",[[!0,"Yoniq"],[!1,"O'chiq"]])}</div>
 <div class="ft"><button class="p" data-x>${inM?"Davom etish":"Tayyor"}</button></div>
@@ -56,7 +58,7 @@ function open(){if(!pz.hidden)return;inM=!!hud&&!hud.hidden;if(inM){window.__pau
 function close(){if(pz.hidden)return;pz.hidden=!0;if(window.__isPaused&&window.__isPaused()){window.__resume();aud(!0)}}
 pb.addEventListener("click",open);sb.addEventListener("click",()=>{sfx.click();open()});
 for(const e of["pointerdown","pointerup","touchstart"])for(const x of[pb,pz])x.addEventListener(e,v=>v.stopPropagation());
-pz.addEventListener("click",e=>{e.stopPropagation();const b=e.target.closest("button");if(e.target===pz||b&&b.hasAttribute("data-x"))return close();if(!b)return;const k=b.dataset.k,v=b.dataset.v;CF[k]=k==="fps"?+v:k==="vib"||k==="voc"?v==="true":v;if(k==="gfx"){auto=2;good=acc=n=0;apply()}if(k==="vib")buzz(30);save();draw();const f=pz.querySelector(`[data-k="${k}"][data-v="${v}"]`);f&&f.focus({preventScroll:!0})});
+pz.addEventListener("click",e=>{e.stopPropagation();const b=e.target.closest("button");if(e.target===pz||b&&b.hasAttribute("data-x"))return close();if(!b)return;const k=b.dataset.k,v=b.dataset.v;CF[k]=k==="fps"||k==="len"?+v:k==="vib"||k==="voc"?v==="true":v;if(k==="gfx"){auto=2;good=acc=n=0;apply()}if(k==="vib")buzz(30);save();draw();const f=pz.querySelector(`[data-k="${k}"][data-v="${v}"]`);f&&f.focus({preventScroll:!0})});
 pz.addEventListener("input",e=>{CF.vol=e.target.value/100;if(isMuted()!==(CF.vol===0)){const m=document.getElementById("muteBtn");m?m.click():toggleMute()}if(CF.vol===0)CF.vol=1;applyVolume();save()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"||e.key==="p"&&!/INPUT|TEXTAREA/.test(e.target.tagName)){if(!pz.hidden)close();else if(hud&&!hud.hidden)open()}});
 if(hud){const u=()=>{pb.hidden=hud.hidden;if(hud.hidden&&inM&&!pz.hidden)close()};new MutationObserver(u).observe(hud,{attributes:!0,attributeFilter:["hidden"]});u()}

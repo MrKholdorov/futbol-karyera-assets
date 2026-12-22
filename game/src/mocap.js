@@ -21,7 +21,7 @@ function read(a,out){for(let i=0;i<NB;i++){const b=a[B[i]];b?out.q[i].copy(b.qua
 out.p.set(0,a.hips.position.y,0);const r=a.root.rotation;if(r.x||r.z){qc.setFromEuler(ea.set(r.x,r.y,r.z));qb.setFromAxisAngle(Y,-r.y);qc.premultiply(qb);out.q[0].premultiply(qc);out.p.applyQuaternion(qc)}return out}
 const GAIT=["walk","jog","run","sprint"];
 function gait(s,v,dt,out){const c=GAIT.map(n=>C[n]);let i=0;while(i<2&&v>c[i+1].v)i++;const w=cl((v-c[i].v)/(c[i+1].v-c[i].v));const vv=lerp(c[i].v,c[i+1].v,w),d=lerp(dur(GAIT[i]),dur(GAIT[i+1]),w);
-s.ph+=dt/d*cl(v/vv,.55,1.75);samp(GAIT[i],0,out,s.ph);if(w>.01){samp(GAIT[i+1],0,P3,s.ph);out.mix(P3,w)}return out}
+s.ph+=dt/d*cl(v/vv,.55,1.75)*(s.rev?-1:1);samp(GAIT[i],0,out,s.ph);if(w>.01){samp(GAIT[i+1],0,P3,s.ph);out.mix(P3,w)}return out}
 const e=(q,x,y=0,z=0)=>q.setFromEuler(ea.set(x,y,z));
 // goalkeeper dive. pr 0..1 take-off to full stretch, af = seconds after the reach
 function dive(a,s,d,out){const{pr,af,dir,th,hy0,hx,hy,tgt}=d;samp("gk",0,out);const load=Math.sin(PI*cl(pr/.38)),go=ss((pr-.18)/.82);
@@ -42,7 +42,7 @@ const KM=["k3","k6","k11"];
 const seqKick=.36;// seconds of wind-up before contact in passing play
 function key(a,st,s,isK,i){const m=a.mode;if(m==="celebrate")return"c:"+(a.celeb||"hop");return m}
 function target(a,st,s,dt,v,isK,i,out){const m=a.mode;read(a,out);s.kick&&m!=="kick"&&m!=="run"&&st.mode!=="replay"&&(s.kick=null);
-if(s.kick)return samp(s.kick.n,s.kick.t,out),out.p.x=out.p.z=0,out;
+if(s.kick){samp(s.kick.n,s.kick.t,out);out.p.x=out.p.z=0;if(s.kick.lv&&v>1.2){P2.copy(out);gait(s,v,dt,out);const w=cl(1-(v-2)*.09,.45,1)*Math.min(1,s.kick.w);out.mix(P2,w)}return out}
 switch(m){
 case"run":return v<.35?samp("idle",s.t+i*1.7,out):gait(s,v,dt,out);
 case"airplane":{P2.copy(out);v<.35?samp("idle",s.t,out):gait(s,v,dt,out);const w=ss(s.mt*3);for(const k of[3,4,5,6])out.q[k].slerp(P2.q[k],w);return out}
@@ -60,7 +60,7 @@ case"fall":{samp("roll",s.mt,out);out.p.x*=.4;out.p.z*=.55;return out}
 case"wallJump":{P2.copy(out);samp("jump",.62+cl(a.k)*.78,out);for(const k of[3,4,5,6])out.q[k].slerp(P2.q[k],.85);out.p.x=out.p.z=0;return out}
 case"slide":{const w=ss(s.mt*4);e(out.q[0],-.95,0,.28);out.p.set(0,lerp(.7,.27,w),0);e(out.q[1],.5,.25,0);e(out.q[2],.35);e(out.q[9],-.72,0,.06);e(out.q[10],.12);e(out.q[7],-1.05,0,-.3);e(out.q[8],1.65);e(out.q[11],.3);e(out.q[12],.25);e(out.q[3],.75,0,-.55);e(out.q[4],-.35);e(out.q[5],-.45,0,.95);e(out.q[6],-.5);return out}
 default:return out}}
-function keeperDive(a,st,s,dt,out){const f=st.mode==="fly"||s.f?st.flight||s.f:null;const sc=a.root.scale.x,bx=st.ball.position;let d;
+function keeperDive(a,st,s,dt,out){if(s.ld){s.dv=s.ld;if(s.ld.af<=0)s.lt=0;return dive(a,s,s.ld,out)}const f=st.mode==="fly"||s.f?st.flight||s.f:null;const sc=a.root.scale.x,bx=st.ball.position;let d;
 if(st.mode==="replay"&&st._rp){const r=st._rp;s.f=r.f;const u=Math.min(1,r.t/r.f.dur);d=mk(r.f,u,Math.max(0,r.t-r.f.dur),r.ks.x)}
 else if(f&&st.mode!=="seq"){if(st.flight)s.f=st.flight;const u=Math.min(1,f.t/f.dur);if(u>=1)s.af=(s.af||0)+dt;else s.af=0;d=mk(f,u,s.af,(st.keeperStart||a.root.position).x)}
 else{const k=cl(a.k),dir=a.dir||1;if(k>=1)s.af=(s.af||0)+dt;else s.af=0;va.copy(bx).sub(a.root.position).divideScalar(sc);d={pr:k,af:s.af,dir,th:1.25-.35*(a.high||0),hx:dir*.25,hy:.62+.5*(a.high||0),tgt:{x:cl(va.x*Math.cos(a.root.rotation.y)-va.z*Math.sin(a.root.rotation.y),-1.6,1.6),y:cl(va.y,.1,2.2),z:.12},hug:0};s.rx=null}
@@ -71,7 +71,7 @@ const af0=d=>d.af<=0;
 function foot(a,p){let lo=9;for(let k=0;k<2;k++){const x=k?.092:-.092,L=k?9:7,F=k?12:11;va.set(x,-.05,0).applyQuaternion(p.q[0]).add(p.p);qa.copy(p.q[0]).multiply(p.q[L]);va.add(vb.set(0,-.4,0).applyQuaternion(qa));qa.multiply(p.q[L+1]);va.add(vb.set(0,-.37,0).applyQuaternion(qa));qa.multiply(p.q[F]);lo=Math.min(lo,va.y+vb.set(0,-.06,.155).applyQuaternion(qa).y,va.y+vb.set(0,-.06,-.05).applyQuaternion(qa).y)}return lo}
 const SW={kick:.12,fall:.12,slide:.14,dive:.07,celebrate:.22,run:.16,airplane:.2,wallJump:.12};
 function step(a,st,i,dt,isK){let s=a._m;const R=a.root,p=R.position;if(!s){s=a._m={t:Math.random()*20,ph:Math.random(),mt:0,k:"",o:new Pose,fr:new Pose,tg:new Pose,b:1,bd:.2,lp:p.clone(),v:0,vs:0,yaw:R.rotation.y,fresh:1}}
-s.t+=dt;s.mt+=dt;const dx=p.x-s.lp.x,dz=p.z-s.lp.z,ds=Math.hypot(dx,dz);const jump=ds>1.2;if(dt>0){const v=jump?0:ds/dt/R.scale.x;s.v+=(Math.min(9,v)-s.v)*Math.min(1,dt*14);const c=Math.cos(R.rotation.y),n=Math.sin(R.rotation.y);s.vs+=((jump?0:(dx*c-dz*n)/dt)-s.vs)*Math.min(1,dt*10)}s.lp.copy(p);
+s.t+=dt;s.mt+=dt;const dx=p.x-s.lp.x,dz=p.z-s.lp.z,ds=Math.hypot(dx,dz);const jump=ds>1.2;if(dt>0){const v=a.lv!==undefined?a.lv/R.scale.x:jump?0:ds/dt/R.scale.x;s.v+=(Math.min(9,v)-s.v)*Math.min(1,dt*14);const c=Math.cos(R.rotation.y),n=Math.sin(R.rotation.y);s.vs+=((jump?0:(dx*c-dz*n)/dt)-s.vs)*Math.min(1,dt*10)}s.lp.copy(p);
 const isDive=isK&&(a.mode==="dive"||a.mode==="hold"&&s.f&&st.mode!=="seq"||st.mode==="replay"&&st._rp);let k=isDive?"dive":key(a,st,s,isK,i);if(s.kick)k="kick!"+s.kick.id;
 if(k!==s.k){s.fr.copy(s.o);s.b=s.fresh||jump?1:0;s.bd=SW[k.split(":")[0]]||(s.kick?.2:.24);s.k=k;s.mt=0;s.af=0;s.fresh=0;if(!isDive)s.f=null}else if(jump)s.b=1;
 isDive?keeperDive(a,st,s,dt,s.tg):target(a,st,s,dt,s.v,isK,i,s.tg);
@@ -99,3 +99,23 @@ function kickStep(t,a,s,dt){const q=s.kick,c=C[q.n];if(t.mode==="pre"&&t.pre)q.t
 if(q.t>=dur(q.n)-.02){if(t.mode!=="replay"&&t.mode!=="pre"){a.mode="idle";s.kick=null;return}}samp(q.n,q.t,P1);place(t,a,q,P1);q.a=Math.min(1,q.a+dt/.28);const w=ss(q.a);a.root.position.x=lerp(q.fx,a.root.position.x,w);a.root.position.z=lerp(q.fz,a.root.position.z,w);a.root.rotation.y=q.yaw}
 // called right after the original frame step
 export function after(t,dt){if(t.mode==="pre"&&t.pre&&t.actors.shooter._m?.kick)t.pre.t-=dt*(1-CT/LEAD);const r=t._rp;if(!r)t._rk=null;else if(t._kk&&D){if(!t._rk){t._rk={...t._kk,t:C[t._kk.n].k-.55,k:C[t._kk.n].k};r.sp0=r.sp;r.sp=0}const q=t._rk;if(r.sp===0){q.t+=dt*.62;if(q.t>=C[q.n].k){r.sp=r.sp0}}else q.t+=dt*r.sp}}
+
+/* Uzluksiz o'yin uchun: holat simulyatordan keladi. q={f,v,rev,act,at,ad,w,aid,celeb,dive,hold,ball} */
+const LS={mode:"play",ball:null,actors:{shooter:null}};
+export function live(a,q,dt,i,ball,hero){if(!D)return;const R=a.root;LS.ball=ball;LS.actors.shooter=hero;a.lv=q.v;let s=a._m,m="run",dv=false;
+const k=q.act,kk=k==="pass"||k==="shot"||k==="long";
+if(s){s.rev=q.rev;s.ld=null;if(kk&&s.aid!==q.aid){s.aid=q.aid;const n=k==="pass"?"k3":KM[(q.aid+i)%3],w=Math.max(.1,q.w);s.kick={id:++kid,n,t:C[n].k-w-.03,lv:1,w:k==="pass"?.85:1,e:C[n].k+(k==="pass"?.2:.42)}}
+if(s.kick){s.kick.t+=dt;if(s.kick.t>s.kick.e)s.kick=null}}
+if(k==="cele")m="celebrate",a.celeb=q.celeb||"hop";else if(k==="sad")m="sad";else if(k==="fall")m="fall";else if(k==="slide")m="slide";else if(k==="head"){m="wallJump";a.k=cl(q.at/.75)}
+else if(k==="dive"&&q.dive){m="dive";dv=true}else if(q.v<1.15&&!kk&&!(s&&s.kick))m=q.guard?"ready":"idle";
+a.mode=m;R.rotation.set(0,q.f,0);
+if(s&&dv){const d=q.dive,sc=R.scale.x,R0=1.06,dx=d.dy,dir=Math.sign(dx)||1,ad=Math.abs(dx),ky=d.h,th=ad<.45?.12:cl(.45+(ad-.45)*.62+(ky<.7?.35:0)-(ky>1.5?.12:0),.3,1.52),pr=cl(d.t/d.dur),af=Math.max(0,d.t-d.dur);const tg={x:dx/sc,y:ky/sc,z:.14};if(af>0){tg.x+=dir*.42*(1-Math.exp(-4*af));tg.y=Math.max(.12,tg.y-3.6*af*af-.5*af)}
+s.ld={pr,af,dir,th,hx:(dx-dir*R0*sc*Math.sin(th))/sc,hy:cl(ky/sc-R0*Math.cos(th),.3,1.3),tgt:tg,hug:d.hold}}
+s=step(a,LS,i,dt,dv);const o=s.o;
+if(k==="throwp"||k==="throw"){const u=k==="throw"?ss(q.at/.3):0;for(const z of[3,5]){const g=z<4?-1:1;o.q[z].slerp(e(qa,lerp(-3.02,-1.5,u),0,-g*.22),.95);o.q[z+1].slerp(e(qa,lerp(-1.05,-.15,u)),.95)}o.q[1].premultiply(e(qa,lerp(-.2,.3,u)))}
+else if(q.hold){const w=.95;for(const z of[3,5]){const g=z<4?-1:1;o.q[z].slerp(e(qa,-.75,0,-g*.28),w);o.q[z+1].slerp(e(qa,-1.35,0,0),w)}}
+else if(k==="tackle"){const u=Math.sin(PI*cl(q.at/.45));o.q[0].premultiply(e(qa,-.12*u));o.q[9].slerp(e(qa,-1.05,0,.12),u*.9);o.q[10].slerp(e(qa,.12),u*.9);o.q[7].slerp(e(qa,-.35,0,-.1),u*.6);o.q[8].slerp(e(qa,.9),u*.6);o.p.y-=.12*u}
+else if(k==="feint"){const u=Math.sin(PI*cl(q.at/.42));o.q[0].premultiply(e(qa,.06*u,0,q.fx*-.3*u));o.q[1].premultiply(e(qa,0,q.fx*.35*u,q.fx*.18*u))}
+else if(k==="head"){const u=Math.sin(PI*cl((q.at-.1)/.4));o.q[1].premultiply(e(qa,.34*u));o.q[2].premultiply(e(qa,.3*u));o.p.y+=.0}
+R.rotation.y=s.yaw;write(a,s)}
+export const hasClips=()=>!!D;
