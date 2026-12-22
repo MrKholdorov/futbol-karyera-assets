@@ -2,4 +2,4 @@ import*as t from"./train.js";import*as s from"./story.js";import*as l from"./lea
 import{crest as cr,hasCrest as hc}from"./icons.js";
 {const st=document.createElement("style");st.textContent=".sbc{display:inline-flex;margin-right:7px}.sbc .crest{width:22px;height:22px;display:block}.sb-team.r .sbc{margin:0 0 0 7px;order:2}#lineup .crest{vertical-align:-.3em;margin-right:7px;flex:none}@media(max-height:400px){.sbc .crest{width:18px;height:18px}}";document.head.append(st);
 for(const id of["sbA","sbB"]){const e=document.getElementById(id);if(!e)continue;const i=document.createElement("i");i.className="sbc";i.hidden=true;e.before(i);const up=()=>{const n=e.textContent,h=hc(n);i.style.display=h?"":"none";i.hidden=!h;if(h)i.innerHTML=cr(n,22)};new MutationObserver(up).observe(e,{childList:true,characterData:true,subtree:true});up()}
-new Image().src="/crests1.webp"}
+new Image().src="/crests2.webp"}

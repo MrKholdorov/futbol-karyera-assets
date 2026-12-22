@@ -13,7 +13,7 @@ import{Stadium as Cs}from"./game3d.js";import*as e from"./career.js";import*as l
       <div class="col" style="gap:9px;max-width:330px">
         ${a?`<button class="btn" data-act="continue"><span class="lbl">Davom etish<small>${r(t.name)} · ${t.age} yosh, ${r(t.club.name)}</small></span>${u("chevron")}</button>`:""}
         <button class="btn ${a?"ghost":""}" data-act="new">${u("play")} Yangi karyera</button>
-        <button class="btn ghost" data-act="quick">${u("bolt")} Tez o'yin</button><div class="btnrow"><button class="btn ghost sm" data-act="shop">${u("cart")} Do'kon</button><button class="btn ghost sm" data-act="x-more">${u("list")} Ko'proq${l.questsReady()?`<span class="spb">${l.questsReady()}</span>`:""}</button></div>
+        <button class="btn ghost" data-act="wc">${u("trophy")} Jahon chempionati</button><div class="btnrow"><button class="btn ghost sm" data-act="quick">${u("bolt")} Tez o'yin</button><button class="btn ghost sm" data-act="shop">${u("cart")} Do'kon</button><button class="btn ghost sm" data-act="x-more">${u("list")} Ko'proq${l.questsReady()?`<span class="spb">${l.questsReady()}</span>`:""}</button></div>
         ${ot()?`<button class="btn gold sm" data-act="install">${u("play")} Ilovani o'rnatish</button>`:""}
       </div>
     </div>

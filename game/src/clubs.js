@@ -157,7 +157,33 @@ Qozog'iston:0|TYTT|YTYY
 Tojikiston:0|RWWG|WGWW
 Qirg'iziston:0|RYRR|WRWW
 Kolumbiya:0|YNNR|NYNN
-Urugvay:0|SKKK|WSWW`;
+Urugvay:0|SKKK|WSWW
+Chexiya:0|RWBR|WBWW
+Janubiy Afrika:0|YGGY|GYWG
+Bosniya va Gersegovina:0|BWBB|WBWW
+Kanada:0|RWRR|WRWW
+Qatar:0|MWMM|WMWW
+Shveytsariya:0|RWWR|WRRW
+Gaiti:0|BRBB|WBWW
+Shotlandiya:0|NWWN|WNWW
+Paragvay:0|RWBBstripes|NWNN
+Kyurasao:0|BYBB|YBBY
+Ekvador:0|YNNR|NYNN
+Kot-d'Ivuar:0|OWOO|WGWW
+Shvetsiya:0|YBBY|BYBB
+Tunis:0|RWRR|WRWW
+Belgiya:0|RKRR|SWSS
+Misr:0|RWKK|WKWW
+Yangi Zelandiya:0|WKWW|KWKK
+Kabo-Verde:0|BWBB|WBWW
+Iroq:0|GWGG|WGWW
+Norvegiya:0|RNWN|WNWW
+Jazoir:0|WGWW|GWGG
+Avstriya:0|RWWR|KTKK
+Iordaniya:0|WRWW|RWRR
+Kongo DR:0|SRSS|WSWW
+Gana:0|WKWW|RYRR
+Panama:0|RWRR|WRWW`;
 const h32=t=>{let r=2166136261;for(const c of t)r=Math.imul(r^c.charCodeAt(0),16777619)>>>0;return r};
 const mk=(s,id)=>({id,shirt:C[s[0]],trim:C[s[1]],shorts:C[s[2]],socks:C[s[3]],...(s.length>4?{pat:s.slice(4)==="diag"?"sash":s.slice(4)}:{})});
 const KT=new Map(),LV={};
