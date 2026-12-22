@@ -1,18 +1,18 @@
-import{PH,spoken}from"./phrases.js";
+import{PH,HOT,parts}from"./phrases.js";
 /* Jonli sharhlovchi: o'yin hodisalarini kuzatadi, muhimligiga qarab gapiradi.
    Muhimlik: 1 oddiy o'yin, 2 qiziqarli, 3 xavfli, 4 hal qiluvchi, 5 gol */
-const L=52.5,W=34;
+const L=52.5,W=34;export const sur=n=>String(n||"").replace(/^(\S{1,4}\.\s*)+/,"").trim();
 export class Comm{
 constructor(o){Object.assign(this,o);/* sim, my, opp, me, out(line) */this.t=0;this.end=0;this.pr=0;this.q=[];this.gap=1;this.last={};this.cool={};this.own=null;this.chain=0;this.m=new Set;this.lt=-9;this.sh=null;this.first=true;this.adv=0}
-nm(p){return p?p.me?this.me:String(p.n).replace(/^\S\.\s*/,""):""}
+nm(p){return p?p.me?this.me:sur(p.n):""}
 tm(t){return t?this.opp:this.my}
-line(k,v={}){const a=PH[k];if(!a)return null;let i=v.i??(Math.random()*a.length|0);if(v.i==null&&a.length>1&&i===this.last[k])i=(i+1)%a.length;this.last[k]=i;const s=a[i].split("|")[0],sc=this.sim.T.map(T=>T.score),[lead]=spoken(a[i]);
-const txt=s.replace(/\{(\w)\}/g,(_,c)=>c==="p"?this.nm(v.p):c==="a"?this.nm(v.a):c==="t"?this.tm(v.t):c==="m"?this.my:c==="o"?this.opp:c==="s"?`${sc[0]}:${sc[1]}`:"");return{k,txt,id:k+"_"+i,who:lead==="p"&&v.p&&v.p.me?"me":lead==="t"?v.t?"opp":"my":null,p:v.p}}
+line(k,v={}){const a=PH[k];if(!a)return null;let i=v.i??(Math.random()*a.length|0);if(v.i==null&&a.length>1&&i===this.last[k])i=(i+1)%a.length;if(!v.p&&v.i==null){const f=a.findIndex(s=>!s.includes("{p}"));if(a[i].includes("{p}")&&f>=0)i=f}this.last[k]=i;const s=a[i].split("|")[0],sc=this.sim.T.map(T=>T.score);
+const txt=s.replace(/\{(\w)\}/g,(_,c)=>c==="p"?this.nm(v.p):c==="a"?this.nm(v.a):c==="t"?this.tm(v.t):c==="m"?this.my:c==="o"?this.opp:c==="s"?`${sc[0]}:${sc[1]}`:"");return{k,txt,p:v.p,hot:HOT.test(k),parts:parts(a[i]).map(([c,t])=>c==="p"||c==="a"?["n",v[c]&&v[c].me?null:sur(v[c]&&v[c].n)]:c==="t"?["t",this.tm(v.t)]:c==="m"?["t",this.my]:c==="o"?["t",this.opp]:[c,t])}}
 /* navbat: muhimroq gap oddiysini to'xtatadi, q bo'lsa kutib turadi */
 say(k,v,pr=1,{q=0,cd=0,gap=0}={}){if(cd&&this.t<(this.cool[k]||0))return false;if(this.t<this.end+(pr===1?this.gap+gap:0)){if(q){if(this.q.length<4)this.q.push({k,v,pr,x:this.t+q});return true}if(!(pr>this.pr&&pr>1))return false;if(pr<this.pr+1)return false}
 if(cd)this.cool[k]=this.t+cd;return this.speak(this.line(k,v),pr)}
 speak(l,pr){if(!l)return false;this.pr=pr;const d=this.out(l,pr)||0;this.end=this.t+Math.max(d,.75+l.txt.length*.042);this.gap=.5+Math.random()*1.5;return true}
-score(){const s=this.sim.T.map(T=>T.score),a=Math.max(...s),b=Math.min(...s);if(a>7)return;this.q.push({raw:{k:"score",txt:`Hisob ${s[0]}:${s[1]}${a===b?", durang":`, ${this.tm(s[0]>s[1]?0:1)} oldinda`}.`,id:`sc${a}${b}`,who:null},pr:4,x:this.t+12})}
+score(){const s=this.sim.T.map(T=>T.score),a=Math.max(...s),b=Math.min(...s);if(a>7)return;this.q.push({raw:{k:"score",txt:`Hisob ${s[0]}:${s[1]}${a===b?", durang":`, ${this.tm(s[0]>s[1]?0:1)} oldinda`}.`,parts:a===b?[["g",`sc${a}${b}`]]:[["g",`sc${a}${b}`],["t",this.tm(s[0]>s[1]?0:1)],["g","ahead"]]},pr:4,x:this.t+12})}
 tick(dt,quiet){this.t+=dt;const s=this.sim,b=s.b;if(this.t>=this.end+.1&&this.q.length){const n=this.q.shift();if(n.x>this.t)n.raw?this.speak(n.raw,n.pr):this.speak(this.line(n.k,n.v),n.pr);return}
 if(this.t>this.end)this.pr=0;if(quiet||s.phase!=="play")return;
 const o=b.own;if(o!==this.own){const p=this.own;if(o){if(this.lo&&this.lo.t!==o.t){if(!b.held&&this.t-this.lt>1&&this.t-(this.sh||-9)>1.5)this.say("inter",{p:o},2,{cd:8});this.chain=0;this.adv=0;this.wt=this.t;this.wx=b.x*s.T[o.t].dir}else if(this.lo&&this.lo!==o)this.chain++;this.lo=o;this.ot=this.t;this.bx=0}this.own=o}

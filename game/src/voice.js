@@ -1,13 +1,25 @@
-import{sfx,isMuted}from"./audio.js";
-/* Sharh ovozi: barcha gaplar bitta faylda, keraklisi so'ralganda ochiladi */
-const FILE="/snd/comm5";let ix=null,bin=null,st=0,seq=0;const buf=new Map;
-/* jonli ovozda yozilgan gaplar: ismsiz aytiladi. MUTE: mayda gaplar faqat yozuvda */
-const MUTE=/^(pass|onball|long|run|attack|wing|clear|hdpass|gk|throw|defl|claim|hold|bump|duel|tackme|slide|combo|chest|poss|nil|many|tired|mid|foul|fk|inter|counter|cross|shot|far|close|fin|power|volley|head|dhead|step|roul|drag|cut|knock|elast|croq|body|fake|chip|sub|o_atk|o_def|o_prs|wave|restart|replay|ast|corner)$/;
+import{sfx,isMuted}from"./audio.js";import{pid}from"./phrases.js";
+/* Sharh ovozi. Umumiy to'plam: gaplar, jamoalar, foydalanuvchi ismlari. Futbolchi ismlari har jamoa uchun alohida
+   faylda, ikki ohangda: c_ xotirjam, h_ hayajonli. Gap bo'laklari jimliksiz, tabiiy pauza bilan ulanadi. */
+const FILE="/snd/comm6",ND="/snd/n6/";let base=null,st=0,seq=0;const buf=new Map,tm=new Map;
 export const key=n=>String(n||"").trim().split(/\s+/)[0].toLowerCase().replace(/[‘’ʻʼ`´]/g,"'");
+const nid=n=>String(n||"").toLowerCase().replace(/[‘’ʻ`]/g,"'").trim();
+/* fayl: 4 bayt sarlavha uzunligi, JSON {id:[o,n,s]}, keyin mp3lar */
+const pack=async u=>{const r=await fetch(u);if(!r.ok||/html/.test(r.headers.get("content-type")||""))throw 0;const b=await r.arrayBuffer(),n=new DataView(b).getUint32(0,true);return{ix:JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,n))),b,o:4+n,u}};
+const team=t=>{const i=base&&base.ix._t[t];if(i===undefined||tm.has(i))return;tm.set(i,null);pack(ND+i+".bin").then(p=>tm.set(i,p)).catch(()=>tm.delete(i))};
+const find=id=>{if(base.ix[id])return[base,id];for(const p of tm.values())if(p&&p.ix[id])return[p,id];return null};
+/* mp3 boshidagi va oxiridagi jimlik har brauzerda har xil: o'zimiz o'lchaymiz */
+const trim=b=>{const x=b.getChannelData(0),q=.006;let i=0,j=x.length-1;while(i<j&&Math.abs(x[i])<q)i++;while(j>i&&Math.abs(x[j])<q)j--;const s=b.sampleRate;i=Math.max(0,i-s*.008);j=Math.min(x.length,j+s*.02);return{b,on:i/s,len:(j-i)/s}};
+let want=[];
 export const V={on:()=>(window.__cfg||{}).voc!==false&&!isMuted(),
-load(){if(st)return;st=1;Promise.all([fetch(FILE+".json").then(r=>{if(!r.ok||!/json/.test(r.headers.get("content-type")||""))throw 0;return r.json()}),fetch(FILE+".bin").then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()})]).then(([j,b])=>{ix=j;bin=b;st=2}).catch(()=>{st=3})},
-get(id){let b=buf.get(id);if(b){buf.delete(id);buf.set(id,b);return b}const[o,n]=ix[id];b=sfx.dec(bin.slice(o,o+n));buf.set(id,b);if(buf.size>40)buf.delete(buf.keys().next().value);return b},
-play(l,names){if(!V.on())return 0;if(st!==2)return 0;
-if(!ix[l.id]||MUTE.test(l.k))return 0;const a=[],n=l.who&&names[l.who]&&"n_"+names[l.who];if(n&&ix[n])a.push(n);a.push(l.id);const me=++seq;Promise.all(a.map(V.get)).then(B=>{if(me===seq&&V.on())sfx.talk(B)}).catch(()=>{});return a.reduce((s,i)=>s+ix[i][2],.05)},
+load(T){if(T){want=T;for(const[i]of tm)if(!T.some(t=>base&&base.ix._t[t]===i))tm.delete(i)}if(st===2)return want.forEach(team);if(st===1)return;st=1;pack(FILE+".bin").then(p=>{base=p;st=2;want.forEach(team)}).catch(()=>{st=0})},
+get([p,id]){const k=p.u+id;let b=buf.get(k);if(b){buf.delete(k);buf.set(k,b);return b}const[o,n]=p.ix[id];b=Promise.resolve(sfx.dec(p.b.slice(p.o+o,p.o+o+n))).then(trim);buf.set(k,b);if(buf.size>60)buf.delete(buf.keys().next().value);return b},
+play(l,me){if(!V.on()||st!==2||!l.parts)return 0;const a=[],m=l.hot?"h_":"c_";let pv=null,dur=.05;
+for(const[c,t]of l.parts){let f;if(c==="x")f=find(pid(t));else if(c==="g"){f=find(t);const n=t+"b";if(base.ix[n]&&Math.random()<.5)f=[base,n]}else if(c==="t")f=find("t_"+String(t).toLowerCase());else f=t===null?find(m+me)||find(m+"#me"):find(m+nid(t))||find((l.hot?"c_":"h_")+nid(t));
+if(!f){if(c==="x"||c==="g")return 0;continue}
+/* pauza: gap tugagan bo'lsa nafas, vergulda silliq ulanish */
+const end=pv&&(pv[0]==="x"?/[.!?]$/.test(pv[1]):pv[0]==="g"),low=c==="x"&&/^[a-z]/.test(t),gap=!pv?0:end?.13:low||c!=="x"&&pv[0]==="x"?.02:c==="g"?.02:.15;
+a.push([f,gap]);dur+=gap+f[0].ix[f[1]][2];pv=[c,t]}
+if(!a.length)return 0;const q=++seq;Promise.all(a.map(x=>V.get(x[0]))).then(B=>{if(q===seq&&V.on())sfx.talk(B.map((b,i)=>({...b,gap:a[i][1]})))}).catch(()=>{});return dur},
 stop(){seq++;sfx.talk(null)}};
-window.__voice=()=>({st,n:ix&&Object.keys(ix).length});
+window.__voice=()=>({st,n:base&&Object.keys(base.ix).length,t:[...tm].map(([k,p])=>[k,p&&Object.keys(p.ix).length])});

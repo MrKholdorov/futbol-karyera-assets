@@ -3,7 +3,7 @@ import{Stadium}from"./game3d.js";import{Comm}from"./comm.js";import{V,key}from".
 const P=Stadium.prototype,hyp=Math.hypot,CF=()=>window.__cfg||{};let cur=null,box=null;
 const show=(t,hot)=>{if(!box){box=document.createElement("div");box.id="lzc";document.getElementById("hud").append(box)}box.textContent=t;box.classList.toggle("hot",!!hot);box.classList.toggle("on",!!t&&CF().sub!==false)};
 class Lahza extends Comm{
-constructor(o){const T=[0,1].map(()=>({score:0,dir:1,p:[],s:{poss:0}}));super({sim:{T,b:{x:0,y:0},phase:"x",min:0},my:o.my,opp:o.opp,me:o.me,out:l=>{show(l.txt,/^goal/.test(l.k)&&l.k!=="goalop");return V.play(l,{me:key(o.me),my:"t_"+o.my.toLowerCase(),opp:"t_"+o.opp.toLowerCase()})}});
+constructor(o){const T=[0,1].map(()=>({score:0,dir:1,p:[],s:{poss:0}}));super({sim:{T,b:{x:0,y:0},phase:"x",min:0},my:o.my,opp:o.opp,me:o.me,out:l=>{show(l.txt,/^goal/.test(l.k)&&l.k!=="goalop");return V.play(l,key(o.me))}});
 this.lz=true;this.hero={me:true,n:o.me,t:0,goals:0};const xi=(a,t)=>(a||[]).map(p=>p.me?this.hero:{n:p.n,t,goals:0});this.xi=[xi(o.xi,0),xi(o.oxi,1)];this.map=new Map;this.n=performance.now();this.iv=setInterval(()=>this.loop(),100);this.say("intro",{},4)}
 pl(a){return this.map.get(a)||this.hero}
 mate(){const X=this.xi[0].filter((p,i)=>i>4&&!p.me);return X[Math.random()*X.length|0]||{n:"",t:0,goals:0}}
@@ -19,7 +19,7 @@ open(g,ctr){this.roles(g.S,g.def);this.hold=null;this.hc=0;this.np=0;this.bx=0;i
 pass(a,X,Z,d,p){const q=this.pl(a);if(q.t===0&&++this.np>=3){this.np=0;if(this.say("combo",{},2,{cd:15}))return}
 if(Math.abs(p.x)>12&&p.z<22&&Math.abs(X)<9)this.say("cross",{p:q},3,{cd:5});else if(p.z-Z>7)this.say("thr",{p:q},2,{cd:6});else if(d>17)this.say("long",{p:q},1,{cd:5});else this.say("pass",{p:q},1,{cd:2.5})}
 beat(a){this.say(a===undefined||this.pl(a).t===0?"cut":"step",{p:a===undefined?this.hero:this.pl(a)},2,{cd:3})}
-lost(g,o,own,k){const p=this.pl(o),h=own&&this.pl(own);if(k==="block")this.say("block",{p},4,{q:1.2});else if(k==="pass")this.say(Math.random()<.5?"inter":"defl",{p},3,{q:1});else if(k==="time")this.say("tack",{i:3},3,{q:1});else if(h&&h.me&&Math.random()<.5)this.say("tackme",{p:h},3,{q:1});else this.say("tack",{p},3,{q:1})}
+lost(g,o,own,k){const p=this.pl(o),h=own&&this.pl(own);if(k==="block")this.say("block",{p},4,{q:1.2});else if(k==="pass")this.say(Math.random()<.5?"inter":"defl",{p},3,{q:1});else if(k==="time")this.say("tack",{i:2},3,{q:1});else if(h&&h.me&&Math.random()<.5)this.say("tackme",{p:h},3,{q:1});else this.say("tack",{p},3,{q:1})}
 won(a,k){this.say(k,{p:this.pl(a)},k==="block"?4:3,{q:1})}
 one(k,a,pr=3,i){this.say(k,{p:a&&this.pl(a),i},pr,{q:2.2})}
 shot(a,D,x={}){const p=this.pl(a);this.sh=this.t;this.ls={p,D,...x};if(x.pen)return;this.say(x.head?"head":x.sk==="chip"?"chip":x.sk==="curve"?"fin":D>22?"far":D<10?"close":x.pw>.85?"power":"shot",{p},3)}
@@ -43,7 +43,7 @@ look(g,dt){const o=g.def?g.car:g.own;if(!o||g.sht)return;if(o!==this.hold){this.
 if(q.z<16.5&&Math.abs(q.x)<17&&this.bx!==o){this.bx=o;const D=g.def?[g.S.actors.shooter,...g.S.actors.mates]:g.S.actors.opps,fr=!D.some(d=>d.root.visible&&!(d._st>0)&&d.root.position.z<q.z+.5&&Math.abs(d.root.position.x-q.x)<5);this.say(fr?"one":"box",{p},3,{cd:5})}
 else if(Math.abs(q.x)>15&&q.z<26)this.say("wing",{p},2,{cd:12});else if(v>5.6&&this.hc>1.2)this.say("run",{p},1,{cd:9});else if(this.hc>1.4)this.say("onball",{p},1,{cd:6})}
 stop(){clearInterval(this.iv);show("");if(window.__cm===this)window.__cm=null;if(cur===this)cur=null}}
-window.__lz=o=>{window.__lzs();V.load();window.__cm=cur=new Lahza(o)};
+window.__lz=o=>{window.__lzs();V.load([o.my,o.opp]);window.__cm=cur=new Lahza(o)};
 window.__lzs=()=>{if(cur){cur.stop();V.stop()}};
 /* xavfsiz chaqiruv: sharh xatosi o'yinni to'xtatmaydi */
 window.__ca=(f,...a)=>{const c=cur;if(c&&c===window.__cm)try{return c[f](...a)}catch(e){console.warn("sharh",e)}};
