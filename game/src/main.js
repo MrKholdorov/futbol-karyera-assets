@@ -54,6 +54,7 @@ import{Stadium as Cs}from"./game3d.js";import*as e from"./career.js";import*as l
         <button data-act="skills">Rivojlanish${t.sp?`<span class="spb">${t.sp}</span>`:""}<small>${t.sp?`${t.sp} ball sarflanmagan`:"Ko'rsatkichlarni oshiring"}</small></button>
         <button data-act="train">Mashq${t.drl&&t.drl.k===`${t.season??t.age}-${s.round}`?"":'<span class="spb">1</span>'}<small>${t.drl&&t.drl.k===`${t.season??t.age}-${s.round}`?"Bu hafta bajarildi":"Haftalik mashq tayyor"}</small></button>
         <button data-act="x-quests">Vazifalar${I?`<span class="spb">${I}</span>`:""}<small>${I?"Mukofot tayyor":"Kunlik va haftalik"}</small></button>
+        <button data-act="online">Onlayn<small>Do'st bilan o'ynash</small></button>
       </div>
     </section>
     <section class="sd">${window.__story?window.__story.card():""}
