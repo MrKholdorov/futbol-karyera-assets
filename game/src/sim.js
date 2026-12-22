@@ -102,7 +102,7 @@ const st=this.set&&this.set.tk===p&&this.set.rel!==1?this.set.type:null;if(this.
 b.own=null;b.held=false;b.hdp=0;b.last=p;b.shot=null;b.tgt=null;b.spin=0;b.bn=0;b.st=st;if(b.h<.05)b.h=0;k.fn(b);p.cool=.5;b.kt=this.t;
 if(st&&this.set.plan){for(const q of this.T[p.t].p){q.wk=null;q.dT=q.dc&&q!==this.set.plan.q?this.t+1.5:0}}
 const T=this.T[p.t];if(k.kind!=="shot"){T.s.pass++;b.pass=1}else b.pass=0;
-this.offs=null;if(st!=="goalkick"&&st!=="corner"&&st!=="throw"){const ln=this.oline(T,p);const s=T.p.filter(q=>q!==p&&!q.off&&q.x*T.dir>ln+.25&&q.x*T.dir>0);if(s.length)this.offs=s}
+this.offs=null;if(!this.drill&&st!=="goalkick"&&st!=="corner"&&st!=="throw"){const ln=this.oline(T,p);const s=T.p.filter(q=>q!==p&&!q.off&&q.x*T.dir>ln+.25&&q.x*T.dir>0);if(s.length)this.offs=s}
 this.emit("kick",{p,pw:hy(b.vx,b.vy,b.vh)/32,kind:k.kind,thr:b.th});b.th=0;this.predict();if(b.tgt&&p.t===this.human)this.ctl(b.tgt)}
 oline(T,p){const xs=this.T[1-T.t].p.filter(q=>!q.off).map(q=>q.x*T.dir).sort((a,c)=>c-a);return Math.max(xs[1]??0,p.x*T.dir,0)}
 err(p,at){const pr=this.press(p);return(.012+.055*(1-at))*(1+(pr<1.6?.8:pr<3?.3:0))*(1+(hy(p.vx,p.vy)>7?.25:0))}

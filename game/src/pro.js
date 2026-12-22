@@ -55,6 +55,7 @@ ${touch?`<div class="rw"><span>Kadr tezligi</span>${seg("fps",[["auto","Avto"],[
 <div class="rw"><span>Kamera</span>${seg("cam",[["near","Yaqin"],["mid","O'rta"],["far","Uzoq"]])}</div>
 <div class="rw"><span>Ob-havo</span>${seg("wx",[["auto","Har xil"],["clear","Ochiq"]])}</div>
 <div class="rw"><span>Tebranish</span>${seg("vib",[[!0,"Yoniq"],[!1,"O'chiq"]])}</div>
+<div class="rw"><span>Tugmalar joyi va o'lchami</span><div class="sg"><button data-l>Moslash</button></div></div>
 <div class="ft"><button data-g>Boshqaruv qo'llanmasi</button><button class="p" data-x>${inM?"Davom etish":"Tayyor"}</button></div>
 ${inM?"":`<small>${touch?"60 kadr silliqroq, lekin batareyani tezroq sarflaydi. ":""}Sharhlovchi ovozi: Ovoz TTS v1, OvozAI (Apache 2.0). Harakatlar: mocap.cs.cmu.edu. The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.</small>`}</div>`}
 const aud=on=>(window.__fkAudio||[]).forEach(c=>{try{on?c.resume():c.suspend()}catch{}});
@@ -62,7 +63,7 @@ function open(){if(!pz.hidden)return;inM=!!hud&&!hud.hidden;if(inM){window.__pau
 function close(){if(pz.hidden)return;pz.hidden=!0;gd=!1;if(window.__isPaused&&window.__isPaused()){window.__resume();aud(!0)}}
 pb.addEventListener("click",open);sb.addEventListener("click",()=>{sfx.click();open()});
 for(const e of["pointerdown","pointerup","touchstart"])for(const x of[pb,vb,pz])x.addEventListener(e,v=>v.stopPropagation());
-pz.addEventListener("click",e=>{e.stopPropagation();const b=e.target.closest("button");if(e.target===pz||b&&b.hasAttribute("data-x"))return close();if(!b)return;if(b.hasAttribute("data-g")){gd=!gd;draw();pz.scrollTop=0;return}const k=b.dataset.k,v=b.dataset.v;CF[k]=k==="fps"&&v!=="auto"||k==="len"?+v:k==="vib"||k==="voc"||k==="sub"?v==="true":v;if(k==="gfx"){auto=2;good=acc=n=0;apply()}if(k==="vib")buzz(30);save();draw();vs();const f=pz.querySelector(`[data-k="${k}"][data-v="${v}"]`);f&&f.focus({preventScroll:!0})});
+pz.addEventListener("click",e=>{e.stopPropagation();const b=e.target.closest("button");if(e.target===pz||b&&b.hasAttribute("data-x"))return close();if(!b)return;if(b.hasAttribute("data-l")){pz.hidden=!0;window.__lay.open(()=>{pz.hidden=!1;const f=pz.querySelector("[data-l]");f&&f.focus({preventScroll:!0})});return}if(b.hasAttribute("data-g")){gd=!gd;draw();pz.scrollTop=0;return}const k=b.dataset.k,v=b.dataset.v;CF[k]=k==="fps"&&v!=="auto"||k==="len"?+v:k==="vib"||k==="voc"||k==="sub"?v==="true":v;if(k==="gfx"){auto=2;good=acc=n=0;apply()}if(k==="vib")buzz(30);save();draw();vs();const f=pz.querySelector(`[data-k="${k}"][data-v="${v}"]`);f&&f.focus({preventScroll:!0})});
 pz.addEventListener("input",e=>{CF.vol=e.target.value/100;if(isMuted()!==(CF.vol===0)){const m=document.getElementById("muteBtn");m?m.click():toggleMute()}if(CF.vol===0)CF.vol=1;applyVolume();save()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"||e.key==="p"&&!/INPUT|TEXTAREA/.test(e.target.tagName)){if(!pz.hidden)close();else if(hud&&!hud.hidden)open()}});
 if(hud){const u=()=>{pb.hidden=vb.hidden=hud.hidden;if(hud.hidden&&inM&&!pz.hidden)close()};new MutationObserver(u).observe(hud,{attributes:!0,attributeFilter:["hidden"]});u()}
