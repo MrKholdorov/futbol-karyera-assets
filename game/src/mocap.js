@@ -81,7 +81,7 @@ const o=s.o;if(!isDive&&a.mode!=="fall"&&a.mode!=="slide"){const lo=foot(a,o);if
 if(st.ball&&!["celebrate","airplane","fall","sad"].includes(a.mode)){const bx=st.ball.position.x-p.x,bz=st.ball.position.z-p.z;let y=Math.atan2(bx,bz)-R.rotation.y;y=Math.atan2(Math.sin(y),Math.cos(y));y=Math.abs(y)>2.2?0:cl(y,-.9,.9)*.6;s.hy=(s.hy||0)+(y-(s.hy||0))*Math.min(1,dt*5);if(!isDive)o.q[2].premultiply(qa.setFromAxisAngle(Y,s.hy))}
 let dy=R.rotation.y-s.yaw;dy=Math.atan2(Math.sin(dy),Math.cos(dy));s.yaw=jump||s.kick?R.rotation.y:s.yaw+dy*Math.min(1,dt*11);
 return s}
-function write(a,s){const o=s.o;for(let i=0;i<NB;i++){const b=a[B[i]];b&&b.quaternion.copy(o.q[i])}a.hips.position.copy(o.p);va.copy(HP).applyQuaternion(o.q[2]);a.head.position.set(HP.x-va.x,.74+HP.y-va.y,HP.z-va.z)}
+function write(a,s){const o=s.o;for(let i=0;i<NB;i++){const b=a[B[i]];b&&b.quaternion.copy(o.q[i])}a.hips.position.copy(o.p);va.copy(HP).applyQuaternion(o.q[2]);a.head.position.set(HP.x-va.x,.785+HP.y-va.y,HP.z-va.z)}
 export function pose(a,st,dt,i=0){if(!D)return;const s=step(a,st,i,dt,false);write(a,s);a.root.rotation.x=a.root.rotation.z=0}
 export function install(t){if(t._mc)return;t._mc=1;const r=t.renderer,rd=r.render.bind(r);let last=performance.now();const sv=[];
 r.render=function(sc,cam){const now=performance.now();let dt=Math.min(.05,(now-last)/1e3);last=now;const A=t.actors;if(!D||!A||sc!==t.scene)return rd(sc,cam);if(window.__mcdt!==undefined)dt=window.__mcdt;
