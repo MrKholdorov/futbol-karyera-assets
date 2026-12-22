@@ -212,7 +212,7 @@ function market() {
     X.setScreen('market', `<div class="col" style="flex:1"><div class="rowhead"><h2>Transfer bozori</h2><button class="iconbtn" data-act="more" aria-label="Orqaga">${icon('back')}</button></div><div class="empty glass pad"><p>Bu mavsum bozor oynasidan foydalandingiz. Keyingi mavsumda qaytib keling.</p></div></div>`, 'full');
     return;
   }
-  offersRef = C.transferOffers(s, S.lvl('scout'));
+  offersRef = C.transferOffers(s, S.lvl('scout') + (s.fame >= 120 ? 1 : 0) + (s.st && s.st.wish ? 1 : 0));
   drawMarket();
 }
 function drawMarket() {

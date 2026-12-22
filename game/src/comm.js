@@ -30,10 +30,12 @@ const m=s.min,A=s.T[0].score,B=s.T[1].score,once=(k,c,f)=>{if(c&&!this.m.has(k)&
 once("m30",m>=30&&m<40,()=>this.say("m30",{},2));once("m60",m>=60&&m<70,()=>this.say("m60",{},2));once("m75",m>=75&&m<82,()=>this.say("m75",{},2));
 once("m85",m>=85&&m<90,()=>this.say(A===B?"m85d":A>B?"m85w":"m85l",{},3));once("add",s.hf===2&&s.ht>s.half,()=>this.say("add",{},3));
 if(this.t>this.end+3.2){const P=s.T[0].s.poss,Q=s.T[1].s.poss,r=P/(P+Q||1),me=s.T[0].p.find(p=>p.me&&!p.off),c=[];if(m>15&&(r>.6||r<.4))c.push(["poss",{t:r>.5?0:1},40]);if(m>25&&!A&&!B)c.push(["nil",{},50]);if(A+B>3)c.push(["many",{},60]);if(me&&me.st<.3&&m>55)c.push(["tired",{p:me},60]);c.push(["mid",{},22]);const z=c.filter(x=>!(this.t<(this.cool[x[0]]||0)))[0];z&&this.say(z[0],z[1],1,{cd:z[2]})}}
+walk(){this.first=2;this.say("intro",{},4);this.q.push({k:"walk",pr:4,x:this.t+9})}
 ev(e){const s=this.sim,b=s.b,p=e.p;switch(e.k){
-case"cut":this.lo=this.own=null;this.chain=0;if(e.type==="kickoff"){if(this.first){this.first=false;this.say("intro",{},4);this.q.push({k:"start",pr:4,x:this.t+9})}else if(this.h2){this.h2=0;this.say("start2",{},4,{q:4})}else this.say("restart",{},2,{q:2.5})}
+case"so":if(e.ok){this.pn=0;this.say("sogoal",{},5,{q:1})}else if(this.pn){this.pn=0;this.say("penmiss",{},5,{q:1})}if(e.w)this.q.push({k:e.w===1?"sowin":"solose",v:{},pr:5,x:this.t+9});break;
+case"cut":this.lo=this.own=null;this.chain=0;if(e.type==="kickoff"){if(this.first===2){this.first=false;this.q.length=0;this.say("start",{},4,{q:4})}else if(this.first){this.first=false;this.say("intro",{},4);this.q.push({k:"start",pr:4,x:this.t+9})}else if(this.h2){this.h2=0;this.say("start2",{},4,{q:4})}else this.say("restart",{},2,{q:2.5})}
 else if(e.type==="corner")this.say("corner",{t:e.team},3,{q:2.5});else if(e.type==="goalkick")this.say("gk",{},1,{q:1.2,cd:14});else if(e.type==="throw")this.say("throw",{},1,{cd:9});
-else if(e.type==="kick"){const D=Math.hypot(L*s.T[e.team].dir-s.set.x,s.set.y);this.say(D<28?"fkd":"fk",{t:e.team},D<28?3:2,{q:3,cd:3})}else if(e.type==="pen"){this.pn=this.t;this.say("pentk",{p},4,{q:5})}break;
+else if(e.type==="kick"){const D=Math.hypot(L*s.T[e.team].dir-s.set.x,s.set.y);this.say(D<28?"fkd":"fk",{t:e.team},D<28?3:2,{q:3,cd:3})}else if(e.type==="pen"){this.pn=this.t;if(s.so)break;this.say("pentk",{p},4,{q:5})}break;
 case"kick":{const T=s.T[p.t],x=p.x*T.dir;if(e.thr&&x>-5)this.say("thr",{p},2,{cd:10});else if(e.kind==="long"){if(x>20&&Math.abs(p.y)>14)this.say("cross",{p},3,{cd:4});else if(x<-30&&!p.gk&&e.pw>.6)this.say("clear",{p},2,{cd:8});else this.say("long",{p},1,{cd:6})}else if(e.kind==="pass")this.say("pass",{p},1,{cd:3});break}
 case"head":this.say("hdpass",{p},1,{cd:8});break;
 case"shot":{this.sh=this.t;this.ls=e;if(this.pn&&this.t-this.pn<14)break;const k=e.sk==="bike"||e.sk==="dhead"||e.sk==="volley"?e.sk:e.head?"head":e.sk==="chip"||e.sk==="fin"||e.sk==="power"?e.sk:e.D>22?"far":e.D<11?"close":"shot";this.say(e.D>24&&k==="power"?"far":k,{p},3);break}
@@ -49,7 +51,7 @@ case"feint":this.say(e.kind,{p},2,{cd:7});break;
 case"foul":this.q.length=0;if(e.pen){this.say("pen",{t:1-p.t},5);e.card&&this.q.push({k:e.card===2?"red":"yel",v:{p},pr:4,x:this.t+5})}else if(e.card)this.say(e.card===2?"red":"yel",{p},4);else this.say("foul",{p},3);break;
 case"offside":this.say("offs",{p},4);break;
 case"half":this.q.length=0;this.h2=1;this.say("half",{},4);break;
-case"full":{this.q.length=0;const[A,B]=s.T.map(T=>T.score);this.say(A>B?"win":A<B?"lose":"draw",{},5);break}
+case"full":{this.q.length=0;const[A,B]=s.T.map(T=>T.score);if(A===B&&this.ko)break;this.say(A>B?"win":A<B?"lose":"draw",{},5);break}
 case"goal":this.goal(e);break}}
 goal(e){const s=this.sim,p=e.p,t=e.t,A=s.T[t].score,B=s.T[1-t].score,z=this.ls,pn=this.pn&&this.t-this.pn<14;this.q.length=0;this.pr=0;this.pn=0;const Q=(k,v)=>this.q.push({k,v,pr:4,x:this.t+11});
 if(e.og)this.say("og",{},6);else this.say(p.me?"goalme":t?"goalop":"goal",{p},6);

@@ -1,6 +1,6 @@
 import{sfx,isMuted}from"./audio.js";
 /* Sharh ovozi: barcha gaplar bitta faylda, keraklisi so'ralganda ochiladi */
-const FILE="/snd/comm2";let ix=null,bin=null,st=0,seq=0;const buf=new Map;
+const FILE="/snd/comm3";let ix=null,bin=null,st=0,seq=0;const buf=new Map;
 export const key=n=>String(n||"").trim().split(/\s+/)[0].toLowerCase().replace(/[‘’ʻʼ`´]/g,"'");
 export const V={on:()=>(window.__cfg||{}).voc!==false&&!isMuted(),
 load(){if(st)return;st=1;Promise.all([fetch(FILE+".json").then(r=>{if(!r.ok||!/json/.test(r.headers.get("content-type")||""))throw 0;return r.json()}),fetch(FILE+".bin").then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()})]).then(([j,b])=>{ix=j;bin=b;st=2}).catch(()=>{st=3})},
