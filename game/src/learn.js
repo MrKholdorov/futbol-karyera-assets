@@ -1,7 +1,7 @@
 import*as S from"./store.js";import{sfx}from"./audio.js";import{OPP_KITS}from"./characters.js";
 /* Boshqaruv darsi: har bosqichda bitta tugma yoki surish o'rgatiladi */
 const hy=Math.hypot,L=52.5,PI=Math.PI,TC=matchMedia("(pointer:coarse)").matches||navigator.maxTouchPoints>0;
-const NM={step:"qaychi",rain:"kamalak",drag:"orqaga tortish",roul:"ruletka",elast:"elastiko",knock:"otib o'tish",cut:"burilish",croq:"kroketa",body:"tana bilan aldash",fake:"yolg'on zarba"};
+const NM={step:"qaychi",rain:"kamalak",drag:"orqaga tortish",roul:"ruletka",elast:"elastiko",knock:"otib o'tish",cut:"burilish",croq:"kroketa",body:"tana bilan aldash",fake:"yolg'on zarba",sharp:"keskin tegish"};
 export const COIN=10;
 /* t: telefon matni, k: klaviatura matni, b: tugma, a: surish yo'nalishi */
 export const STEPS=[
@@ -15,6 +15,9 @@ export const STEPS=[
 {t:"ZARBA ni ushlab, tepaga suring: darvozabon ustidan oshirib tepish",k:"K ni ushlab, Alt + yuqori strelka: oshirib tepish",b:"sh",a:"u",go(d){d.show(d.gk);d.give(d.me,L-19,-3,.15);d.place(d.gk,L-7,-1,PI)},ev(d,e){if(e.k==="shot"){if(e.sk!=="chip")d.end(0,"Qo'yib yuborishdan oldin tepaga suring",0);else d.sh=d.t}else if(e.k==="dgoal"&&d.sh)d.end(1,"GOOOL!",1)},tick(d){if(d.sh&&d.t-d.sh>1.8)d.end(1,"Oshirib tepdingiz",1)}},
 {t:"FINT ni bosib tepaga suring: to'p raqib boshi ustidan o'tadi",k:"Space ni ushlab, yuqori strelka: to'p raqib boshi ustidan o'tadi",b:"sk",a:"u",go(d){d.show(d.o);d.give(d.me,-6,0,0);d.place(d.o,-2.6,0,PI)},ev(d,e){d.fint(e,["rain"],"Tepaga suring")},tick(d){d.fok()}},
 {t:"TEZ ni ushlab turib, FINT ni istalgan tomonga suring",k:"Shift bilan Space va istalgan strelka",b:"sk",b2:"sp",a:"x",go(d){d.show(d.o);d.give(d.me,-8,1,0);d.place(d.o,0,1,PI)},ev(d,e){d.fint(e,["knock","cut","croq","body"],"TEZ ni qo'yib yubormang")},tick(d){d.fok()}},
+{t:"TEZ ni ketma-ket ikki marta bosing: to'pni keskin itarib, qochib ketasiz",k:"Shift ni ketma-ket ikki marta bosing: keskin tegish",b:"sp",go(d){d.show(d.o);d.give(d.me,-6,1,0);d.place(d.o,-2.4,1,PI)},ev(d,e){d.fint(e,["sharp"],"TEZ ni ikki marta tez bosing")},tick(d){d.fok()}},
+{t:"OLDINGA ni bosib pastga suring: sherik bo'sh joyga yuguradi",k:"L ni ushlab, Alt + pastki strelka: sherik bo'sh joyga yuguradi",b:"th",a:"d",go(d){d.show(d.m1);d.give(d.me,-10,3,0);d.place(d.m1,0,-5,0);d.mark(d.m1)},ev(d,e){if(e.k==="kick"&&e.p===d.me)d.end(0,"OLDINGA ni bosib, pastga suring",0);else if(e.k==="call")d.cl=d.t},tick(d){if(d.cl){d.m1.tx=d.m1.x+8;d.m1.ty=d.m1.y;d.m1.sp=1;if(d.t-d.cl>1){d.cl=0;d.end(1,"Sherik yugurdi!",1)}}}},
+{t:"Himoya: KUTISH ni bosib turing, raqib yo'lini yopasiz",k:"Himoya: Space ni bosib turing, raqib yo'lini yopasiz",b:"sk",go(d){d.show(d.o);d.give(d.o,6,-1,PI);d.place(d.me,0,1,0);d.mark(d.o);d.jw=0},tick(d,dt){if(d.g.sim.inp.jk)d.jw+=dt;if(d.jw>1.3)d.end(1,"Yo'l yopildi!",1)}},
 {t:"Himoya: OLISH ni bosib turing, futbolchi o'zi to'pga boradi",k:"Himoya: J ni bosib turing, futbolchi o'zi to'pga boradi",b:"pa",go(d){d.show(d.o);d.give(d.o,4,-1,PI);d.place(d.me,-5,2,0);d.mark(d.o)},tick(d){if(d.own(d.me))d.end(1,"To'p sizda!",1)}}];
 /* Drill sinfiga qo'shiladigan usullar */
 export const mix={
@@ -27,7 +30,7 @@ at(){return this.gl&&hy(this.me.x-this.gl[0],this.me.y-this.gl[1])<1.5},
 own(p){return this.g.sim.b.own===p},
 fint(e,ks,t){if(e.k!=="feint"||e.p!==this.me||this.fo)return;ks.includes(e.kind)?(this.fo=this.t,this.fk=e.kind):this.end(0,`Bu ${NM[e.kind]||"boshqa fint"}. ${t}`,0)},
 fok(){if(this.fo&&this.t-this.fo>.95)this.end(1,(n=>n[0].toUpperCase()+n.slice(1)+"!")(NM[this.fk]),1)},
-tick_learn(dt){const q=STEPS[this.i],s=this.g.sim,b=s.b;if(this.fr){this.fr=0;this.gl=this.mp=this.sh=this.fo=this.ret=this.kt=null;this.la={};s.q2=s.buf=null;this.mk.visible=this.rg.visible=false;q.go(this);this.ui&&this.ui(q,TC?q.t:q.k,this.i)}
+tick_learn(dt){const q=STEPS[this.i],s=this.g.sim,b=s.b;if(this.fr){this.fr=0;this.cl=0;this.gl=this.mp=this.sh=this.fo=this.ret=this.kt=null;this.la={};s.q2=s.buf=null;this.mk.visible=this.rg.visible=false;q.go(this);this.ui&&this.ui(q,TC?q.t:q.k,this.i)}
 for(const p of[this.o])if(!p.off)p.stun=.5;if(this.mp){const p=this.mp;this.mk.position.set(p.x,2.75+Math.sin(this.t*5)*.08,p.y)}else if(this.gl)this.mk.position.y=1+Math.sin(this.t*5)*.12;
 q.tick(this,dt);if(this.st!=="go")return;if(this.kt&&this.t-this.kt>6||Math.abs(b.y)>33||Math.abs(b.x)>L+2&&!this.sh)this.end(0,"Yana bir marta",0)},
 ev_learn(e){if(this.st!=="go"||this.fr)return;const q=STEPS[this.i];if(e.k==="kick"&&e.p===this.me)this.kt=this.t;q.ev&&q.ev(this,e);if(this.st==="go"&&e.k==="dout"&&!this.sh)this.end(0,"Yana bir marta",0)}};
