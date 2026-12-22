@@ -1,6 +1,6 @@
 import{Stadium as ST}from"./game3d.js";import{sfx,isMuted,toggleMute,applyVolume}from"./audio.js";
 /* Sozlamalar, pauza, tebranish va avtomatik grafika */
-const CF=window.__cfg=Object.assign({gfx:"auto",fps:30,vol:1,vib:!0,voc:!0,ctl:"joy",wx:"auto",len:5,cam:"mid",spd:"mid"},window.__cfg||{});if(!CF.f2){CF.f2=1;if(CF.fps!==60)CF.fps="auto"}
+const CF=window.__cfg=Object.assign({gfx:"auto",fps:30,vol:1,vib:!0,voc:!0,ctl:"joy",wx:"auto",len:5,cam:"mid",spd:"mid",sty:"bal"},window.__cfg||{});if(!CF.f2){CF.f2=1;if(CF.fps!==60)CF.fps="auto"}
 const save=()=>{try{localStorage.setItem("fk-cfg",JSON.stringify(CF))}catch{}};
 const touch=matchMedia("(pointer:coarse)").matches||/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
 const LV=touch?[[.8,0,512],[1,1,512],[1.25,1,1024],[1.75,1,2048]]:[[.8,0,512],[1,1,1024],[1.5,1,2048],[2,1,2048]];
@@ -49,6 +49,7 @@ ${touch?`<div class="rw"><span>Kadr tezligi</span>${seg("fps",[["auto","Avto"],[
 <div class="rw"><span>Maydonda boshqarish</span>${seg("ctl",[["joy","Joystik"],["tap","Tanlov"]])}</div>
 <div class="rw"><span>O'yin vaqti</span>${seg("len",[[3,"3 daq"],[5,"5 daq"],[8,"8 daq"]])}</div>
 <div class="rw"><span>O'yin tezligi</span>${seg("spd",[["slow","Sekin"],["mid","O'rta"],["fast","Tez"]])}</div>
+<div class="rw"><span>Jamoa uslubi</span>${seg("sty",[["bal","Muvozanat"],["press","Pressing"],["poss","Nazorat"],["count","Qarshi"],["block","Himoya"]])}</div>
 <div class="rw"><span>Kamera</span>${seg("cam",[["near","Yaqin"],["mid","O'rta"],["far","Uzoq"]])}</div>
 <div class="rw"><span>Ob-havo</span>${seg("wx",[["auto","Har xil"],["clear","Ochiq"]])}</div>
 <div class="rw"><span>Tebranish</span>${seg("vib",[[!0,"Yoniq"],[!1,"O'chiq"]])}</div>
