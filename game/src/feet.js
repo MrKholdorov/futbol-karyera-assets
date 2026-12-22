@@ -9,7 +9,7 @@ const h=V(),kn=V(),an=V(),g1=Q(),g2=Q(),g3=Q(),t1=V(),t2=V(),d=V(),pv=V(),r=Q(),
 function chain(o,k){const l=L[k];h.set(l.x,-.05,0).applyQuaternion(o.q[0]).add(o.p);g1.copy(o.q[0]).multiply(o.q[l.a]);kn.set(0,-A,0).applyQuaternion(g1).add(h);g2.copy(g1).multiply(o.q[l.b]);an.set(0,-B,0).applyQuaternion(g2).add(kn);g3.copy(g2).multiply(o.q[l.f])}
 /* ikki bo'g'inli IK: to'piqni t nuqtaga olib boradi, tizza yo'nalishi va oyoq kafti burchagi saqlanadi */
 function leg(o,k,t){chain(o,k);const l=L[k];d.copy(t).sub(h);const n=cl(d.length(),.2,A+B-.004);if(n<1e-4)return;d.normalize();
-pv.copy(kn).sub(h);pv.addScaledVector(d,-pv.dot(d));if(pv.lengthSq()<4e-4){pv.set(0,0,1).applyQuaternion(o.q[0]);pv.addScaledVector(d,-pv.dot(d))}pv.normalize();
+pv.copy(kn).sub(h);/* tizza hech qachon orqaga bukilmasin */t1.set(0,0,.05).applyQuaternion(o.q[0]);pv.add(t1);pv.addScaledVector(d,-pv.dot(d));if(pv.lengthSq()<4e-4){pv.set(0,0,1).applyQuaternion(o.q[0]);pv.addScaledVector(d,-pv.dot(d))}pv.normalize();
 const c=cl((A*A+n*n-B*B)/(2*A*n),-1,1),s=Math.sqrt(1-c*c);t1.copy(kn).sub(h).normalize();t2.copy(d).multiplyScalar(c).addScaledVector(pv,s);const K=t2.clone().multiplyScalar(A).add(h);
 r.setFromUnitVectors(t1,t2);g1.premultiply(r);const E=d.multiplyScalar(n).add(h);t1.copy(an).sub(kn).normalize();t2.copy(E).sub(K).normalize();r.setFromUnitVectors(t1,t2);g2.premultiply(r);
 o.q[l.a].copy(i1.copy(o.q[0]).invert().multiply(g1));o.q[l.b].copy(i1.copy(g1).invert().multiply(g2));o.q[l.f].copy(i1.copy(g2).invert().multiply(g3))}
@@ -25,10 +25,11 @@ else{s.kb=null;/* dribling: to'p oyoqqa eng yaqin paytda */
 if(q.tk!=null&&!q.act&&!q.cue&&bw&&q.v>1.2&&bl.y<.3){const e=Math.abs(q.tk-Math.round(q.tk));kw=cl(1-e/.13)*.9;if(kw>0){if(s.dk==null){chain(o,0);const z0=an.z;chain(o,1);s.dk=an.z>z0?1:0}kl=s.dk}}if(kw<=0)s.dk=null}
 /* zarba paytida tana to'p yoniga keladi: tayanch oyoq to'p yonida turadi */
 if(kick&&!kb){const e=q.at-q.w,u=e<0?cl(1+e/.16):cl(1-e/.24),w=u*u*(3-2*u);o.p.x+=(q.rf?1:-1)*.17*w;o.p.z+=.13*w}
-for(let k=0;k<2;k++){const f=F[k];chain(o,k);wp.set(0,-.06,.05).applyQuaternion(g3).add(an);const y=wp.y;wp.multiplyScalar(sc).applyQuaternion(R.quaternion).add(R.position);
+const free=q.cue==="sole"||q.cue==="out"||q.cue==="reach"?q.rf?0:1:-1;
+for(let k=0;k<2;k++){const f=F[k];if(k===free){f.on=false;f.ox=f.oz=0;f.px=null;continue}chain(o,k);wp.set(0,-.06,.05).applyQuaternion(g3).add(an);const y=wp.y;wp.multiplyScalar(sc).applyQuaternion(R.quaternion).add(R.position);
 if(k===kl&&kw>.01){f.on=false;f.px=wp.x;f.pz=wp.z;f.ox=f.oz=0;/* kaft to'pning orqa tomoniga tegadi */tg.set(0,-.045,.1).applyQuaternion(g3);const D=q.act==="shot"||q.act==="long"?.13:.12;tg.set(bl.x-tg.x*.6,Math.max(.07,bl.y-tg.y-.02),bl.z-tg.z-D);const m=tg.distanceTo(an),w=kw*(m>.6?.6/m:1);tg.lerpVectors(an,tg,w);leg(o,k,tg);continue}
 const vx=f.px===null||dt<=0?99:(wp.x-f.px)/dt,vz=f.px===null||dt<=0?0:(wp.z-f.pz)/dt,v=Math.hypot(vx,vz);f.px=wp.x;f.pz=wp.z;
 if(!f.on&&y<.05&&v<1.1+q.v*.55){f.on=true;f.x=wp.x+f.ox;f.z=wp.z+f.oz}
-if(f.on){f.ox=f.x-wp.x;f.oz=f.z-wp.z;const D=Math.hypot(f.ox,f.oz);if(y>.085||D>.36||v>2.2+q.v*.9)f.on=false;else if(D>.2){const z=Math.min(1,dt*5);f.x-=f.ox*z;f.z-=f.oz*z}}
+if(f.on){f.ox=f.x-wp.x;f.oz=f.z-wp.z;const D=Math.hypot(f.ox,f.oz);if(y>.085||D>(q.act==="tackle"||q.cue?.14:.36)||v>2.2+q.v*.9)f.on=false;else if(D>.2){const z=Math.min(1,dt*5);f.x-=f.ox*z;f.z-=f.oz*z}}
 if(!f.on){const z=Math.exp(-dt*15);f.ox*=z;f.oz*=z}
 if(Math.abs(f.ox)+Math.abs(f.oz)>.004){tg.set(f.ox,0,f.oz).applyQuaternion(iq).divideScalar(sc);tg.y=0;leg(o,k,tg.add(an))}}}
