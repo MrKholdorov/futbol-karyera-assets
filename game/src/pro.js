@@ -46,7 +46,7 @@ function draw(){pz.innerHTML=`<div class="bx"><h3>${inM?"O'yin to'xtatildi":"Soz
 ${touch?`<div class="rw"><span>Kadr tezligi</span>${seg("fps",[[30,"30"],[60,"60"]])}</div>`:""}
 <div class="rw"><label for="pzv">Ovoz</label><input id="pzv" type="range" min="0" max="100" value="${isMuted()?0:Math.round(CF.vol*100)}"></div>
 <div class="rw"><span>Sharhlovchi</span>${seg("voc",[[!0,"Yoniq"],[!1,"O'chiq"]])}</div>
-<div class="rw"><span>Hujumni boshqarish</span>${seg("ctl",[["joy","Joystik"],["tap","Tanlov"]])}</div>
+<div class="rw"><span>Maydonda boshqarish</span>${seg("ctl",[["joy","Joystik"],["tap","Tanlov"]])}</div>
 <div class="rw"><span>Ob-havo</span>${seg("wx",[["auto","Har xil"],["clear","Ochiq"]])}</div>
 <div class="rw"><span>Tebranish</span>${seg("vib",[[!0,"Yoniq"],[!1,"O'chiq"]])}</div>
 <div class="ft"><button class="p" data-x>${inM?"Davom etish":"Tayyor"}</button></div>
