@@ -83,12 +83,12 @@ function more() {
   const s = X.s(), q = S.questsReady();
   const tiles = [
     ['trophy', 'Kubok javoni', 'cabinet', ''], ['star', 'Yutuqlar', 'achs', ''], ['gift', 'Vazifalar', 'quests', q ? `<em class="bdg">${q}</em>` : ''], ['list', 'Reyting', 'board', ''],
-    ['shield', 'Darvozabon rejimi', 'keeper', ''], ['bolt', 'Sozlamalar', 'settings', ''],
+    ['bolt', 'Tez o\'yin', 'quick', ''], ['shield', 'Darvozabon rejimi', 'keeper', ''], ['bolt', 'Sozlamalar', 'settings', ''],
   ];
   if (s) { tiles.splice(4, 0, ['heart', 'Jamoa va murabbiy', 'team', ''], ['swap', 'Transfer bozori', 'market', '']); }
   X.setScreen('more', `<div class="col" style="flex:1;min-width:0">
     <div class="rowhead"><h2>Ko'proq</h2><button class="iconbtn" data-act="${s ? 'hub' : 'home'}" aria-label="Orqaga">${icon('back')}</button></div>
-    <div class="scroll" style="flex:1;min-height:0"><div class="grid g3 tiles">${tiles.map((t) => `<button class="card tile" data-act="${t[2] === 'keeper' ? 'keeper' : 'x-' + t[2]}">${t[3]}<div class="ico">${icon(t[0])}</div><h3>${t[1]}</h3></button>`).join('')}</div></div></div>`, 'full');
+    <div class="scroll" style="flex:1;min-height:0"><div class="grid g3 tiles">${tiles.map((t) => `<button class="card tile" data-act="${t[2] === 'keeper' || t[2] === 'quick' ? t[2] : 'x-' + t[2]}">${t[3]}<div class="ico">${icon(t[0])}</div><h3>${t[1]}</h3></button>`).join('')}</div></div></div>`, 'full');
 }
 
 // ============================================================ KUBOK JAVONI
