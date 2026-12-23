@@ -1,6 +1,6 @@
 import{Stadium as ST}from"./game3d.js";import{sfx,isMuted,toggleMute,applyVolume}from"./audio.js";
 /* Sozlamalar, pauza, tebranish va avtomatik grafika */
-const C0=window.__cfg||{},CF=window.__cfg=Object.assign(C0,{gfx:"high",fps:30,vol:1,vib:!0,voc:!0,sub:!0,ctl:"joy",wx:"auto",len:5,cam:"mid",hud:"mini",spd:"mid",sty:"bal",...C0});if(!CF.f3){CF.f3=1;if(CF.gfx==="auto")CF.gfx="high"}if(!CF.f2){CF.f2=1;if(CF.fps!==60)CF.fps="auto"}
+const C0=window.__cfg||{},CF=window.__cfg=Object.assign(C0,{gfx:"high",fps:30,vol:1,vib:!0,voc:!0,sub:!0,ctl:"joy",wx:"auto",len:5,cam:"mid",rep:"all",hud:"mini",spd:"mid",sty:"bal",...C0});if(!CF.f3){CF.f3=1;if(CF.gfx==="auto")CF.gfx="high"}if(!CF.f2){CF.f2=1;if(CF.fps!==60)CF.fps="auto"}
 const save=()=>{try{localStorage.setItem("fk-cfg",JSON.stringify(CF))}catch{}};
 const touch=matchMedia("(pointer:coarse)").matches||/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
 /* har daraja: ekranning qisqa tomoni necha piksel, soya, soya sifati. Eng yuqorisi Full HD (1080) */
@@ -58,6 +58,7 @@ ${touch?`<div class="rw"><span>Kadr tezligi</span>${seg("fps",[["auto","Avto"],[
 <div class="rw"><span>O'yin tezligi</span>${seg("spd",[["slow","Sekin"],["mid","O'rta"],["fast","Tez"]])}</div>
 <div class="rw"><span>Jamoa uslubi</span>${seg("sty",[["bal","Muvozanat"],["press","Pressing"],["poss","Nazorat"],["count","Qarshi"],["block","Himoya"]])}</div>
 <div class="rw"><span>Kamera</span>${seg("cam",[["near","Yaqin"],["mid","O'rta"],["far","Uzoq"]])}</div>
+<div class="rw"><span>Takrorlar</span>${seg("rep",[["all","Hammasi"],["goal","Faqat gol"],["off","O'chiq"]])}</div>
 <div class="rw"><span>O'yindagi yozuvlar</span>${seg("hud",[["mini","Ixcham"],["full","To'liq"]])}</div>
 <div class="rw"><span>Ob-havo</span>${seg("wx",[["auto","Har xil"],["clear","Ochiq"]])}</div>
 <div class="rw"><span>Tebranish</span>${seg("vib",[[!0,"Yoniq"],[!1,"O'chiq"]])}</div>

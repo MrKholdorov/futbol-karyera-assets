@@ -1,0 +1,5 @@
+/* charchoq va ismli jamoalar muvozanati: node ft.mjs sim.js seed0 n */
+globalThis.window=globalThis;globalThis.localStorage={getItem(){return null},setItem(){}};const{Sim}=await import(process.argv[2]);const N0=+process.argv[3],N=+process.argv[4];let g=0,sh=0,ps=0,ok=0,v1=0,v2=0,n1=0,n2=0;const F=[],S=[],G=[0,0,0];
+for(let i=N0;i<N0+N;i++){const mk=t=>Array.from({length:11},(_,k)=>({ovr:66,n:'P'+i+t+'_'+k*7}));const s=new Sim({teams:[mk(0),mk(1)],seed:i*7919+3,human:-1,diff:.5,half:150,first:i%2});while(!s.over){s.step(1/60);s.ev.length=0;if(s.tick%30===0)for(const p of s.all)if(!p.gk){const v=Math.hypot(p.vx,p.vy);if(s.hf===1){v1+=v;n1++}else{v2+=v;n2++}}}
+g+=s.T[0].score+s.T[1].score;for(const T of s.T){sh+=T.s.shots;ps+=T.s.pass;ok+=T.s.passOk}for(const p of s.all)if(!p.gk){F.push(p.fat||0);S.push(p.st)}}
+const q=(a,f)=>a.sort((x,y)=>x-y)[a.length*f|0].toFixed(2);console.log(process.argv[2].slice(-20),'gol',(g/N).toFixed(1),'zarba',(sh/N).toFixed(1),'pas%',(ok/ps*100).toFixed(0),'charchoq 10/50/90',q(F,.1),q(F,.5),q(F,.9),'st 10/50/90',q(S,.1),q(S,.5),q(S,.9),'tezlik 1/2-bolim',(v1/n1).toFixed(2),(v2/n2).toFixed(2));

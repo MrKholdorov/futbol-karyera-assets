@@ -29,7 +29,7 @@ if(s.loc==="b"){const c=C.back,d=c.n/c.fps;s.q2+=dt/d*Math.pow(v/c.v,.85);samp("
 /* qoldiq burchak: siljish yozuvi ~80 gradusga, orqaga yurish 180 ga mos */
 export const resid=(s,C)=>s.loc==="s"?cl(wr(s.rel-s.lg*C.shuf.r),-.6,.6):s.loc==="b"?cl(wr(s.rel-PI),-.75,.75):0;
 /* qo'l nishonga (ildizga nisbatan) cho'ziladi */
-function arm(o,m,x,y,z,w){const A=m<0?3:5;v1.set(x,y,z);v2.set(m*.215,.5,0).applyQuaternion(o.q[1]).applyQuaternion(o.q[0]).add(o.p);v1.sub(v2);const L=v1.length();qc.copy(o.q[0]).multiply(o.q[1]).invert();v1.normalize().applyQuaternion(qc);if(v1.z<-.35){v1.z=-.35;v1.normalize()}qa.setFromUnitVectors(DN,v1);const b=Math.acos(cl(L/.6,.3,1));qa.multiply(qb.setFromEuler(ea.set(b*.9,0,0)));o.q[A].slerp(qa,w);o.q[A+1].slerp(qb.setFromEuler(ea.set(-b*1.85-.05,0,0)),w)}
+export function arm(o,m,x,y,z,w){const A=m<0?3:5;v1.set(x,y,z);v2.set(m*.215,.5,0).applyQuaternion(o.q[1]).applyQuaternion(o.q[0]).add(o.p);v1.sub(v2);const L=v1.length();qc.copy(o.q[0]).multiply(o.q[1]).invert();v1.normalize().applyQuaternion(qc);if(v1.z<-.35){v1.z=-.35;v1.normalize()}qa.setFromUnitVectors(DN,v1);const b=Math.acos(cl(L/.6,.3,1));qa.multiply(qb.setFromEuler(ea.set(b*.9,0,0)));o.q[A].slerp(qa,w);o.q[A+1].slerp(qb.setFromEuler(ea.set(-b*1.85-.05,0,0)),w)}
 /* rv: eng yaqin raqib {x,z: dunyo farqi, d: masofa, c: yaqinlashish tezligi} */
 export function body(o,s,q,dt,k,sc,off){const r=q.rv,H=s.H||(s.H={x:0,z:0,a:0,b:0,w:0,sd:1,p:0,c:0});const sn=Math.sin(s.yaw),cs=Math.cos(s.yaw);let lx=0,lz=0;if(r){lx=(r.x*cs-r.z*sn)/sc;lz=(r.x*sn+r.z*cs)/sc}
 const n=Math.hypot(lx,lz)||1,st=q.stm||0;H.c-=dt;
