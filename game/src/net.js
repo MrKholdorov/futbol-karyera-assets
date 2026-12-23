@@ -3,7 +3,9 @@
 const URL_="https://osvwimlggsbbbydezgeh.supabase.co",KEY="sb_publishable_chtyejLX_JyGMUeUTn4JFg_e83PyHEE",PI=Math.PI,hy=Math.hypot,cl=(v,a,b)=>Math.max(a,Math.min(b,v));
 const st=(f,ms)=>(window.__raw?window.__raw.st:setTimeout)(f,ms),now=()=>Date.now()/1e3;
 export const VER=2;
-export async function rpc(fn,a){const c=new AbortController,t=setTimeout(()=>c.abort(),9000);try{const r=await fetch(`${URL_}/rest/v1/rpc/${fn}`,{method:"POST",headers:{apikey:KEY,"content-type":"application/json"},body:JSON.stringify(a),signal:c.signal});const x=await r.text();if(!r.ok)throw new Error(x.slice(0,200));return x?JSON.parse(x):null}finally{clearTimeout(t)}}
+/* email orqali kirish (Supabase Auth) */
+export async function auth(path,a,tok){const c=new AbortController,t=setTimeout(()=>c.abort(),15000);try{const r=await fetch(`${URL_}/auth/v1/${path}`,{method:"POST",headers:{apikey:KEY,"content-type":"application/json",...(tok?{authorization:"Bearer "+tok}:{})},body:JSON.stringify(a||{}),signal:c.signal});let x=null;try{x=await r.json()}catch{}if(!r.ok){const e=new Error("auth "+(x&&(x.error_code||x.code||x.msg)||r.status));e.st=r.status;throw e}return x}finally{clearTimeout(t)}}
+export async function rpc(fn,a,tok){const c=new AbortController,t=setTimeout(()=>c.abort(),9000);try{const r=await fetch(`${URL_}/rest/v1/rpc/${fn}`,{method:"POST",headers:{apikey:KEY,"content-type":"application/json",...(tok?{authorization:"Bearer "+tok}:{})},body:JSON.stringify(a),signal:c.signal});const x=await r.text();if(!r.ok)throw new Error(x.slice(0,200));return x?JSON.parse(x):null}finally{clearTimeout(t)}}
 const b64=b=>{let s="";const u=new Uint8Array(b);for(let i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return btoa(s)},unb=s=>{const x=atob(s),u=new Uint8Array(x.length);for(let i=0;i<x.length;i++)u[i]=x.charCodeAt(i);return u.buffer};
 /* ---------- xona ---------- */
 export class Room{
