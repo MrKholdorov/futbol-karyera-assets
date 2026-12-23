@@ -21,7 +21,7 @@ for(const g of[-1,1]){if(one&&g!==dir)continue;B.copy(A);B.x+=g*(one?0:.075);B.y
 else{/* ushladi: to'p ko'krakka tortiladi */s.gx_=null;const u=ss((D.af-.06)/.3);g0.copy(o.q[0]).multiply(o.q[1]);B.set(0,.24,.27).applyQuaternion(g0).add(o.p);A.set(D.dx/sc+dir*.42*(1-Math.exp(-4*D.af))*(D.th>.5?1:0),Math.max(.13,(D.dh+.1)/sc-3.6*D.af*D.af-.5*D.af),.2/sc);inn(A,o);A.lerp(B,u);/* yetib bo'ladigan masofada */C.copy(A).sub(B);if(C.length()>.42)A.copy(B).addScaledVector(C.normalize(),.42);grip(o,A,1);held=mid(o)}}
 else s.gx_=null;
 /* qo'lda ushlab turish */
-s.hd_=(s.hd_||0)+((q.hold&&k!=="dive"&&k!=="gthrow"?1:0)-(s.hd_||0))*Math.min(1,dt*14);if(s.hd_>.02&&k!=="gthrow"){g0.copy(o.q[0]).multiply(o.q[1]);A.set(0,.2+Math.sin(s.t*2)*.004,.29).applyQuaternion(g0).add(o.p);grip(o,A,s.hd_);if(q.hold)held=mid(o)}
+s.hd_=(s.hd_||0)+((q.hold&&k!=="dive"&&k!=="gthrow"?1:0)-(s.hd_||0))*Math.min(1,dt*14);if(s.hd_>.02&&k!=="gthrow"){g0.copy(o.q[0]).multiply(o.q[1]);A.set(0,.2+Math.sin(s.t*2)*.004,.29).applyQuaternion(g0).add(o.p);const dr=k==="long"?cl((q.at/Math.max(.05,q.w)-.25)/.3):0;/* oyoq bilan uzoqqa: to'p qo'ldan tashlanadi */grip(o,A,s.hd_*(1-dr));if(q.hold&&dr<=0)held=mid(o)}
 if(k==="gthrow"&&q.hold){chain(o,-1);A.set(0,-F-.1,.03).applyQuaternion(g2).add(el);held=A}
 s.hb=held?wor((s.hb||V()).copy(held),R,o):null;
 /* kurash: yaqin qo'l raqibning yelkasi yoki beliga tiraladi */

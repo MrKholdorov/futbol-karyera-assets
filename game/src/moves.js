@@ -33,7 +33,7 @@ export function arm(o,m,x,y,z,w){const A=m<0?3:5;v1.set(x,y,z);v2.set(m*.215,.5,
 /* rv: eng yaqin raqib {x,z: dunyo farqi, d: masofa, c: yaqinlashish tezligi} */
 export function body(o,s,q,dt,k,sc,off){const r=q.rv,H=s.H||(s.H={x:0,z:0,a:0,b:0,w:0,sd:1,p:0,c:0});const sn=Math.sin(s.yaw),cs=Math.cos(s.yaw);let lx=0,lz=0;if(r){lx=(r.x*cs-r.z*sn)/sc;lz=(r.x*sn+r.z*cs)/sc}
 const n=Math.hypot(lx,lz)||1,st=q.stm||0;H.c-=dt;
-if(dt>0&&!off&&r){/* turtki: raqibdan teskari tomonga */let J=0;if(st>(H.p||0)+.1)J=5.2;else if(r.d<.82&&r.c>1.6&&H.c<=0)J=Math.min(3.4,r.c*.75);if(J){H.c=.55;H.a-=lx/n*J;H.b-=lz/n*J;H.dx=lx/n;H.dz=lz/n}}H.p=st;
+if(dt>0&&!off&&r){/* turtki: raqibdan teskari tomonga */let J=0;if(st>(H.p||0)+.1)J=2.2+5*cl((st-.3)/.48);else if(r.d<.82&&r.c>1.6&&H.c<=0)J=Math.min(3.4,r.c*.75);if(J){H.c=.55;H.a-=lx/n*J;H.b-=lz/n*J;H.dx=lx/n;H.dz=lz/n}}H.p=st;
 if(q.cut){H.x=H.z=H.a=H.b=H.w=0}for(let g=Math.min(4,Math.ceil(dt/.012)),h=dt/(g||1);g>0;g--){H.a+=(-120*H.x-12.5*H.a)*h;H.b+=(-120*H.z-12.5*H.b)*h;H.x+=H.a*h;H.z+=H.b*h}
 /* yelkama-yelka: raqib tomonga suyanadi, yaqin qo'l uni ushlab turadi */
 const du=Math.abs(q.du||0),bt=!off&&r&&r.d<1.2&&lz>-.75*n&&(du>.08||q.sh>.1)?Math.max(cl(du*1.4),q.sh||0):0;H.w+=(bt-H.w)*Math.min(1,dt*(bt>H.w?11:6));if(off){H.w=0;return}

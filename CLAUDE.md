@@ -34,6 +34,7 @@ Tekshirish uchun: `window.__mt()` joriy o'yin, `.sim` mantiq. `phase`: play / se
 - 0.9.24: darvozabon turi `p.kp` (0 oldinga chiqadi, 1 chiziqda, 2 oshirmalarga chiqadi) va ishonchi `p.cf`; burchakda juftlik (`pair`, `p.mk`, `p.jb`); uzluksiz aut va jarima (`quick`, `s.qk`, "cut" hodisasida `q`); uzoq aut (`doThrow(p,m,1)`). Uzluksiz aut va jarima onlayn o'yinda (`duo`) o'chiq.
 - 0.9.25: 11 fint qayta yozildi (oyoq-to'p o'rtacha masofasi: qadam 27->5 sm, ruletka 21->5, elastiko 29->11); nishonlashlar qayta yozildi (slide va robot oldin havoda qotib qolardi), 3 ta yangi: sky, punch, heart; gol muallifi 11 m gacha yuguradi, kamera u bilan yuradi.
 - 0.9.26: oyoq qulfi qayta yozildi (chopishda sirpanish 2.05->0.16 m/s, burilishda 1.87->0.53, yonga 2.08->0.33); sprint yozuvidagi 19 sm tos sakrashi tuzatildi (`mend`); qisqa tez qadam (`s.short`); darvozabon qo'li to'pga 0-1 sm, yon qadam, to'p qo'lida turadi; kurashda qo'l tegishi 18->43%; nigoh (`look` match3d.js, `p.lo`). Faqat ko'rinish: simulyator natijalari o'zgarmagan.
+- 0.9.27: burilishda sirpanish 0.53->0.27 m/s, to'xtashda 0.37->0.24; oyoq avval ko'tariladi, keyin suriladi; tovon pasi, voley va darvozabonning uzun zarbasi to'pga 0-1 sm; turtki kuchi 3 daraja (`stm` .3 yengil - .78 kuchli, `trip` body.js); karyeradagi "Tezkor" `qsim` amaliga o'tkazildi (`quick` nomi bosh menyudagi "Tez o'yin" bilan to'qnashib, ishlamay qolgan edi). Yangi amal nomini qo'shishda `A` dagi nomlar bilan to'qnashmasligini tekshiring.
 
 ## Muvozanat me'yori (AI ga qarshi AI, bir o'yinda)
 Gol 2,6-3,2; zarba 16-17; burchakdan gol 0,3; pas aniqligi 67-70%; qo'pollik ~2.
@@ -42,7 +43,7 @@ Kuch koeffitsiyentlarini ismli va ismsiz jamoalarda alohida tekshiring: natija f
 
 ## Harakatlar aniqligi: 0.9.25-0.9.26 da bajarildi
 Oyoq, burilish/to'xtash, silliq ulanish, nigoh, kurashda qo'l, darvozabon qo'li tayyor.
-Qolgan: burilish va to'xtashda sirpanish 0.4-0.5 m/s, kurashda qo'l tegishi yarmidan kam, vaziyatga mos zarba turlari.
+Qolgan: kurashda qo'l tegishi yarmidan kam, vaziyatga mos zarba turlari.
 
 ## Kutilayotgan va eslatmalar
 - Haqiqiy telefonda sinalmagan.
