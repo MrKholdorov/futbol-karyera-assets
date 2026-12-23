@@ -36,7 +36,7 @@ for(let n=0;n<22;n++){const m=r(),z={off:!!(m&128),act:null,at:0,ad:0,w:.15,aid:
 /* hodisalar */
 const sj=(e,d=0)=>{const o={};for(const k in e){const v=e[k];if(v==null||typeof v==="function")continue;if(typeof v==="object"){if("gk"in v&&"id"in v)o[k]={"@":v.id};else if(!d)o[k]=sj(v,1)}else o[k]=typeof v==="number"?Math.round(v*1e3)/1e3:v}return o};
 const uj=(e,s,d=0)=>{const o={};for(const k in e){const v=e[k];if(v&&typeof v==="object")o[k]="@"in v?s.all[((v["@"]|0)+11)%22]:d?undefined:uj(v,s,1);else o[k]=!d&&(k==="t"||k==="team")&&typeof v==="number"?1-v:v}return o};
-const EV=new Set(["kick","shot","goal","save","post","block","feint","claim","tackle","bump","foul","offside","corner","out","throw","half","full","cut","own","head","parry","drop","swap"]);
+const EV=new Set(["kick","shot","goal","save","post","block","feint","claim","tackle","bump","foul","offside","corner","out","throw","half","full","cut","own","head","parry","drop","swap","defl","line","adv","air","stmb"]);
 /* ---------- o'yin davomida ---------- */
 export class Net{
 constructor(room,host){this.room=room;this.host=host;this.q=[];this.evq=[];this.rx=now();this.rt=null;this.iv=.05;this.jt=.01;this.ac=0;this.ls=0;this.in=[0,0,0,0];this.hold=false;room.on.bin=b=>this.bin(b);room.on.msg=m=>this.msg(m)}

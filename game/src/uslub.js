@@ -14,7 +14,8 @@ const FAR=["look","wipe","look","sock","shake","roll","shorts","arms","point"],N
 const rnd=(s,i)=>{s.rs=(s.rs??(i*7919+13)*48271)%2147483647;s.rs=s.rs*48271%2147483647;return s.rs/2147483647};
 const env=(t,d,a=.24,b=.3)=>ss(t/a)*ss((d-t)/b);
 export function pose2(o,n,t,w,i,s,ball,R){const g=i%2?1:-1;
-if(n==="ear"){/* quloqchinini bosib, VAR xonasini tinglaydi */arm(o,1,.17,o.p.y+.62,.05,w);add(o,2,.06*w,-.12*w,-.1*w)}
+if(n==="adv"){/* ustunlik: ikki qo'l oldinga */const u=Math.sin(t*5)*.04;for(const m of[-1,1])arm(o,m,m*.2,o.p.y+.36+u,.62,w)}
+else if(n==="ear"){/* quloqchinini bosib, VAR xonasini tinglaydi */arm(o,1,.17,o.p.y+.62,.05,w);add(o,2,.06*w,-.12*w,-.1*w)}
 else if(n==="tv"){/* ekran shaklini chizadi */const u=(t*1.15)%2,k=cl(u<1?u*2:4-u*2,0,2),x=.07+.27*Math.min(1,k),y=k>1?(k-1)*.3:0;for(const m of[-1,1])arm(o,m,m*x,o.p.y+.62-y,.42,w)}
 else if(n==="fup"){arm(o,1,.13,o.p.y+1.2,.04,w);add(o,2,-.05*w)}
 else if(n==="fhigh"||n==="fmid"||n==="flow"){arm(o,1,.12,o.p.y+(n==="fhigh"?.78:n==="fmid"?.46:.14),n==="fmid"?.62:.52,w)}

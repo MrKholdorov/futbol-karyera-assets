@@ -19,7 +19,7 @@ export function ev(g,e){const a=g.an,s=g.sim;if(!a||s.so)return;const b=s.b;swit
 case"kick":{if(a.pd)endPass(g,false,...pos(g,a.pd.p.t));if(e.p&&/^(pass|long|throw|gthrow)$/.test(e.kind)){const d=s.T[e.p.t].dir;a.pd={p:e.p,x:cl(e.p.x*d,-L,L),y:cl(e.p.y*d,-W,W),at:s.t}}break}
 case"shot":{a.pd=null;const l=last(g);l&&setR(g,l,"block");const p=e.p,d=s.T[p.t].dir,x=cl(b.x*d,-L,L),y=cl(b.y*d,-W,W),pen=!!(b.shot&&b.shot.set==="pen"),q=xg(x,y,e.head,pen),r=rec(g,p);r.sh++;r.xg+=q;if(e.on)r.on++;a.sh.push({p,n:nm(g,p),t:p.t,x,y,xg:q,at:s.t,min:min(s),head:!!e.head,pen,on:!!e.on,r:null});break}
 case"save":if(e.by){const l=last(g,e.by);if(l&&!e.sil){rec(g,e.p).sv++;setR(g,l,"save")}}break;
-case"block":setR(g,last(g),"block");break;case"post":setR(g,last(g),"post");break;
+case"block":case"line":setR(g,last(g),"block");break;case"post":setR(g,last(g),"post");break;
 case"goal":{a.pd=null;let l=null;for(let i=a.sh.length-1;i>=0&&!l;i--){const q=a.sh[i];if(s.t-q.at>6)break;if(q.t===e.t&&(q.p===e.p||e.og))l=q}if(!e.og){rec(g,e.p).g++;if(e.as)rec(g,e.as).as++;if(l){l.r="goal";l.on=true}}a.pc=null;want(g,20,"goal",e.p,e.og?"Avtogol":e.as?`Gol, uzatma: ${nm(g,e.as)}`:"Gol",s.T[e.t].dir,l?l.at:s.t-1.5,e.og?null:l);if(a.pc)a.pc.t=e.t;break}
 case"tackle":e.p&&rec(g,e.p).tk++;if(e.c){rec(g,e.c).ls++;a.pd=null}break;
 case"feint":if(e.p&&e.nb>0){rec(g,e.p).dr++;if(e.nb>1||e.p.t===0&&e.p.x*s.T[0].dir>8)want(g,2.4+e.nb*.6,"feint",e.p,"Fint bilan aldadi",s.T[e.p.t].dir,s.t,null)}break;
