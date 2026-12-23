@@ -26,13 +26,13 @@ def wr(path,ids,extra=None):
     for i in ids:ix[i]=[len(b),len(E[i][0]),E[i][1]];b+=E[i][0]
     if extra:ix.update(extra)
     h=json.dumps(ix,separators=(',',':'),ensure_ascii=False).encode();open(path,'wb').write(struct.pack('<I',len(h))+h+b);return len(b)
-TN=json.load(open(D+'tn.json'));out=D+'pk/';shutil.rmtree(out,ignore_errors=True);os.makedirs(out+'n6');tid={}
+TN=json.load(open(D+'tn.json'));out=D+'pk/';shutil.rmtree(out,ignore_errors=True);os.makedirs(out+'n7');tid={}
 fst=set(i for i,_ in A.F);mis={'c':0,'h':0};tot=0;sz=[]
 for k,(t,ns) in enumerate(TN.items()):
     N=sorted({A.nid(n) for n in ns});ids=[p+n for n in N for p in('c_','h_') if p+n in E];tot+=len(N)
     for p in 'ch':mis[p]+=sum(p+'_'+n not in E for n in N)
-    if ids:tid[t]=k;sz.append(wr(out+f'n6/{k}.bin',ids))
+    if ids:tid[t]=k;sz.append(wr(out+f'n7/{k}.bin',ids))
 base=[i for i in E if i[:2] not in('c_','h_') or i[2:] in fst]
-b=wr(out+'comm6.bin',base,{'_t':tid})
+b=wr(out+'comm7.bin',base,{'_t':tid})
 print('jamoa',len(TN),'fayl',len(tid),'ism',tot,'yoq c/h',mis,'asosiy KB',b//1024,'jami MB',round((sum(sz)+b)/1e6,1),'maks jamoa KB',max(sz or [0])//1024)
 print('gap yetishmaydi',[v for k,v in L.items() if k not in E][:20],len([1 for k in L if k not in E]),'jamoa nomi yoq',[t for t in TN if 't_'+t.lower() not in E][:5])

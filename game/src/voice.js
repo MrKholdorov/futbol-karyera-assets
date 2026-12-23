@@ -1,7 +1,7 @@
 import{sfx,isMuted}from"./audio.js";import{pid}from"./phrases.js";
 /* Sharh ovozi. Umumiy to'plam: gaplar, jamoalar, foydalanuvchi ismlari. Futbolchi ismlari har jamoa uchun alohida
    faylda, ikki ohangda: c_ xotirjam, h_ hayajonli. Gap bo'laklari jimliksiz, tabiiy pauza bilan ulanadi. */
-const FILE="/snd/comm6",ND="/snd/n6/";let base=null,st=0,seq=0;const buf=new Map,tm=new Map;
+const FILE="/snd/comm7",ND="/snd/n7/";let base=null,st=0,seq=0;const buf=new Map,tm=new Map;
 export const key=n=>String(n||"").trim().split(/\s+/)[0].toLowerCase().replace(/[‘’ʻʼ`´]/g,"'");
 const nid=n=>String(n||"").toLowerCase().replace(/[‘’ʻ`]/g,"'").trim();
 /* fayl: 4 bayt sarlavha uzunligi, JSON {id:[o,n,s]}, keyin mp3lar */

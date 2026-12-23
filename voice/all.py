@@ -11,7 +11,7 @@ T=json.load(open(D+'teams.json'))
 T0=[(('t_'+t.lower()),CL.get(t,t)) for t in T]
 pr=lambda e:(0 if 'uz' in e[1][2] else 1 if e[1][1]>=80 else 2 if 'wc' in e[1][2] or 'yosh' in e[1][2] else 3,-e[1][1])
 S=sorted(seen.items(),key=pr)
-F=[(k[2:],k[2:].title()) for k in json.load(open(D+'../../live/public/snd/comm5.json')) if k.startswith('n_')]
+F=[(k[2:],k[2:].title()) for k in json.load(open(D+'../../mc/oldsnd/comm5.json')) if k.startswith('n_')]
 F+=[('#me','Yosh yulduzimiz'),('#fb','Futbolchi')]
 J=list(ph.J)
 G={'GOL1':'GOOOOOOOOOOOOL!','GOL2':'GOL! GOL! GOOOOOOOOOOL!','GOL3':'GOOOOOOOOOOOOOOOOOOL!','GOL4':'GOOOOOOL! GOOOOOOOOOOL!'}
