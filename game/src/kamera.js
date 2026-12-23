@@ -8,7 +8,7 @@ export function zoom(g,dt){const s=g.sim,b=s.b,o=b.own;let z=1;if(!g.dr&&s.phase
 export const kick=(g,a)=>{if(!calm())g.shk=Math.max(g.shk||0,a)};
 export function shake(g,c,dt){const a=g.shk||0;if(a<.004)return;g.shk=a*Math.exp(-dt*5.5);const t=g.t*31;c.position.x+=Math.sin(t)*a;c.position.y+=Math.sin(t*1.37+1)*a*.7}
 /* gol nishonlash: uch xil aylanish */
-export function party(g,p,v){const n=(g.sim.goals.length||0)%3,t=g.pt-.9,[a0,a1,r,h]=[[1.95,1.62,6.8,1.9],[1.05,2,5.4,1.25],[2.25,1.35,7.6,2.7]][n],a=a0+(a1-a0)*cl(t/4.3);return v.set(p.x+Math.cos(a)*r*g.sim.T[g.goal.t].dir,h,p.y+Math.sin(a)*r)}
+export function party(g,p,v){const n=(g.sim.goals.length||0)%3,t=g.pt-.9,[a0,a1,r,h]=[[.95,.3,6.2,1.7],[-.85,-.2,5.2,1.2],[.6,-.55,7,2.4]][n],a=p.f+a0+(a1-a0)*cl(t/5);return v.set(p.x+Math.cos(a)*r,h,p.y+Math.sin(a)*r)}
 /* ---- takrorlar ---- */
 const ANG=["post","net","low","top"];
 export function plan(g,chance){const n=g.rec.length,gt=g.gi??n-1,a=ANG[g.ang=((g.ang??Math.random()*4|0)+1)%4];g.rpi=0;g.rps=chance?[{a,f:gt-34,e:gt+16,s:.55}]:[{a:"side",f:gt-84,e:gt+7,s:.95},{a,f:gt-36,e:n-1,s:.42}];set(g)}
