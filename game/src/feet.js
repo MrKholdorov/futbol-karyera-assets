@@ -15,12 +15,14 @@ r.setFromUnitVectors(t1,t2);g1.premultiply(r);const E=d.multiplyScalar(n).add(h)
 o.q[l.a].copy(i1.copy(o.q[0]).invert().multiply(g1));o.q[l.b].copy(i1.copy(g1).invert().multiply(g2));o.q[l.f].copy(i1.copy(g2).invert().multiply(g3))}
 /* kaftni kerakli burchakka qo'yish (leg() dan keyin) */
 const ez=new T.Euler,q9=Q();function sole(o,k,p,y,w){ez.set(p,y,0,"YXZ");q9.setFromEuler(ez);i1.copy(g2).invert().multiply(q9);o.q[L[k].f].slerp(i1,w)}
-const wp=V(),lp=V(),tg=V(),iq=Q(),bl=V();
+const wp=V(),lp=V(),tg=V(),iq=Q(),bl=V(),PT=[V(),V(),V()],PZ=[-.05,.03,.1];
+/* baquvvat gavdali o'yinchida chanoq kattalashtirilgan: skelet nuqtasi <-> haqiqiy joy */
+let HS=null;const hq=Q(),out_=(v,o)=>{if(HS){hq.copy(o.q[0]).invert();v.sub(o.p).applyQuaternion(hq).multiply(HS).applyQuaternion(o.q[0]).add(o.p)}return v},vin=(v,o)=>{if(HS){hq.copy(o.q[0]).invert();v.applyQuaternion(hq).divide(HS).applyQuaternion(o.q[0])}return v},in_=(v,o)=>HS?vin(v.sub(o.p),o).add(o.p):v;
 const OFF={bike:1,dhead:1,dive:1,slide:1,fall:1,head:1};
 /* a: aktyor, s: holat, q: simulyator kadri, bw: to'pning dunyo joyi */
 export function feet(a,s,q,dt,bw){const o=s.o,R=a.root,sc=R.scale.x;const F=s.ft||(s.ft=[0,1].map(()=>({on:false,x:0,z:0,ox:0,oz:0,px:null,pz:0})));
-if(OFF[q.act]||q.cut||q.cue==="hop"||q.cue==="leap"){for(const f of F){f.on=false;f.ox=f.oz=0;f.px=null}return}
-iq.copy(R.quaternion).invert();const kick=q.act==="pass"||q.act==="shot"||q.act==="long",kb=q.sk==="heel"||q.sk==="volley";let kw=0,kl=-1;
+if(OFF[q.act]||q.cut||q.cue==="hop"||q.cue==="leap"){for(const f of F){f.on=false;f.ox=f.oz=0;f.px=null}s.jn=undefined;return}
+{const h=a.hips&&a.hips.scale;HS=h&&(h.x!==1||h.y!==1||h.z!==1)?h:null}iq.copy(R.quaternion).invert();const kick=q.act==="pass"||q.act==="shot"||q.act==="long",kb=q.sk==="heel"||q.sk==="volley";let kw=0,kl=-1;
 if(bw){bl.copy(bw).sub(R.position).applyQuaternion(iq).divideScalar(sc)}
 if(kick&&!kb&&bw){const e=q.at-q.w;kw=e<0?cl(1+e/.1):cl(1-e/.07);kl=q.rf?0:1;if(e<=0||!s.kb)s.kb=(s.kb||V()).copy(bl);else bl.copy(s.kb);kw=kw*kw*(3-2*kw)}
 else{s.kb=null;/* dribling: to'p oyoqqa eng yaqin paytda */
@@ -31,12 +33,25 @@ if(kick&&!kb){const e=q.at-q.w,u=e<0?cl(1+e/.16):cl(1-e/.24),w=u*u*(3-2*u);if(s.
 else if(q.tk!=null&&!q.act&&bw&&q.v>1.2&&bl.y<.3&&(!q.cue||q.cue==="turn")){const e=Math.abs(q.tk-Math.round(q.tk)),u=cl(1-e/.34),ex=Math.abs(bl.x)>.28?bl.x-Math.sign(bl.x)*.28:0,ez=bl.z>.7?bl.z-.7:bl.z<.15?bl.z-.15:0,z=dt>0?Math.min(1,dt*16):0;s.bx_=(s.bx_||0)+(cl(ex,-.5,.5)*u-(s.bx_||0))*z;s.bz_=(s.bz_||0)+(cl(ez,-.3,.45)*u-(s.bz_||0))*z;o.p.x+=s.bx_;o.p.z+=s.bz_}else if(s.bx_||s.bz_){const z=Math.exp(-dt*12);s.bx_*=z;s.bz_*=z;o.p.x+=s.bx_;o.p.z+=s.bz_}
 const FC=q.act==="feint"&&bw?contacts(q,bl):null;if(FC){/* tana to'pga yetadigan joyga suriladi */let mx=0,mz=0;for(let k=0;k<2;k++){const c=FC[k];if(c.w<.01)continue;h.set(L[k].x,-.05,0).applyQuaternion(o.q[0]).add(o.p);const n=Math.sqrt(Math.max(.01,.755*.755-(h.y-c.y)**2)),dx=c.x-h.x,dz=c.z-h.z,D=Math.hypot(dx,dz),x=Math.min(.4,Math.max(0,D-n*.94))*c.w;if(x>0){mx+=dx/D*x;mz+=dz/D*x}}s.fx_=mx;s.fz_=mz;o.p.x+=mx;o.p.z+=mz;s.fe_=0}else if(s.fx_||s.fz_){const z=Math.exp(-dt*12);s.fx_*=z;s.fz_*=z;if(Math.abs(s.fx_)+Math.abs(s.fz_)<.004)s.fx_=s.fz_=0;o.p.x+=s.fx_;o.p.z+=s.fz_}
 const free=q.cue==="sole"||q.cue==="out"||q.cue==="reach"?q.rf?0:1:-1;
-const sm=!!s.mv,sl=s.loc==="s"||s.loc==="b",vL=sm?1.6+q.v*1.05:sl?1.3+q.v*.85:1.1+q.v*.55,DL=q.act==="tackle"||q.cue&&q.cue!=="turn"?.14:sm?.46:.36,vU=sm?3+q.v*1.5:sl?2.4+q.v*1.2:2.2+q.v*.9;
-for(let k=0;k<2;k++){const f=F[k];if(k===free){f.on=false;f.ox=f.oz=0;f.px=null;continue}chain(o,k);wp.set(0,-.06,.05).applyQuaternion(g3).add(an);const y=wp.y;wp.multiplyScalar(sc).applyQuaternion(R.quaternion).add(R.position);
-if(FC&&FC[k].w>.01){const c=FC[k];f.on=false;f.px=wp.x;f.pz=wp.z;f.ox=f.oz=0;tg.set(c.x,c.y,c.z).sub(an).multiplyScalar(c.w).add(an);leg(o,k,tg);sole(o,k,c.p,c.r,c.w);continue}
-if(k===kl&&kw>.01){f.on=false;f.px=wp.x;f.pz=wp.z;f.ox=f.oz=0;/* kaft to'pning orqa tomoniga tegadi */tg.set(0,-.045,.1).applyQuaternion(g3);const D=q.act==="shot"||q.act==="long"?.13:.12;tg.set(bl.x-tg.x*.6,Math.max(.07,bl.y-tg.y-.02),bl.z-tg.z-D);const m=tg.distanceTo(an),w=kw*(m>.6?.6/m:1);tg.lerpVectors(an,tg,w);leg(o,k,tg);continue}
-const vx=f.px===null||dt<=0?99:(wp.x-f.px)/dt,vz=f.px===null||dt<=0?0:(wp.z-f.pz)/dt,v=Math.hypot(vx,vz);f.px=wp.x;f.pz=wp.z;
-if(!f.on&&y<.05&&v<vL){f.on=true;f.x=wp.x+f.ox;f.z=wp.z+f.oz}
-if(f.on){f.ox=f.x-wp.x;f.oz=f.z-wp.z;const D=Math.hypot(f.ox,f.oz);if(y>.085||D>DL||v>vU)f.on=false;else if(D>(sm?.34:.2)){const z=Math.min(1,dt*5);f.x-=f.ox*z;f.z-=f.oz*z}}
-if(!f.on){const z=Math.exp(-dt*15);f.ox*=z;f.oz*=z}
-if(Math.abs(f.ox)+Math.abs(f.oz)>.004){tg.set(f.ox,0,f.oz).applyQuaternion(iq).divideScalar(sc);tg.y=0;leg(o,k,tg.add(an))}}}
+const cy0=q.v>1.2&&!q.cue&&!q.act&&!s.mv,sm=!!s.mv,sl=s.loc==="s"||s.loc==="b",vL=sm?1.6+q.v*1.05:sl?1.3+q.v*.85:1.1+q.v*.55,DL=cy0?.44:q.act==="tackle"||q.cue&&q.cue!=="turn"?.14:sm?.46:.36,vU=sm?3+q.v*1.5:sl?2.4+q.v*1.2:2.2+q.v*.9;
+/* yer: gavda qiyshayganda ham har qadamda tag maysaga tegadi (eng past nuqta kuzatib boriladi) */
+{let lo=9;for(let k=0;k<2;k++){chain(o,k);for(let z=0;z<3;z++)lo=Math.min(lo,out_(wp.set(0,-.06,PZ[z]).applyQuaternion(g3).add(an),o).multiplyScalar(sc).applyQuaternion(R.quaternion).y)}if(s.gm===undefined||q.cut)s.gm=0;s.gm=Math.min(lo,s.gm+dt*.07);const g=s.gm>.02?Math.min(.14,s.gm-.02):s.gm<-.01?Math.max(-.12,s.gm+.01):0;s.gd=(s.gd||0)+(g-(s.gd||0))*(dt>0?Math.min(1,dt*(g<(s.gd||0)?40:14)):0);o.p.y-=s.gd/sc}
+/* tayanch: tovon, kaft yoki oyoq uchi, qaysi biri yerda bo'lsa o'sha nuqta qotadi. Qulf tanaga tortilmaydi: siljish oldindan, oyoq havodaligida yarmi hisobga olinadi */
+const cy=q.v>1.2&&!q.cue&&(!q.act||q.act==="tackle"),ivx=q.vx||0,ivz=q.vy||0;
+for(let k=0;k<2;k++){const f=F[k];if(k===free){f.on=false;f.ox=f.oz=0;f.px=null;continue}chain(o,k);let lo=9,pi=1;for(let z=0;z<3;z++){const w=out_(PT[z].set(0,-.06,PZ[z]).applyQuaternion(g3).add(an),o).multiplyScalar(sc).applyQuaternion(R.quaternion).add(R.position);if(w.y<lo-.004){lo=w.y;pi=z}}
+const mid=PT[1];
+if(FC&&FC[k].w>.01){const c=FC[k];f.on=false;f.px=mid.x;f.pz=mid.z;f.ox=f.oz=0;in_(tg.set(c.x,c.y,c.z),o).sub(an).multiplyScalar(c.w).add(an);leg(o,k,tg);sole(o,k,c.p,c.r,c.w);continue}
+if(k===kl&&kw>.01){f.on=false;f.px=mid.x;f.pz=mid.z;f.ox=f.oz=0;/* kaft to'pning orqa tomoniga tegadi */tg.set(0,-.045,.1).applyQuaternion(g3);const D=q.act==="shot"||q.act==="long"?.13:.12;tg.set(bl.x-tg.x*.6,Math.max(.07,bl.y-tg.y-.02),bl.z-tg.z-D);in_(tg,o);const m=tg.distanceTo(an),w=kw*(m>.6?.6/m:1);tg.lerpVectors(an,tg,w);leg(o,k,tg);continue}
+const vx=f.px===null||dt<=0?99:(mid.x-f.px)/dt,vz=f.px===null||dt<=0?0:(mid.z-f.pz)/dt,v=Math.hypot(vx,vz);f.px=mid.x;f.pz=mid.z;
+const w=PT[pi];if(!f.on&&lo<.035&&v<vL&&!(f.lu>.05)){f.on=true;f.pi=pi;f.x=w.x+f.ox;f.z=w.z+f.oz;f.sx=f.ox;f.sz=f.oz;f.t=0}
+if(f.on){f.t+=dt;if(f.pi!==pi&&f.d){/* og'irlik tovondan uchga o'tdi: yangi nuqta turgan joyida qotadi */f.pi=pi;f.x=f.d[pi*2];f.z=f.d[pi*2+1]}f.ox=f.x-w.x;f.oz=f.z-w.z;const D=Math.hypot(f.ox,f.oz);
+if(lo>.05||D>DL||v>vU){f.on=false;/* bu tayanishda yig'ilgan siljishning yarmi keyingi qadamga oldindan beriladi */if(cy&&f.t>.03){f.bx=-(f.ox-f.sx)*.5;f.bz=-(f.oz-f.sz)*.5;f.bh=Math.atan2(ivx,ivz)}else f.bx=f.bz=f.bh=0}
+else if(!cy&&D>.2&&q.v<1.6&&!(F[1-k].lu>.04)){/* turgan joyida oyog'ini sudramaydi: kichik qadam qo'yadi */f.on=false;f.lu=.22}}f.lu=Math.max(0,(f.lu||0)-dt);
+if(!f.on){const z=1-Math.exp(-dt*14);let bx=0,bz=0;if(cy&&f.bx!==undefined){const a=Math.atan2(ivx,ivz)-f.bh,c=Math.cos(a),n=Math.sin(a);bx=f.bx*c+f.bz*n;bz=f.bz*c-f.bx*n}f.ox+=(bx-f.ox)*z;f.oz+=(bz-f.oz)*z}
+{const d=f.d||(f.d=[]);for(let z=0;z<3;z++){d[z*2]=PT[z].x+f.ox;d[z*2+1]=PT[z].z+f.oz}}
+/* havodagi oyoq maysani sidirmaydi */
+{const c=f.on||v>90?0:f.lu>.05?.055:Math.min(.09,Math.max(0,.075*cl((v-1.6)/3.5)-lo));f.oy=(f.oy||0)+(c-(f.oy||0))*Math.min(1,dt*(c>(f.oy||0)?40:30))}
+{const c=f.on&&f.t<.5?Math.max(-.05,-Math.max(0,lo-.004)):0;f.dy=(f.dy||0)+((lo<.05?c:0)-(f.dy||0))*Math.min(1,dt*28)}
+if(Math.abs(f.ox)+Math.abs(f.oz)+f.oy-f.dy>.003){tg.set(f.ox,0,f.oz).applyQuaternion(iq).divideScalar(sc);tg.y=(f.oy+f.dy)/sc;vin(tg,o);leg(o,k,tg.add(an))}}
+/* bo'g'im bir kadrda inson uddalay olmaydigan burchakka burilmaydi */
+{const J=s.jl||(s.jl=[7,8,9,10,11,12].map(()=>Q())),fr=q.act&&q.act!=="tackle"||s.jn===undefined||dt<=0;s.jb=q.tk!=null||kw>0?.15:Math.max(0,(s.jb||0)-dt);const mx=dt*(s.jb>0?48:25);for(let i=0;i<6;i++){const c=o.q[7+i];if(!fr){const g=J[i].angleTo(c);if(g>mx)c.copy(J[i].clone().slerp(c,mx/g))}J[i].copy(c)}s.jn=1}}
