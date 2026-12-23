@@ -27,6 +27,8 @@ case"offside":case"foul":a.pd=null;break;
 case"out":case"corner":case"throw":{const l=last(g);l&&setR(g,l,"off");a.pd&&endPass(g,false,...pos(g,a.pd.p.t));break}
 case"cut":{const l=last(g);l&&setR(g,l,"off");a.pd=null;grab(g);break}
 case"half":case"full":a.pd=null;grab(g);break}}
+/* VAR bekor qilgan gol */
+export function annul(g,e){const a=g.an;if(!a)return;rec(g,e.p).g--;if(e.as)rec(g,e.as).as--;for(const s of a.sh)if(s.r==="goal"&&s.t===e.t&&g.sim.t-s.at<9){s.r="off";if(s.clip)s.clip.txt="Ofsayd, gol bekor qilindi"}if(a.pc&&a.pc.k==="goal")a.pc=null;for(const c of a.hi)if(c.k==="goal"&&g.sim.t-c.at<9){c.txt="Ofsayd, gol bekor qilindi";c.w=9}}
 const pos=(g,t)=>{const d=g.sim.T[t].dir,b=g.sim.b;return[cl(b.x*d,-L,L),cl(b.y*d,-W,W)]};
 export function step(g){const a=g.an,s=g.sim;if(!a)return;if(g.ph==="cele"){if(a.pc&&a.pc.k==="goal"&&g.pt>.75)grab(g,g.rec);a.t=s.t;return}
 const dt=s.t-a.t;a.t=s.t;if(g.ph||s.phase!=="play"||s.so||!(dt>0)||dt>.5)return;const o=s.b.own;
