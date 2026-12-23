@@ -14,10 +14,11 @@ const FAR=["look","wipe","look","sock","shake","roll","shorts","arms","point"],N
 const rnd=(s,i)=>{s.rs=(s.rs??(i*7919+13)*48271)%2147483647;s.rs=s.rs*48271%2147483647;return s.rs/2147483647};
 const env=(t,d,a=.24,b=.3)=>ss(t/a)*ss((d-t)/b);
 export function pose2(o,n,t,w,i,s,ball,R){const g=i%2?1:-1;
-if(n==="wipe"){const u=Math.sin(t*7)*.05;arm(o,g,g*.03+u,o.p.y+.62,.19,w);add(o,2,.16*w,-g*.1*w);add(o,1,.05*w)}
+if(n==="whis"){/* sudya hushtakni og'ziga olib puflaydi */arm(o,1,-.02,o.p.y+.4,.3,w);add(o,1,-.05*w);add(o,2,-.06*w)}
+else if(n==="wipe"){const u=Math.sin(t*7)*.05;arm(o,g,g*.03+u,o.p.y+.62,.19,w);add(o,2,.16*w,-g*.1*w);add(o,1,.05*w)}
 else if(n==="sock"){/* paypog'ini ko'taradi */const u=Math.max(0,Math.sin(t*5))*.06;add(o,0,.42*w);set(o,1,w,.95);set(o,2,w,-.35);for(const h of[7,9])add(o,h,-(.42+.42)*w);for(const h of[8,10])bend(o,h,.62*w);for(const h of[11,12])add(o,h,-.2*w);o.p.y-=.05*w;o.p.z-=.12*w;for(const m of[-1,1])arm(o,m,g*.1+m*.07,.36+u,.13,w)}
 else if(n==="shake"){const u=Math.sin(t*22)*.14;for(const m of[-1,1]){const a=m<0?3:5;set(o,a,w,.05,0,m*(.2+u*.4));set(o,a+1,w,-.2+u)}}
-else if(n==="point"||n==="wave"){/* to'p yoki sherik tomonni ko'rsatadi */let a=.3*g;if(ball&&R){a=wr(Math.atan2(ball.position.x-R.position.x,ball.position.z-R.position.z)-s.yaw)}const m=a>=0?1:-1,c=cl(a,-1.5,1.5),wv=n==="wave";if(wv){const u=Math.sin(t*6)*.28;arm(o,m,m*.42,o.p.y+1+u*.5,.34+u,w)}else arm(o,m,Math.sin(c)*.75,o.p.y+.36,Math.cos(c)*.75,w);add(o,1,0,c*.18*w);add(o,2,0,c*.3*w)}
+else if(n==="point"||n==="wave"){/* to'p yoki sherik tomonni ko'rsatadi */let a=.3*g;if(s.pa!=null)a=wr(s.pa-s.yaw);else if(ball&&R){a=wr(Math.atan2(ball.position.x-R.position.x,ball.position.z-R.position.z)-s.yaw)}const m=a>=0?1:-1,c=cl(a,-1.5,1.5),wv=n==="wave";if(wv){const u=Math.sin(t*6)*.28;arm(o,m,m*.42,o.p.y+1+u*.5,.34+u,w)}else arm(o,m,Math.sin(c)*.75,o.p.y+.36,Math.cos(c)*.75,w);add(o,1,0,c*.18*w);add(o,2,0,c*.3*w)}
 else if(n==="roll"){const u=t/D.roll*PI*2;add(o,2,Math.sin(u)*.3*w,0,Math.cos(u)*.26*w)}
 else if(n==="hop"){const u=Math.sin(t*13);o.p.y-=(.035-.03*u)*w;for(const h of[7,9])add(o,h,-(.13-.1*u)*w);for(const h of[8,10])bend(o,h,(.26-.2*u)*w);for(const h of[11,12])add(o,h,(-.13+.24*Math.max(0,u))*w);for(const m of[-1,1]){const a=m<0?3:5;set(o,a,w*.8,-.35,0,m*.35);set(o,a+1,w*.8,-1.2+u*.12)}}
 else if(n==="gclap"){const u=Math.abs(Math.sin(t*9))*.13;for(const m of[-1,1])arm(o,m,m*(.03+u),o.p.y+.2,.34,w)}

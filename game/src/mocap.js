@@ -115,7 +115,7 @@ else if(n==="arm"){const z=i%2?3:5,r=i%2?-1:1;A(z,-2.95,0,r*.12,-.08)}
 else if(n==="shrug"){const u=.75+.25*Math.sin(t*5);A(3,-.55*u,0,-.95*u,-.75);A(5,-.55*u,0,.95*u,-.75);o.q[2].premultiply(e(qa,.05,0,.12*Math.sin(t*3)*w))}
 else if(n==="clap"){const u=Math.abs(Math.sin(t*9))*.3;A(3,-.95,0,.2-u*.6,-.75,.62-u);A(5,-.95,0,-.2+u*.6,-.75,-.62+u)}
 else if(n==="fist"){const u=Math.sin(t*10)*.18;A(5,-1.15+u,0,.25,-1.75);o.q[1].premultiply(e(qa,.08*w))}
-else if(n==="point"||n==="wave"||n==="shin"||n==="thumb"||n==="gclap")pose2(o,n,t,w,i,s,ball,R);
+else if(n==="whis"||n==="point"||n==="wave"||n==="shin"||n==="thumb"||n==="gclap")pose2(o,n,t,w,i,s,ball,R);
 else if(n==="hips"){A(3,.3,0,-.78,-.35,1.5);A(5,.3,0,.78,-.35,-1.5)}
 else if(n==="knees"){o.q[1].premultiply(e(qa,.62*w));o.q[2].premultiply(e(qa,-.4*w));A(3,-1.2,0,-.22,-.15,.1);A(5,-1.2,0,.22,-.15,-.1);o.p.y-=.05*w;for(const z of[7,9])o.q[z].premultiply(e(qa,-.22*w));for(const z of[8,10])o.q[z].multiply(e(qa,.3*w))}}
 /* Uzluksiz o'yin uchun: holat simulyatordan keladi. q={f,v,rev,act,at,ad,w,aid,celeb,dive,hold,ball} */
