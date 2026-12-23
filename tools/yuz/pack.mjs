@@ -1,0 +1,17 @@
+// LOD va siqilgan fayl
+import fs from 'fs';import{MeshoptSimplifier as S}from'meshoptimizer';await S.ready;const O=process.argv[2],r=JSON.parse(fs.readFileSync(O+'/raw.json')),meta=JSON.parse(fs.readFileSync(O+'/t.json'));
+/* normallar ham hisobga olinadi */
+const nrm=(p,ix)=>{const n=new Float32Array(p.length),k=new Map,W=[];for(let i=0;i<p.length/3;i++){const q=[0,1,2].map(z=>Math.round(p[i*3+z]*1e5)).join();k.has(q)||k.set(q,i);W[i]=k.get(q)}for(let i=0;i<ix.length;i+=3){const[a,b,c]=[ix[i]*3,ix[i+1]*3,ix[i+2]*3],u=[0,1,2].map(z=>p[b+z]-p[a+z]),v=[0,1,2].map(z=>p[c+z]-p[a+z]),x=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];for(const q of[a,b,c])for(let z=0;z<3;z++)n[W[q/3]*3+z]+=x[z]}for(let i=0;i<p.length/3;i++){const o=W[i]*3,l=Math.hypot(n[o],n[o+1],n[o+2])||1;for(let z=0;z<3;z++)if(o!==i*3)n[i*3+z]=n[o+z]/(o<i*3?1:l);else n[o+z]/=l}return n};
+const simp=(idx,pos,uv,tc,w=.03,flags=[])=>{const N=nrm(pos,tri),A=new Float32Array(pos.length/3*5);for(let i=0;i<pos.length/3;i++)A.set([uv[i*2],uv[i*2+1],N[i*3],N[i*3+1],N[i*3+2]],i*5);const[i,e]=S.simplifyWithAttributes(idx,pos,3,A,5,[w,w,.012,.012,.012],lock,tc*3,1,flags);return[i,e]};
+const chunks=[];let off=0;const put=a=>{const b=Buffer.from(a.buffer,a.byteOffset,a.byteLength);const p=(4-off%4)%4;if(p){chunks.push(Buffer.alloc(p));off+=p}const o=off;chunks.push(b);off+=b.length;return[o,a.length]};
+const PS=60000,qp=a=>Int16Array.from(a,(x,i)=>Math.round((i%3===1?x-1.6:x)*(PS*(1))));
+const enc=(pos,uv,lods,extra={})=>({p:put(Int16Array.from(pos,(x,i)=>Math.round((i%3===1?x-1.5:x)*45000))),u:put(Uint16Array.from(uv,x=>Math.round(Math.max(0,Math.min(1,x))*65535))),l:lods.map(i=>put(Uint16Array.from(i))),...extra});
+const pos=Float32Array.from(r.Q),uv=Float32Array.from(r.NU),tri=Uint32Array.from(r.tri);const J={};
+/* ko'z va lab chetlari saqlanadi */
+const wk=new Map,W0=[];for(let i=0;i<pos.length/3;i++){const k=[0,1,2].map(q=>Math.round(pos[i*3+q]*1e5)).join();wk.has(k)||wk.set(k,i);W0[i]=wk.get(k)}
+const ed=new Map;for(let i=0;i<tri.length;i+=3)for(let q=0;q<3;q++){const a=W0[tri[i+q]],b=W0[tri[i+(q+1)%3]],k=Math.min(a,b)+'_'+Math.max(a,b);ed.set(k,(ed.get(k)||0)+1)}
+const lock=new Uint8Array(pos.length/3),bs=new Set;for(const[k,n]of ed)if(n===1)k.split('_').forEach(v=>pos[v*3+2]>-.035&&pos[v*3+1]>1.5&&bs.add(+v));W0.forEach((w,i)=>{if(bs.has(w))lock[i]=1});for(let i=0;i<pos.length/3;i++){const x=Math.abs(pos[i*3]),y=pos[i*3+1],z=pos[i*3+2];if(z>-.03&&(Math.hypot(x-.0235,y-1.5262)<.0075||(x<.012&&Math.abs(y-1.608)<.009)))lock[i]=1}console.log('qulf',lock.reduce((a,b)=>a+b));
+const L=[tri];for(const tc of[3200,1900,1000]){const[i,e]=simp(tri,pos,uv,tc);console.log('bosh',tc,i.length/3,e.toFixed(4));L.push(i)}J.b=enc(pos,uv,L);
+J.t=meta.map((m,k)=>{const z=r.T[k];return[m[0],m[2],m[3],put(Uint16Array.from(z.i)),put(Int8Array.from(z.q))]});
+J.h={};for(const n in r.h){const h=r.h[n],hp=Float32Array.from(h.v),hu=Float32Array.from(h.t),hi=Uint32Array.from(h.i),l=[];for(const tc of n==='afro01'?[2200,900,420]:[2400,950,460]){const[i,e]=hi.length/3<=tc?[hi,0]:S.simplifyWithAttributes(hi,hp,3,hu,2,[.01,.01],null,tc*3,1,tc<1000?['Prune']:[]);console.log(n,tc,i.length/3,e.toFixed(4));l.push(i)}J.h[n]=enc(hp,hu,l,{n:put(Uint16Array.from(h.n))})}
+let hs=Buffer.from(JSON.stringify(J));const pad=(4-(hs.length+4)%4)%4;hs=Buffer.concat([hs,Buffer.alloc(pad,32)]);const n=Buffer.alloc(4);n.writeUInt32LE(hs.length);fs.writeFileSync(process.argv[3],Buffer.concat([n,hs,...chunks]));console.log('KB',(4+hs.length+off)>>10)

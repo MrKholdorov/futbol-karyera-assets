@@ -22,7 +22,7 @@ B.ban=[-1,1].map(s=>{const c=document.createElement("canvas");c.width=1024;c.hei
 function banner(b,txt,k){const x=b.c.getContext("2d");x.fillStyle=k.shirt;x.fillRect(0,0,1024,64);x.fillStyle=k.trim;x.fillRect(0,0,1024,5);x.fillRect(0,59,1024,5);const c=new T.Color(k.shirt),l=c.r*.3+c.g*.59+c.b*.11;x.fillStyle=l>.35?"#0b1437":"#fff";x.font="800 42px Archivo,Impact,sans-serif";x.textAlign="center";x.textBaseline="middle";x.fillText(txt,512,34,980);b.t.needsUpdate=true}
 const SUIT={shirt:"#141821",trim:"#8d97ab",shorts:"#141821",socks:"#141821"};
 function coach(F,t,name){const r=Math.random;let h=77+t*991;for(const c of name)h=h*31+c.charCodeAt(0)|0;Math.random=()=>{h=Math.imul(h^h>>>15,2246822519)+0x9e3779b9|0;return((h^h>>>13)>>>0)/4294967296};let lk;try{lk=randomLook();lk.hairColor=["#8f9298","#2a2320","#5c5048"][Math.random()*3|0];lk.beard=lk.beard||"short"}finally{Math.random=r}
-const a=createPlayer({kit:SUIT,look:{...lk,number:"",name:""}});lighten(a,lk);
+window.__lt=true;const a=createPlayer({kit:SUIT,look:{...lk,number:"",name:""}});lighten(a,lk);window.__lt=false;
 /* shim: oyoq terisini mato rangiga bo'yaymiz */
 const m=a._lb;if(m&&m.geometry.attributes.color){const P=m.geometry.attributes.position,C=m.geometry.attributes.color,k=new T.Color("#141821");let y0=1e9,y1=-1e9;for(let i=0;i<P.count;i++){y0=Math.min(y0,P.getY(i));y1=Math.max(y1,P.getY(i))}const H=y1-y0;for(let i=0;i<P.count;i++){const v=(P.getY(i)-y0)/H;if(v>.06&&v<.58&&Math.abs(P.getX(i))<H*.16)C.setXYZ(i,k.r,k.g,k.b)}C.needsUpdate=true}
 a.root.scale.setScalar(1.02);F.scene.add(a.root);return{a,x:t?BX-1:-BX+1,x0:t?BX-1:-BX+1,v:0,act:null,at:0,nx:R(3,7),t}}
