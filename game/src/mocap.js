@@ -1,5 +1,5 @@
 // Motion capture player animation. Clips: mocap.cs.cmu.edu (NSF EIA-0196217).
-import*as T from"three";import{cad}from"./sim.js";import{mirror,feet}from"./feet.js";import{blend,drive,recv,trip,tumble,keep,kvar}from"./body.js";import{plan,strafe,resid,body,fallDir}from"./moves.js";
+import*as T from"three";import{cad}from"./sim.js";import{mirror,feet}from"./feet.js";import{blend,drive,recv,trip,tumble,keep,kvar}from"./body.js";import{plan,strafe,resid,body,fallDir}from"./moves.js";import{leap,kicks,setp}from"./aksh.js";
 const NB=13,B=["hips","torso","head","armL","foreL","armR","foreR","legL","shinL","legR","shinR","footL","footR"];
 const PI=Math.PI,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=x=>{x=cl(x);return x*x*(3-2*x)},lerp=(a,b,t)=>a+(b-a)*t;
 const Y=new T.Vector3(0,1,0),DN=new T.Vector3(0,-1,0);
@@ -123,7 +123,7 @@ export function live(a,q,dt,i,ball,hero){if(!D)return;const R=a.root;LS.ball=bal
 const k=q.act,kk=k==="pass"||k==="shot"||k==="long";
 if(s){s.rev=q.rev;s.lk=q.tk!=null&&!k?q.tk:null;s.ld=null;if(kk&&q.sk!=="heel"&&s.aid!==q.aid){s.aid=q.aid;const n=k==="pass"?"k3":KM[(q.aid+i)%3],w=Math.max(.1,q.w);s.kick={id:++kid,n,t:C[n].k-w-.03,lv:1,w:k==="pass"?.85:1,rf:q.rf,e:C[n].k+(k==="pass"?.2:.42)}}
 if(s.kick){s.kick.t+=dt*(s.kick.t<C[s.kick.n].k?1:1.25);if(s.kick.t>s.kick.e)s.kick=null}}
-if(k==="cele")m="celebrate",a.celeb=q.celeb||"hop";else if(k==="sad")m="sad";else if(k==="fall")m="idle";else if(k==="slide")m="slide";else if(k==="head"){m="wallJump";a.k=cl(q.at/.75)}
+if(k==="cele")m="celebrate",a.celeb=q.celeb||"hop";else if(k==="sad")m="sad";else if(k==="fall")m="idle";else if(k==="slide")m="slide";
 else if(k==="dive"&&q.dive){m="dive";dv=true}else if(q.v<1.15&&!kk&&!(s&&s.kick))m=q.guard?"ready":"idle";
 a.mode=m;R.rotation.set(0,q.f,0,"YXZ");if(s&&!dv)plan(s,q,dt,k,C,P1,samp,match,i);else if(s)s.mv=null,s.loc="f";
 if(s&&dv){const d=q.dive,sc=R.scale.x,R0=1.06,dx=d.dy,dir=Math.sign(dx)||1,ad=Math.abs(dx),ky=d.h,th=ad<.45?.12:cl(.45+(ad-.45)*.62+(ky<.7?.35:0)-(ky>1.5?.12:0),.3,1.52),pr=cl(d.t/d.dur),af=Math.max(0,d.t-d.dur);const tg={x:dx/sc,y:ky/sc,z:.14};if(af>0){tg.x+=dir*.42*(1-Math.exp(-4*af));tg.y=Math.max(.12,tg.y-3.6*af*af-.5*af)}
@@ -145,7 +145,6 @@ else if(fk==="body"){/* yelka bir tomonga, chiqish boshqa tomonga */const a1=Mat
 else if(fk==="rain"){/* tovon bilan orqadan bosh ustidan */const a1=Math.sin(PI*cl(fu/.3)),a2=Math.sin(PI*cl((fu-.2)/.42));o.q[7].slerp(e(qa,.35*a2-.3*a1,0,-.05),Math.max(a1,a2)*.95);o.q[8].slerp(e(qa,.5*a1+1.75*a2),Math.max(a1,a2)*.95);o.q[9].slerp(e(qa,-.45*a1-.2*a2),Math.max(a1,a2)*.8);o.q[10].slerp(e(qa,.7*a1+.35*a2),Math.max(a1,a2)*.8);o.p.y+=.07*a2-.08*a1;o.q[1].premultiply(e(qa,.34*Math.max(a1,a2)));arms(Math.max(a1,a2)*.9)}
 else if(fk==="fake"){/* zarbaga siltanib, tepmaydi */const a1=Math.sin(PI*cl(fu/.5)),a2=Math.sin(PI*cl((fu-.42)/.58));o.q[7].slerp(e(qa,.75,0,-.12),a1*.95);o.q[8].slerp(e(qa,1.35),a1*.95);o.q[9].slerp(e(qa,-.45),a1*.8);o.q[10].slerp(e(qa,.55),a1*.8);o.q[7].slerp(e(qa,-.4,0,q.fx*.35),a2*.7);o.p.y-=.07*u;o.q[1].premultiply(e(qa,-.12*a1+.12*a2,-.35*a1,0));o.q[5].slerp(e(qa,-.5,0,1.15),a1*.9);o.q[3].slerp(e(qa,.7,0,-.4),a1*.9)}
 else{/* yolg'on qadam va keskin burilish */const f1=Math.sin(PI*cl(fu/.5)),f2=Math.sin(PI*cl((fu-.35)/.65)),H=q.fx>0?[7,8]:[9,10],sg=q.fx>0?-1:1;o.q[H[0]].slerp(e(qa,-.35,0,sg*.75),f1*.9);o.q[H[1]].slerp(e(qa,.35),f1*.9);o.p.y-=.13*u;o.q[0].premultiply(e(qa,.05,0,q.fx*(.3*f1-.34*f2)));o.q[1].premultiply(e(qa,.1,q.fx*(.4*f2-.3*f1),q.fx*(.22*f1-.1*f2)));arms(u*.8)}}
-else if(k==="head"){const u=Math.sin(PI*cl((q.at-.1)/.4));o.q[1].premultiply(e(qa,.34*u));o.q[2].premultiply(e(qa,.3*u));o.p.y+=.0}
 /* to'p qabul qilish, kurash, zarba turlari */
 const wide=w=>{o.q[3].slerp(e(qa,-.25,0,-1),w);o.q[4].slerp(e(qa,-.6),w);o.q[5].slerp(e(qa,-.25,0,1),w);o.q[6].slerp(e(qa,-.6),w)};
 if(q.cue&&!k){const u=Math.sin(PI*cl(q.cu/(q.cue==="chest"?.5:.4)));if(q.cue==="chest"){o.q[0].premultiply(e(qa,-.22*u));o.q[1].premultiply(e(qa,-.72*u));o.q[2].premultiply(e(qa,.6*u));o.p.y-=.05*u;o.q[8].slerp(e(qa,.5),u*.6);o.q[10].slerp(e(qa,.5),u*.6);wide(u*.95)}
@@ -162,8 +161,9 @@ if(k==="shot"&&q.sk){const u=Math.sin(PI*cl((q.at-q.w+.14)/.46));if(q.sk==="voll
 else if(q.sk==="fin"){o.q[1].premultiply(e(qa,-.05*u,-.4*u,.26*u));o.q[9].slerp(e(qa,-.75,.75,.35),u*.8);wide(u*.8)}
 else if(q.sk==="chip"){o.q[1].premultiply(e(qa,-.3*u));o.q[9].slerp(e(qa,-.7,0,.05),u);o.q[10].slerp(e(qa,.45),u);wide(u*.6)}
 else if(q.sk==="power"){o.p.y+=.09*u;o.q[9].slerp(e(qa,-1.45,0,-.15),u*.85);o.q[1].premultiply(e(qa,.3*u,.25*u,0));wide(u)}}
+if((kk)&&q.sk)kicks(o,q);
 if(k==="prot"){const u=ss(q.at/.25)*(1-ss((q.at-1.9)/.4)),w=Math.sin(q.at*7)*.16;o.q[1].slerp(e(qa,-.1),u*.9);o.q[3].slerp(e(qa,-.35+w,0,-1.25),u);o.q[4].slerp(e(qa,-.75-w),u);o.q[5].slerp(e(qa,-.35+w,0,1.25),u);o.q[6].slerp(e(qa,-.75-w),u);for(const z of[7,9])o.q[z].slerp(e(qa,-.05,0,z<9?-.1:.1),u*.7);for(const z of[8,10])o.q[z].slerp(e(qa,.08),u*.7);o.q[2].premultiply(e(qa,0,Math.sin(q.at*8)*.22*u))}
-if(mir)mirror(o);if(!k&&(q.cue==="sole"||q.cue==="out"||q.cue==="reach"))recv(o,q);if(dv&&s.ld)keep(o,s,s.ld,R.scale.x);gest(o,q,s,i,k,dt);
+if(mir)mirror(o);if(!k)setp(o,q);if(!k||k==="head"){const g=i%11===0&&i<22;leap(o,s,q,ball,R.scale.x,g)}else s.hj=null;if(!k&&(q.cue==="sole"||q.cue==="out"||q.cue==="reach"))recv(o,q);if(dv&&s.ld)keep(o,s,s.ld,R.scale.x);gest(o,q,s,i,k,dt);
 /* safda tik turish */
 if(q.att){const w=Math.sin(s.t*.9+i)*.5+.5;for(let z=0;z<NB;z++)o.q[z].slerp(e(qa,0),.985);for(const g of[-1,1]){const A=g<0?3:5,Lg=g<0?7:9;o.q[A].slerp(e(qa,.06,0,g*(.13+i%3*.02)),.99);o.q[A+1].slerp(e(qa,-.16),.99);o.q[Lg].slerp(e(qa,0,0,g*.05),.99);o.q[g<0?11:12].slerp(e(qa,0,g*.22,-g*.05),.99)}o.q[2].slerp(e(qa,-.03+(i%4===1?.12:0),Math.sin(s.t*.35+i*1.7)*.22),.97);o.q[1].slerp(e(qa,-.02-.012*w),.97);o.p.set(0,.832+.002*w,0)}
 if(k==="fall"){if(s.fq!==q.aid||q.at<.03){s.fq=q.aid;fallDir(s,q)}}const fv=k==="fall"?s.fn??(q.aid+i)%3:0;if(fv)tumble(o,q,fv,s.fg||(i%2?1:-1));else if(k==="fall"){const t=q.at,A=Math.max(1,q.ad||1.3),up=ss((t-A+.55)/.55),fl=ss(t/.34),w=fl*(1-up),lie=ss((t-.4)/.35),lg=A>2?1:0,rk=Math.sin(t*5)*.09*lie*lg,sd=i%2?1:-1;o.p.x*=1-w;o.p.z*=1-w;o.p.y=lerp(o.p.y,.2,w);o.q[0].slerp(e(qa,1.25,0,0).premultiply(e(qb,0,0,sd*lie*(.95+rk))),w);o.q[1].slerp(e(qa,.25*lie,0,0),w);o.q[2].slerp(e(qa,-.25),w);
@@ -178,7 +178,7 @@ const mv=(!k||k==="tackle")&&q.v>1.1&&!s.mv;let sd=0;if(mv&&s.loc&&s.loc!=="f")s
 s.sd=(s.sd||0)+(sd-(s.sd||0))*Math.min(1,dt*12);if(Math.abs(s.sd)>.02){o.q[0].premultiply(e(qa,0,s.sd));o.q[1].premultiply(e(qa,0,-s.sd*.85))}
 /* egilish: tezlanishda oldinga, tormozda orqaga, burilishda ichkariga */
 if(dt>0){const jm=s.lx===undefined||q.cut;const ax=jm?0:(q.vx-s.lx)/dt,az=jm?0:(q.vy-s.lz)/dt,w=Math.min(1,dt*9),m=Math.hypot(ax,az),c=m>26?26/m:1;s.ax=(s.ax||0)+(ax*c-(s.ax||0))*w;s.az=(s.az||0)+(az*c-(s.az||0))*w}s.lx=q.vx;s.lz=q.vy;
-const still=k==="bike"||k==="dhead"||k==="dive"||k==="slide"||k==="fall"||k==="cele"||k==="sad"||k==="throw"||k==="throwp"||k==="gthrow",sn=Math.sin(s.yaw),cs=Math.cos(s.yaw),fw=s.ax*sn+s.az*cs,lt=s.ax*cs-s.az*sn,lp=still?0:cl(fw*.019+Math.max(0,q.v-5)*.018,-.27,.36),lr=still?0:cl(-lt*.025,-.4,.4);if(dt>0)drive(o,s,q,fw,lt,dt,!still&&!q.cue&&!s.mv&&s.loc!=="s"&&s.loc!=="b"&&(!k||k==="tackle"));
+const still=k==="head"||q.cue==="leap"||q.cue==="set"||k==="bike"||k==="dhead"||k==="dive"||k==="slide"||k==="fall"||k==="cele"||k==="sad"||k==="throw"||k==="throwp"||k==="gthrow",sn=Math.sin(s.yaw),cs=Math.cos(s.yaw),fw=s.ax*sn+s.az*cs,lt=s.ax*cs-s.az*sn,lp=still?0:cl(fw*.019+Math.max(0,q.v-5)*.018,-.27,.36),lr=still?0:cl(-lt*.025,-.4,.4);if(dt>0)drive(o,s,q,fw,lt,dt,!still&&!q.cue&&!s.mv&&s.loc!=="s"&&s.loc!=="b"&&(!k||k==="tackle"));
 s.lp_=(s.lp_||0)+(lp-(s.lp_||0))*Math.min(1,dt*10);s.lr_=(s.lr_||0)+(lr-(s.lr_||0))*Math.min(1,dt*10);
 body(o,s,q,dt,k,R.scale.x,still||s.mv&&s.mv.n==="x"||!!q.hold||!!q.att);
 /* turtilganda muvozanatni yo'qotish */

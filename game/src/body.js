@@ -1,6 +1,6 @@
 /* Tana dinamikasi: harakatlarni tezligini saqlab ulash, tormoz, burilish, qabul, qoqilish, yiqilish, darvozabon turlari.
    o.q: 0 tos,1 gavda,2 bosh,3-4 chap qo'l,5-6 o'ng qo'l,7-8 chap oyoq,9-10 o'ng oyoq,11-12 kaftlar */
-import*as T from"three";
+import*as T from"three";import{gkx}from"./aksh.js";
 const N=13,PI=Math.PI,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=x=>{x=cl(x);return x*x*(3-2*x)},lerp=(a,b,t)=>a+(b-a)*t;
 const ea=new T.Euler,qa=new T.Quaternion,qb=new T.Quaternion,e=(x,y=0,z=0)=>qa.setFromEuler(ea.set(x,y,z)),V=()=>new T.Vector3,v1=V(),v2=V(),Y=new T.Vector3(0,1,0);
 const set=(o,k,w,x,y=0,z=0)=>o.q[k].slerp(e(x,y,z),cl(w)),add=(o,k,x,y=0,z=0)=>o.q[k].premultiply(e(x,y,z)),bend=(o,k,x)=>o.q[k].multiply(e(x));
@@ -46,8 +46,9 @@ if(n===1){o.p.y=lerp(o.p.y,.17,w);m(0,-.5-.35*lie+rk);m(1,.22+.25*lie);m(2,.2);m
 else{o.p.y=lerp(o.p.y,.17,w);m(0,.18,0,g*(1.42+rk));m(1,.12,0,-g*.2);m(2,0,0,-g*.3);const[a,b,c,d]=g>0?[3,4,5,6]:[5,6,3,4];m(a,-1.6,0,g*.2);m(b,-.9);m(c,-.6,0,-g*.25);m(d,-1.1);m(7,-.55-.45*lie,0,-.05);m(8,.85+.5*lie);m(9,-.3-.75*lie,0,.05);m(10,.55+.8*lie)}
 if(rise>0){/* bir tizzaga tayanib turadi */const r=(k,x,y=0,z=0)=>set(o,k,rise*.9,x,y,z);r(0,.3);r(1,.35);r(2,-.3);r(7,-1.6,0,-.1);r(8,1.5);r(9,-.1,0,.08);r(10,1.75);r(3,-.9,0,-.3);r(4,-.5);r(5,-.3,0,.5);r(6,-.7);o.p.y=lerp(o.p.y,.47,rise*.9)}}
 /* Darvozabon: past to'pga tiz cho'kish, oyoq bilan qaytarish, bir qo'llab qaytarish, sakrab ushlash */
-export const kvar=(ad,h,hold,dur)=>h<.8&&ad<.8?"kneel":!hold&&h<.6&&ad<1.5&&dur<.42?"foot":h>1.45&&ad<.6?"high":!hold&&ad>1.35?"one":"dive";
+export const kvar=(ad,h,hold,dur)=>h<.08?"smo":h<.8&&ad<.8?"kneel":!hold&&h<.6&&ad<1.5&&dur<.42?"foot":!hold&&dur<.34&&h<1.65&&ad<1.3?"star":h>1.45&&ad<.6?"high":!hold&&ad>1.35?"one":"dive";
 export function keep(o,s,d,sc){const n=d.vr,{pr,af,dir}=d,w=ss(pr*1.5),R=dir>0,off=1;const stand=()=>{const u=ss((af-.52)/.45);if(u<=0)return;const m=(k,x,y=0,z=0)=>set(o,k,u,x,y,z);o.p.y=lerp(o.p.y,.77,u);o.p.z*=1-u;m(0,.12);m(1,.2);m(2,-.2);m(7,-.42,0,-.14);m(8,.62);m(9,-.42,0,.14);m(10,.62);m(11,-.18);m(12,-.18);for(const g of[-1,1]){const a=g<0?3:5;m(a,d.hug?-.6:-.35,0,g*(d.hug?-.26:.35));m(a+1,d.hug?-1.45:-.7)}};
+if(gkx(o,d,stand))return true;
 if(n==="kneel"){const W=w*off,m=(k,x,y=0,z=0)=>set(o,k,W,x,y,z);o.p.x=lerp(o.p.x,cl(d.tgt.x*.55,-.3,.3),W);o.p.y=lerp(.8,.44,W);o.p.z=lerp(0,-.12,W);m(0,.34);m(1,.62);m(2,-.35);m(7,-1.75,0,-.12);m(8,1.55);m(9,.02,-.25,.22);m(10,1.62);m(11,.2);m(12,.6);const c=af>0&&d.hug?ss(af*3.2):0;for(const g of[-1,1]){const a=g<0?3:5;m(a,lerp(-1.0,-1.15,c),0,-g*lerp(.12,.3,c));m(a+1,lerp(-.12,-1.5,c),0,0)}stand();return true}
 if(n==="foot"){const W=w*off,m=(k,x,y=0,z=0)=>set(o,k,W,x,y,z),[H,K,F]=R?[9,10,12]:[7,8,11],[h,k]=R?[7,8]:[9,10],r=cl(Math.abs(d.tgt.x)-.35,.1,.95);o.p.x=lerp(0,dir*r*.45,W);o.p.y=lerp(.8,lerp(.66,.42,r),W);o.p.z=0;m(0,.05,0,-dir*.12);m(1,.32,0,dir*.18);m(2,-.1,dir*.35,0);m(H,-.25,0,dir*lerp(.8,1.32,r));m(K,.06);m(F,0,0,-dir*.2);m(h,-1.05,0,-dir*.42);m(k,1.75);for(const g of[-1,1]){const a=g<0?3:5;m(a,-.35,0,g*.95);m(a+1,-.45)}stand();return true}
 if(n==="high"){/* tik sakrash, ikki qo'l tepada, keyin to'p ko'krakka */const j=Math.sin(PI*cl((pr*d.dur+af)/(d.dur+.34)))*cl(d.tgt.y0-1.88,0,.6),W=w*off,m=(k,x,y=0,z=0,q=W)=>set(o,k,q,x,y,z),c=af>.12?ss((af-.12)*4):0;o.p.x=lerp(0,cl(d.tgt.x*.6,-.35,.35),W);o.p.y=.82+j-.1*bell(af,.3,.6);m(0,.02);m(1,-.08+.25*c);m(2,-.35+.5*c);m(9,-.95*(1-c)-.1*c,0,.1);m(10,1.25*(1-c)+.15*c);m(7,.08);m(8,.2);const y=d.hug?c:0;for(const g of[-1,1]){const a=g<0?3:5;const up=ss(pr*1.9);m(a,lerp(lerp(-.4,-2.75,up),-.6,y),0,-g*lerp(lerp(-.3,.12,up),.26,y),ss(pr*5));m(a+1,lerp(lerp(-1.2,-.2,up),-1.45,y),0,0,ss(pr*5))}stand();return true}

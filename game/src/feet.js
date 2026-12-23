@@ -17,7 +17,7 @@ const wp=V(),lp=V(),tg=V(),iq=Q(),bl=V();
 const OFF={bike:1,dhead:1,dive:1,slide:1,fall:1,head:1};
 /* a: aktyor, s: holat, q: simulyator kadri, bw: to'pning dunyo joyi */
 export function feet(a,s,q,dt,bw){const o=s.o,R=a.root,sc=R.scale.x;const F=s.ft||(s.ft=[0,1].map(()=>({on:false,x:0,z:0,ox:0,oz:0,px:null,pz:0})));
-if(OFF[q.act]||q.cut||q.cue==="hop"){for(const f of F){f.on=false;f.ox=f.oz=0;f.px=null}return}
+if(OFF[q.act]||q.cut||q.cue==="hop"||q.cue==="leap"){for(const f of F){f.on=false;f.ox=f.oz=0;f.px=null}return}
 iq.copy(R.quaternion).invert();const kick=q.act==="pass"||q.act==="shot"||q.act==="long",kb=q.sk==="heel"||q.sk==="volley";let kw=0,kl=-1;
 if(bw){bl.copy(bw).sub(R.position).applyQuaternion(iq).divideScalar(sc)}
 if(kick&&!kb&&bw){const e=q.at-q.w;kw=e<0?cl(1+e/.1):cl(1-e/.07);kl=q.rf?0:1;if(e<=0||!s.kb)s.kb=(s.kb||V()).copy(bl);else bl.copy(s.kb);kw=kw*kw*(3-2*kw)}
