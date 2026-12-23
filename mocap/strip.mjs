@@ -1,0 +1,10 @@
+/* klipni yon va old tomondan tayoqcha odam qilib chizadi */
+import fs from'fs';import*as T from'three';
+const b=fs.readFileSync(process.argv[2]),n=b.readUInt32LE(0),H=JSON.parse(b.slice(4,4+n)),D=new Int16Array(b.buffer.slice(b.byteOffset+4+n,b.byteOffset+b.length));
+const PA=[-1,0,1,1,3,1,5,0,7,0,9,8,10],OF=[[0,0,0],[0,.08,0],[0,.62,0],[-.215,.42,0],[0,-.3,0],[.215,.42,0],[0,-.3,0],[-.092,-.05,0],[0,-.4,0],[.092,-.05,0],[0,-.4,0],[0,-.37,0],[0,-.37,0]],TP=[0,0,[0,.14,.05],0,[0,-.27,0],0,[0,-.27,0],0,0,0,0,[0,-.04,.17],[0,-.04,.17]];
+let sv='',row=0;const names=process.argv[4].split(',');for(const nm of names){const c=H.c[nm];for(const view of[0,1]){for(let k=0;k<12;k++){const i=Math.round(k*(c.n-1)/11),o=c.o+i*55,q=[],p=[];for(let j=0;j<13;j++){const l=new T.Quaternion(D[o+j*4],D[o+j*4+1],D[o+j*4+2],D[o+j*4+3]).normalize(),P=PA[j];if(P<0){q[j]=l;p[j]=new T.Vector3(D[o+52],D[o+53],D[o+54]).divideScalar(4000)}else{p[j]=new T.Vector3(...OF[j]).applyQuaternion(q[P]).add(p[P]);q[j]=q[P].clone().multiply(l)}}
+const X=v=>60+k*95+(view?v.z:v.x)*55,Yy=v=>row*115+105-v.y*55,ln=(a,b,c)=>`<line x1="${X(a)}" y1="${Yy(a)}" x2="${X(b)}" y2="${Yy(b)}" stroke="${c}" stroke-width="4" stroke-linecap="round"/>`;
+for(let j=1;j<13;j++){const L=[3,4,7,8,11].includes(j),R=[5,6,9,10,12].includes(j);sv+=ln(p[PA[j]],p[j],L?'#d33':R?'#26c':'#333');if(TP[j])sv+=ln(p[j],new T.Vector3(...TP[j]).applyQuaternion(q[j]).add(p[j]),L?'#d33':R?'#26c':'#333')}}
+sv+=`<text x="2" y="${row*115+20}" font-size="13">${nm} ${view?'yon':'old'}</text>`;row++}}
+const W=1200,Hh=row*115+10;fs.writeFileSync(process.argv[3]+'.html',`<body style="margin:0;background:#fff"><svg width="${W}" height="${Hh}">${sv}</svg>`);
+const{createRequire}=await import('module');const{chromium}=createRequire('/')(process.env.NODE_PATH+'/playwright');const br=await chromium.launch();const pg=await br.newPage({viewport:{width:W,height:Hh}});await pg.goto('file://'+process.cwd()+'/'+process.argv[3]+'.html');await pg.screenshot({path:process.argv[3]});await br.close();

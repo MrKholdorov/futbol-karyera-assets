@@ -22,14 +22,17 @@ iq.copy(R.quaternion).invert();const kick=q.act==="pass"||q.act==="shot"||q.act=
 if(bw){bl.copy(bw).sub(R.position).applyQuaternion(iq).divideScalar(sc)}
 if(kick&&!kb&&bw){const e=q.at-q.w;kw=e<0?cl(1+e/.1):cl(1-e/.07);kl=q.rf?0:1;if(e<=0||!s.kb)s.kb=(s.kb||V()).copy(bl);else bl.copy(s.kb);kw=kw*kw*(3-2*kw)}
 else{s.kb=null;/* dribling: to'p oyoqqa eng yaqin paytda */
-if(q.tk!=null&&!q.act&&!q.cue&&bw&&q.v>1.2&&bl.y<.3){const e=Math.abs(q.tk-Math.round(q.tk));kw=cl(1-e/.13)*.9;if(kw>0){if(s.dk==null){chain(o,0);const z0=an.z;chain(o,1);s.dk=an.z>z0?1:0}kl=s.dk}}if(kw<=0)s.dk=null}
+if(q.tk!=null&&!q.act&&(!q.cue||q.cue==="turn")&&bw&&q.v>1.2&&bl.y<.3){const e=Math.abs(q.tk-Math.round(q.tk));kw=cl(1-e/.13)*.9;if(kw>0){if(s.dk==null){chain(o,0);const z0=an.z;chain(o,1);s.dk=an.z>z0?1:0}kl=s.dk}}if(kw<=0)s.dk=null}
 /* zarba paytida tana to'p yoniga keladi: tayanch oyoq to'p yonida turadi */
-if(kick&&!kb){const e=q.at-q.w,u=e<0?cl(1+e/.16):cl(1-e/.24),w=u*u*(3-2*u);o.p.x+=(q.rf?1:-1)*.17*w;o.p.z+=.13*w}
+if(kick&&!kb){const e=q.at-q.w,u=e<0?cl(1+e/.16):cl(1-e/.24),w=u*u*(3-2*u);if(s.kb||bw){const c=s.kb||bl;s.ax_=cl(c.x+(q.rf?.18:-.18),-.75,.75);s.az_=cl(c.z-.32,-.3,.75)}o.p.x+=(s.ax_||0)*w;o.p.z+=(s.az_||0)*w}
+/* yugurishda ham tegishdan oldin tana to'p tomonga qadam tashlaydi */
+else if(q.tk!=null&&!q.act&&bw&&q.v>1.2&&bl.y<.3&&(!q.cue||q.cue==="turn")){const e=Math.abs(q.tk-Math.round(q.tk)),u=cl(1-e/.34),ex=Math.abs(bl.x)>.28?bl.x-Math.sign(bl.x)*.28:0,ez=bl.z>.7?bl.z-.7:bl.z<.15?bl.z-.15:0,z=dt>0?Math.min(1,dt*16):0;s.bx_=(s.bx_||0)+(cl(ex,-.5,.5)*u-(s.bx_||0))*z;s.bz_=(s.bz_||0)+(cl(ez,-.3,.45)*u-(s.bz_||0))*z;o.p.x+=s.bx_;o.p.z+=s.bz_}else if(s.bx_||s.bz_){const z=Math.exp(-dt*12);s.bx_*=z;s.bz_*=z;o.p.x+=s.bx_;o.p.z+=s.bz_}
 const free=q.cue==="sole"||q.cue==="out"||q.cue==="reach"?q.rf?0:1:-1;
+const sm=!!s.mv,sl=s.loc==="s"||s.loc==="b",vL=sm?1.6+q.v*1.05:sl?1.3+q.v*.85:1.1+q.v*.55,DL=q.act==="tackle"||q.cue&&q.cue!=="turn"?.14:sm?.46:.36,vU=sm?3+q.v*1.5:sl?2.4+q.v*1.2:2.2+q.v*.9;
 for(let k=0;k<2;k++){const f=F[k];if(k===free){f.on=false;f.ox=f.oz=0;f.px=null;continue}chain(o,k);wp.set(0,-.06,.05).applyQuaternion(g3).add(an);const y=wp.y;wp.multiplyScalar(sc).applyQuaternion(R.quaternion).add(R.position);
 if(k===kl&&kw>.01){f.on=false;f.px=wp.x;f.pz=wp.z;f.ox=f.oz=0;/* kaft to'pning orqa tomoniga tegadi */tg.set(0,-.045,.1).applyQuaternion(g3);const D=q.act==="shot"||q.act==="long"?.13:.12;tg.set(bl.x-tg.x*.6,Math.max(.07,bl.y-tg.y-.02),bl.z-tg.z-D);const m=tg.distanceTo(an),w=kw*(m>.6?.6/m:1);tg.lerpVectors(an,tg,w);leg(o,k,tg);continue}
 const vx=f.px===null||dt<=0?99:(wp.x-f.px)/dt,vz=f.px===null||dt<=0?0:(wp.z-f.pz)/dt,v=Math.hypot(vx,vz);f.px=wp.x;f.pz=wp.z;
-if(!f.on&&y<.05&&v<1.1+q.v*.55){f.on=true;f.x=wp.x+f.ox;f.z=wp.z+f.oz}
-if(f.on){f.ox=f.x-wp.x;f.oz=f.z-wp.z;const D=Math.hypot(f.ox,f.oz);if(y>.085||D>(q.act==="tackle"||q.cue?.14:.36)||v>2.2+q.v*.9)f.on=false;else if(D>.2){const z=Math.min(1,dt*5);f.x-=f.ox*z;f.z-=f.oz*z}}
+if(!f.on&&y<.05&&v<vL){f.on=true;f.x=wp.x+f.ox;f.z=wp.z+f.oz}
+if(f.on){f.ox=f.x-wp.x;f.oz=f.z-wp.z;const D=Math.hypot(f.ox,f.oz);if(y>.085||D>DL||v>vU)f.on=false;else if(D>(sm?.34:.2)){const z=Math.min(1,dt*5);f.x-=f.ox*z;f.z-=f.oz*z}}
 if(!f.on){const z=Math.exp(-dt*15);f.ox*=z;f.oz*=z}
 if(Math.abs(f.ox)+Math.abs(f.oz)>.004){tg.set(f.ox,0,f.oz).applyQuaternion(iq).divideScalar(sc);tg.y=0;leg(o,k,tg.add(an))}}}

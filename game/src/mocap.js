@@ -1,10 +1,10 @@
 // Motion capture player animation. Clips: mocap.cs.cmu.edu (NSF EIA-0196217).
-import*as T from"three";import{cad}from"./sim.js";import{mirror,feet}from"./feet.js";import{blend,drive,recv,trip,tumble,keep,kvar}from"./body.js";
+import*as T from"three";import{cad}from"./sim.js";import{mirror,feet}from"./feet.js";import{blend,drive,recv,trip,tumble,keep,kvar}from"./body.js";import{plan,strafe,resid,body,fallDir}from"./moves.js";
 const NB=13,B=["hips","torso","head","armL","foreL","armR","foreR","legL","shinL","legR","shinR","footL","footR"];
 const PI=Math.PI,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=x=>{x=cl(x);return x*x*(3-2*x)},lerp=(a,b,t)=>a+(b-a)*t;
 const Y=new T.Vector3(0,1,0),DN=new T.Vector3(0,-1,0);
 let C=null,D=null;
-export const ready=fetch("/hero/mocap.bin").then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>{const n=new DataView(b).getUint32(0,true);C=JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,n))).c;D=new Int16Array(b,4+n);return true}).catch(()=>false);
+export const ready=fetch("/hero/mocap2.bin").then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>{const n=new DataView(b).getUint32(0,true);C=JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,n))).c;D=new Int16Array(b,4+n);return true}).catch(()=>false);
 class Pose{constructor(){this.q=[];for(let i=0;i<NB;i++)this.q.push(new T.Quaternion);this.p=new T.Vector3}
 copy(o){for(let i=0;i<NB;i++)this.q[i].copy(o.q[i]);this.p.copy(o.p);return this}
 mix(o,t){if(t<=0)return this;for(let i=0;i<NB;i++)this.q[i].slerp(o.q[i],t);this.p.lerp(o.p,t);return this}}
@@ -24,7 +24,7 @@ out.p.set(0,a.hips.position.y,0);const r=a.root.rotation;if(r.x||r.z){qc.setFrom
 const GAIT=["walk","jog","run","sprint"];
 /* "sprint" klipida ikki qadam sikli bor: yarim faza bilan olinadi. Qadam chastotasi tezlikka bog'liq (cad) */
 const PH0=-.055,gs_=(n,ph,o)=>samp(n,0,o,n==="sprint"?ph/2:ph);
-function gait(s,v,dt,out){let i=0;while(i<2&&v>C[GAIT[i+1]].v)i++;const a=C[GAIT[i]].v,b=C[GAIT[i+1]].v,w=cl((v-a)/(b-a));
+function gait(s,v,dt,out){if(s.loc&&s.loc!=="f"&&strafe(s,v,dt,out,C,samp,mirror,P3))return out;let i=0;while(i<2&&v>C[GAIT[i+1]].v)i++;const a=C[GAIT[i]].v,b=C[GAIT[i+1]].v,w=cl((v-a)/(b-a));
 s.ph+=dt*cad(v)*(s.rev?-1:1);if(s.lk!=null&&!s.rev){let d=s.lk+PH0-s.ph;d-=Math.round(d);s.ph+=d*Math.min(1,dt*6)}
 gs_(GAIT[i],s.ph,out);if(w>.01){gs_(GAIT[i+1],s.ph,P3);out.mix(P3,w)}return out}
 const e=(q,x,y=0,z=0)=>q.setFromEuler(ea.set(x,y,z));
@@ -48,6 +48,7 @@ const seqKick=.36;// seconds of wind-up before contact in passing play
 function key(a,st,s,isK,i){const m=a.mode;if(m==="celebrate")return"c:"+(a.celeb||"hop");return m}
 function target(a,st,s,dt,v,isK,i,out){const m=a.mode;read(a,out);s.kick&&m!=="kick"&&m!=="run"&&st.mode!=="replay"&&(s.kick=null);
 if(s.kick){samp(s.kick.n,s.kick.t,out);out.p.x=out.p.z=0;if(s.kick.rf)mirror(out);if(s.kick.lv&&v>1.2){P2.copy(out);gait(s,v,dt,out);const w=cl(1-(v-2)*.09,.45,1)*Math.min(1,s.kick.w);out.mix(P2,w)}return out}
+if(s.mv&&(m==="run"||m==="idle"||m==="ready")){samp(s.mv.n,s.mv.t,out);if(s.mv.mir)mirror(out);return out}
 switch(m){
 case"run":return v<.35?samp("idle",s.t+i*1.7,out):gait(s,v,dt,out);
 case"airplane":{P2.copy(out);v<.35?samp("idle",s.t,out):gait(s,v,dt,out);const w=ss(s.mt*3);for(const k of[3,4,5,6])out.q[k].slerp(P2.q[k],w);return out}
@@ -124,7 +125,7 @@ if(s){s.rev=q.rev;s.lk=q.tk!=null&&!k?q.tk:null;s.ld=null;if(kk&&q.sk!=="heel"&&
 if(s.kick){s.kick.t+=dt*(s.kick.t<C[s.kick.n].k?1:1.25);if(s.kick.t>s.kick.e)s.kick=null}}
 if(k==="cele")m="celebrate",a.celeb=q.celeb||"hop";else if(k==="sad")m="sad";else if(k==="fall")m="idle";else if(k==="slide")m="slide";else if(k==="head"){m="wallJump";a.k=cl(q.at/.75)}
 else if(k==="dive"&&q.dive){m="dive";dv=true}else if(q.v<1.15&&!kk&&!(s&&s.kick))m=q.guard?"ready":"idle";
-a.mode=m;R.rotation.set(0,q.f,0,"YXZ");
+a.mode=m;R.rotation.set(0,q.f,0,"YXZ");if(s&&!dv)plan(s,q,dt,k,C,P1,samp,match,i);else if(s)s.mv=null,s.loc="f";
 if(s&&dv){const d=q.dive,sc=R.scale.x,R0=1.06,dx=d.dy,dir=Math.sign(dx)||1,ad=Math.abs(dx),ky=d.h,th=ad<.45?.12:cl(.45+(ad-.45)*.62+(ky<.7?.35:0)-(ky>1.5?.12:0),.3,1.52),pr=cl(d.t/d.dur),af=Math.max(0,d.t-d.dur);const tg={x:dx/sc,y:ky/sc,z:.14};if(af>0){tg.x+=dir*.42*(1-Math.exp(-4*af));tg.y=Math.max(.12,tg.y-3.6*af*af-.5*af)}
 s.ld={pr,af,dir,th,hx:(dx-dir*R0*sc*Math.sin(th))/sc,hy:cl(ky/sc-R0*Math.cos(th),.3,1.3),tgt:tg,hug:d.hold,dur:d.dur,vr:kvar(ad,ky,d.hold,d.dur)};s.ld.tgt.y0=ky/sc}
 s=step(a,LS,i,dt,dv);const o=s.o;const mir=q.rf&&(kk||k==="tackle"||!k&&(q.cue==="cush"||q.cue==="thigh"));if(mir)mirror(o);
@@ -151,9 +152,8 @@ if(q.cue&&!k){const u=Math.sin(PI*cl(q.cu/(q.cue==="chest"?.5:.4)));if(q.cue==="
 else if(q.cue==="thigh"){o.q[9].slerp(e(qa,-1.35,0,.1),u);o.q[10].slerp(e(qa,1.3),u);o.q[1].premultiply(e(qa,-.12*u));wide(u*.8)}
 else if(q.cue==="cush"){o.q[9].slerp(e(qa,-.6,.9,.15),u*.85);o.q[10].slerp(e(qa,.35),u*.8);o.p.y-=.05*u;wide(u*.5)}
 else if(q.cue==="hop"){/* podkat ustidan sakrash */o.p.y+=.36*u;for(const z of[7,9])o.q[z].slerp(e(qa,z<9?-1.25:-.75),u*.85);for(const z of[8,10])o.q[z].slerp(e(qa,z<9?1.35:1.5),u*.85);o.q[1].premultiply(e(qa,.22*u));wide(u*.9)}
-else if(q.cue==="turn"){o.p.y-=.1*u;o.q[0].premultiply(e(qa,.05,0,(q.cs||1)*.28*u));o.q[1].premultiply(e(qa,.1*u,(q.cs||1)*-.3*u,0));wide(u*.75)}}
+else if(q.cue==="turn"&&!s.mv){o.p.y-=.1*u;o.q[0].premultiply(e(qa,.05,0,(q.cs||1)*.28*u));o.q[1].premultiply(e(qa,.1*u,(q.cs||1)*-.3*u,0));wide(u*.75)}}
 if(q.sh>.05&&!k&&!q.cue){const w=q.sh;o.p.y-=.11*w;o.q[1].premultiply(e(qa,-.1*w));o.q[7].slerp(e(qa,-.5,0,-.22),w*.75);o.q[8].slerp(e(qa,.85),w*.75);o.q[9].slerp(e(qa,-.45,0,.22),w*.75);o.q[10].slerp(e(qa,.8),w*.75);wide(w*.9)}
-if(q.du&&Math.abs(q.du)>.05&&(!k||k==="feint")){const d=q.du,w=Math.abs(d);o.q[0].premultiply(e(qa,0,0,-.16*d));o.q[1].premultiply(e(qa,.1*w,0,-.17*d));const z=d>0?5:3,g=d>0?1:-1;o.q[z].slerp(e(qa,.15,0,g*.75),w*.85);o.q[z+1].slerp(e(qa,-1.35),w*.85)}
 if(k==="pass"&&q.sk==="heel"){const f=cl(q.at/q.w),a1=Math.sin(PI*cl(f*.62)),a2=q.at>q.w*.6?Math.sin(PI*cl((q.at-q.w*.6)/(q.ad-q.w*.6))):0;o.q[9].slerp(e(qa,-.55*a1+.6*a2,0,.06),Math.max(a1,a2)*.95);o.q[10].slerp(e(qa,.35*a1+1.25*a2),Math.max(a1,a2)*.95);o.q[7].slerp(e(qa,-.25),.6*a2);o.q[8].slerp(e(qa,.5),.6*a2);o.q[1].premultiply(e(qa,.2*a2,-.25*a2,0));o.q[2].premultiply(e(qa,0,-.4*a2,0));wide(.7*Math.max(a1,a2))}
 /* yugurayotgan sherik qo'l ko'tarib to'p so'raydi */
 s.ask=(s.ask||0)+((q.ask?1:0)-(s.ask||0))*Math.min(1,dt*7);if(s.ask>.03&&!k){o.q[3].slerp(e(qa,-2.75,0,-.3),s.ask*.92);o.q[4].slerp(e(qa,-.25),s.ask*.9)}
@@ -166,7 +166,7 @@ if(k==="prot"){const u=ss(q.at/.25)*(1-ss((q.at-1.9)/.4)),w=Math.sin(q.at*7)*.16
 if(mir)mirror(o);if(!k&&(q.cue==="sole"||q.cue==="out"||q.cue==="reach"))recv(o,q);if(dv&&s.ld)keep(o,s,s.ld,R.scale.x);gest(o,q,s,i,k,dt);
 /* safda tik turish */
 if(q.att){const w=Math.sin(s.t*.9+i)*.5+.5;for(let z=0;z<NB;z++)o.q[z].slerp(e(qa,0),.985);for(const g of[-1,1]){const A=g<0?3:5,Lg=g<0?7:9;o.q[A].slerp(e(qa,.06,0,g*(.13+i%3*.02)),.99);o.q[A+1].slerp(e(qa,-.16),.99);o.q[Lg].slerp(e(qa,0,0,g*.05),.99);o.q[g<0?11:12].slerp(e(qa,0,g*.22,-g*.05),.99)}o.q[2].slerp(e(qa,-.03+(i%4===1?.12:0),Math.sin(s.t*.35+i*1.7)*.22),.97);o.q[1].slerp(e(qa,-.02-.012*w),.97);o.p.set(0,.832+.002*w,0)}
-const fv=k==="fall"?(q.aid+i)%3:0;if(fv)tumble(o,q,fv,i%2?1:-1);else if(k==="fall"){const t=q.at,A=Math.max(1,q.ad||1.3),up=ss((t-A+.55)/.55),fl=ss(t/.34),w=fl*(1-up),lie=ss((t-.4)/.35),lg=A>2?1:0,rk=Math.sin(t*5)*.09*lie*lg,sd=i%2?1:-1;o.p.x*=1-w;o.p.z*=1-w;o.p.y=lerp(o.p.y,.2,w);o.q[0].slerp(e(qa,1.25,0,0).premultiply(e(qb,0,0,sd*lie*(.95+rk))),w);o.q[1].slerp(e(qa,.25*lie,0,0),w);o.q[2].slerp(e(qa,-.25),w);
+if(k==="fall"){if(s.fq!==q.aid||q.at<.03){s.fq=q.aid;fallDir(s,q)}}const fv=k==="fall"?s.fn??(q.aid+i)%3:0;if(fv)tumble(o,q,fv,s.fg||(i%2?1:-1));else if(k==="fall"){const t=q.at,A=Math.max(1,q.ad||1.3),up=ss((t-A+.55)/.55),fl=ss(t/.34),w=fl*(1-up),lie=ss((t-.4)/.35),lg=A>2?1:0,rk=Math.sin(t*5)*.09*lie*lg,sd=i%2?1:-1;o.p.x*=1-w;o.p.z*=1-w;o.p.y=lerp(o.p.y,.2,w);o.q[0].slerp(e(qa,1.25,0,0).premultiply(e(qb,0,0,sd*lie*(.95+rk))),w);o.q[1].slerp(e(qa,.25*lie,0,0),w);o.q[2].slerp(e(qa,-.25),w);
 o.q[7].slerp(e(qa,-.35-.5*lie*lg,0,-.08),w);o.q[8].slerp(e(qa,.6+.7*lie*lg),w);o.q[9].slerp(e(qa,-.15-1*lie*lg,0,.08),w);o.q[10].slerp(e(qa,.4+1*lie*lg),w);o.q[3].slerp(e(qa,-1.35+.35*lie*lg,0,-.35),w);o.q[4].slerp(e(qa,-.5),w);o.q[5].slerp(e(qa,-1.45+.5*lie*lg,0,.3),w);o.q[6].slerp(e(qa,-.4),w)}
 if(k==="card"){const u=ss(q.at/.25);o.q[5].slerp(e(qa,-2.95,0,.12),u);o.q[6].slerp(e(qa,-.1),u)}
 if(k==="bike"||k==="dhead"){const t=q.at,bk=k==="bike",u=ss(t/.18),up=ss((t-1.15)/.55),w=u*(1-up),fl=ss((t-.28)/.34),y=lerp(bk?1.12:.8,.17,fl);o.q[0].slerp(e(qa,bk?-1.6:lerp(1.1,1.5,fl)),w);o.p.y=lerp(o.p.y,y,w);o.q[1].slerp(e(qa,bk?.15:-.15),w);o.q[2].slerp(e(qa,bk?.35:-.55),w);
@@ -174,15 +174,16 @@ if(bk){const c=Math.sin(PI*cl((t-.05)/.42));o.q[9].slerp(e(qa,lerp(-.35,-2,c),0,
 /* podkatdan keyin turish: tizza orqali */
 if(k==="slide"&&q.at>.62){const u=ss((q.at-.62)/.3),v=ss((q.at-.88)/.27);const m=(z,x,y,r)=>{o.q[z].slerp(e(qa,x,y,r),u)};m(0,lerp(.45,.12,v),0,0);m(1,lerp(.4,.12,v),0,0);m(2,-.2,0,0);m(7,lerp(-1.75,-.5,v),0,-.12);m(8,lerp(1.75,.7,v),0,0);m(9,lerp(-.35,-.15,v),0,.1);m(10,lerp(1.9,.55,v),0,0);m(3,-.3,0,-.5);m(4,-.7,0,0);m(5,-.4,0,.6);m(6,-.6,0,0);o.p.y=lerp(o.p.y,lerp(.46,.8,v),u);const lo=foot(a,o);if(lo<0)o.p.y-=lo}
 /* yonga yurish: oyoqlar harakat tomonga, ko'krak to'pga qaragan */
-const mv=(!k||k==="tackle")&&q.v>1.1;let sd=0;if(mv){sd=Math.PI/2-Math.atan2(q.vy,q.vx)-s.yaw;sd=Math.atan2(Math.sin(sd),Math.cos(sd));if(q.rev)sd=Math.atan2(Math.sin(sd+PI),Math.cos(sd+PI));sd=cl(sd,-1.15,1.15)}
+const mv=(!k||k==="tackle")&&q.v>1.1&&!s.mv;let sd=0;if(mv&&s.loc&&s.loc!=="f")sd=resid(s,C);else if(mv){sd=Math.PI/2-Math.atan2(q.vy,q.vx)-s.yaw;sd=Math.atan2(Math.sin(sd),Math.cos(sd));if(q.rev)sd=Math.atan2(Math.sin(sd+PI),Math.cos(sd+PI));sd=cl(sd,-1.15,1.15)}
 s.sd=(s.sd||0)+(sd-(s.sd||0))*Math.min(1,dt*12);if(Math.abs(s.sd)>.02){o.q[0].premultiply(e(qa,0,s.sd));o.q[1].premultiply(e(qa,0,-s.sd*.85))}
 /* egilish: tezlanishda oldinga, tormozda orqaga, burilishda ichkariga */
 if(dt>0){const jm=s.lx===undefined||q.cut;const ax=jm?0:(q.vx-s.lx)/dt,az=jm?0:(q.vy-s.lz)/dt,w=Math.min(1,dt*9),m=Math.hypot(ax,az),c=m>26?26/m:1;s.ax=(s.ax||0)+(ax*c-(s.ax||0))*w;s.az=(s.az||0)+(az*c-(s.az||0))*w}s.lx=q.vx;s.lz=q.vy;
-const still=k==="bike"||k==="dhead"||k==="dive"||k==="slide"||k==="fall"||k==="cele"||k==="sad"||k==="throw"||k==="throwp"||k==="gthrow",sn=Math.sin(s.yaw),cs=Math.cos(s.yaw),fw=s.ax*sn+s.az*cs,lt=s.ax*cs-s.az*sn,lp=still?0:cl(fw*.019+Math.max(0,q.v-5)*.018,-.27,.36),lr=still?0:cl(-lt*.025,-.4,.4);if(dt>0)drive(o,s,q,fw,lt,dt,!still&&!q.cue&&(!k||k==="tackle"));
+const still=k==="bike"||k==="dhead"||k==="dive"||k==="slide"||k==="fall"||k==="cele"||k==="sad"||k==="throw"||k==="throwp"||k==="gthrow",sn=Math.sin(s.yaw),cs=Math.cos(s.yaw),fw=s.ax*sn+s.az*cs,lt=s.ax*cs-s.az*sn,lp=still?0:cl(fw*.019+Math.max(0,q.v-5)*.018,-.27,.36),lr=still?0:cl(-lt*.025,-.4,.4);if(dt>0)drive(o,s,q,fw,lt,dt,!still&&!q.cue&&!s.mv&&s.loc!=="s"&&s.loc!=="b"&&(!k||k==="tackle"));
 s.lp_=(s.lp_||0)+(lp-(s.lp_||0))*Math.min(1,dt*10);s.lr_=(s.lr_||0)+(lr-(s.lr_||0))*Math.min(1,dt*10);
+body(o,s,q,dt,k,R.scale.x,still||s.mv&&s.mv.n==="x"||!!q.hold||!!q.att);
 /* turtilganda muvozanatni yo'qotish */
 if(!still)trip(o,s,q,i);else s.tw=0;
 if(k!=="dive"&&(s.lp_||s.lr_)){o.q[2].premultiply(e(qa,-s.lp_*.6,0,-s.lr_*.55))}
-const spin=(fk==="roul"?q.fx*PI*2*ss(fu):0)+(s.tw||0);R.rotation.order="YXZ";R.rotation.set(k==="dive"?0:s.lp_,s.yaw+spin,k==="dive"?0:s.lr_);{const kk_=s.kick?s.kick.id:0,key=s.k+m+kk_+(k||"")+(k?q.aid:"")+(k?"":q.cue||"")+(q.hold?1:0);blend(s,o,key,kk?cl(4/Math.max(.08,q.w),16,34):k==="dive"||k==="fall"||k==="slide"?20:k==="feint"||k==="tackle"||q.cue?19:11,dt,R,q.cut||s.jmp,!!kk);if(k!=="dive"&&k!=="bike"&&k!=="dhead"&&k!=="slide"||dv&&s.ld&&(s.ld.vr!=="dive"&&s.ld.vr!=="one"||s.ld.af>.55)){if(k==="fall"&&!fv){const u=ss(q.at/.25)*(1-ss((q.at-q.ad+.7)/.35));o.q[11].slerp(e(qa,1.15,0,0),u);o.q[12].slerp(e(qa,1.15,0,0),u)}const lo=foot(a,o);if(lo<-.015)o.p.y-=lo+.015}}
+const spin=(fk==="roul"?q.fx*PI*2*ss(fu):0)+(s.tw||0);R.rotation.order="YXZ";R.rotation.set(k==="dive"?0:s.lp_,s.yaw+spin,k==="dive"?0:s.lr_);{const kk_=s.kick?s.kick.id:0,key=s.k+m+kk_+(k||"")+(k?q.aid:"")+(k?"":q.cue||"")+(q.hold?1:0)+(k?"":(s.mv?s.mv.id:"")+(s.loc||"")+(s.loc==="s"?s.lg:""));blend(s,o,key,kk?cl(4/Math.max(.08,q.w),16,34):k==="dive"||k==="fall"||k==="slide"?20:k==="feint"||k==="tackle"||q.cue?19:11,dt,R,q.cut||s.jmp,!!kk);if(k!=="dive"&&k!=="bike"&&k!=="dhead"&&k!=="slide"||dv&&s.ld&&(s.ld.vr!=="dive"&&s.ld.vr!=="one"||s.ld.af>.55)){if(k==="fall"&&!fv){const u=ss(q.at/.25)*(1-ss((q.at-q.ad+.7)/.35));o.q[11].slerp(e(qa,1.15,0,0),u);o.q[12].slerp(e(qa,1.15,0,0),u)}const lo=foot(a,o);if(lo<-.015)o.p.y-=lo+.015}}
 if(k!=="cele"&&k!=="sad")feet(a,s,q,dt,ball&&ball.position);write(a,s)}
 export const hasClips=()=>!!D;
