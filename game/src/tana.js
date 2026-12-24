@@ -2,7 +2,7 @@
    Shakl: MakeHuman (CC0) anatomik tanasi o'yin skeletiga moslangan; futbolka va shortik haqiqiy mato hisobi bilan "kiydirilgan".
    Burmalar uch holat uchun (tik / qo'l ko'tarilgan / engashgan) teksturada; suyaklarning burilishiga qarab shader ularni jonli aralashtiradi.
    Bitta futbolchi = bitta to'r, bitta chizish. Raqam matoga bosilgan: burma bilan birga egiladi. */
-import*as T from"three";import{soft,teri}from"./yuz.js";
+import{bootx}from"./maxsus.js";import*as T from"three";import{soft,teri}from"./yuz.js";
 const LOW=(()=>{try{return JSON.parse(localStorage.getItem("fk-cfg")||"{}").gfx==="low"}catch{return!1}})();
 const lim=(p,ms=9e3)=>Promise.race([p,new Promise((a,b)=>setTimeout(b,ms))]);
 let D=null,TA=null,TB=null;
@@ -61,8 +61,8 @@ if(tRg>.5&&tRg<2.5&&vF.x+vF.y>.01){vec4 g=texture2D(tB,vT)*2.-1.0039;n=n*(1.-.65
 #endif
 n*=tRg<.5?.8:1.5;float l=dot(n,n);n*=l>.8?sqrt(.8/l):1.;normal=normalize(Tt*sc*n.x*faceDirection+Bt*sc*n.y*faceDirection+normal*sqrt(1.-min(.8,l)));}`;
 const col=(c,k=1)=>new T.Color(c).multiplyScalar(k),lum=c=>c.r*.3+c.g*.6+c.b*.1;
-export function mat(look,kit,boot,num){const bt=boot||"#14161a",tr=kit.trim||"#eeeeee",m=new T.MeshStandardMaterial({roughness:.72,metalness:0,side:T.DoubleSide});const none=new T.Color(-1,-1,-1);
-const U={tA:{value:TA},tB:{value:TB},tN:{value:num||null},uNy:{value:D.h.num},uNc:{value:(t=>Math.abs(lum(t)-lum(col(kit.shirt)))<.05?col(lum(col(kit.shirt))>.35?"#14161c":"#ffffff"):t)(col(tr))},uPt:{value:PAT[kit.pat]||0},uC:{value:[col(teri(look.skin)),col(kit.shirt),col(kit.shorts),col(kit.socks||kit.shirt),col(bt),kit.glove?col(kit.glove):none,col("#1b1d22"),none,lum(col(bt))>.4?col("#1b1d22"):col("#d9dadd")]},uD:{value:[none,col(tr),col(kit.trim&&kit.trim!==kit.shorts?kit.trim:kit.shirt),col(tr),lum(col(bt))>.4?col("#1b1d22"):col("#f2f2f2")]}};
+export function mat(look,kit,boot,num){const bt=boot||"#14161a",bx=bootx(bt),tr=kit.trim||"#eeeeee",m=new T.MeshStandardMaterial({roughness:.72,metalness:0,side:T.DoubleSide});const none=new T.Color(-1,-1,-1);
+const U={tA:{value:TA},tB:{value:TB},tN:{value:num||null},uNy:{value:D.h.num},uNc:{value:(t=>Math.abs(lum(t)-lum(col(kit.shirt)))<.05?col(lum(col(kit.shirt))>.35?"#14161c":"#ffffff"):t)(col(tr))},uPt:{value:PAT[kit.pat]||0},uC:{value:[col(teri(look.skin)),col(kit.shirt),col(kit.shorts),col(kit.socks||kit.shirt),col(bt),kit.glove?col(kit.glove):none,col("#1b1d22"),none,bx?col(bx.s):lum(col(bt))>.4?col("#1b1d22"):col("#d9dadd")]},uD:{value:[none,col(tr),col(kit.trim&&kit.trim!==kit.shorts?kit.trim:kit.shirt),col(tr),bx?col(bx.d):lum(col(bt))>.4?col("#1b1d22"):col("#f2f2f2")]}};
 if(num)m.defines={...m.defines,NUM:1};if(TB)m.defines={...m.defines,FOLD:1};
 m.onBeforeCompile=a=>{Object.assign(a.uniforms,U);a.vertexShader=a.vertexShader.replace("#include <common>","#include <common>\n"+VH).replace("#include <skinbase_vertex>",VS).replace("#include <project_vertex>",VP);a.fragmentShader=a.fragmentShader.replace("#include <common>","#include <common>\n"+FH).replace("#include <color_fragment>",FC).replace("#include <roughnessmap_fragment>",FR).replace("#include <normal_fragment_maps>",FN)};
 m.customProgramCacheKey=()=>"tana1";soft(m,.22);m.userData.own=1;return m}

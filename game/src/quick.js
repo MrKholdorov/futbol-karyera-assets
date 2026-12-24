@@ -43,3 +43,5 @@ Object.assign(A,{quick:()=>{pick=null;draw()},"qk-back":()=>{X().s()?A["x-more"]
 "qk-rnd":()=>{const a=ALL[Math.random()*ALL.length|0],n=ALL.filter(c=>c!==a&&Math.abs(c.str-a.str)<=4);Q={a:a.name,b:n[Math.random()*n.length|0].name};keep();draw()},
 "qk-diff":()=>{const D=S.DIFFS,i=D.findIndex(d=>d.id===S.diffOf().id);S.setDiff(D[(i+1)%D.length].id);draw()},
 "qk-go":go,"qk-again":()=>{X().closeModal();go()},"qk-end":()=>X().closeModal()});
+
+export{LS as LGS,DB,by as clubBy,sq as squadFor};

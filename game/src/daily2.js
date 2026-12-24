@@ -31,7 +31,7 @@ const dn=[...q.daily,...q.weekly].filter(x=>x.done).length;
 if(seenQ===null){seenQ=new Set(r)}else{for(const k of r)if(!seenQ.has(k)){seenQ.add(k);const it=[...q.daily,...q.weekly].find(x=>x.kind+x.id===k);toast("Topshiriq bajarildi!",`${it.text} · Ko'proq → Vazifalar bo'limidan +${it.reward} tangani oling`)}}
 const ak=Object.keys(m.ach||{}).filter(k=>m.ach[k]);if(seenA===null){seenA=new Set(ak)}else{for(const k of ak)if(!seenA.has(k)){seenA.add(k);const a=S.ACHS.find(x=>x.id===k);a&&ach(a)}}
 /* kunlik sovg'a: 7-kun bonusi */
-if(lastDay===null)lastDay=m.lastDaily;else if(m.lastDaily!==lastDay){lastDay=m.lastDaily;if(m.streak>0&&m.streak%7===0){m.coins+=200;m.stats.earned+=200;const pool=S.BALLS.filter(b=>b.price>0&&!S.ownsItem("ball",b.id));const b=pool[0];if(b){m.own.ball.push(b.id)}S.saveMeta();toast("7-kun bonusi!",`+200 tanga${b?" va yangi to'p: "+b.name:""}`)}}
+if(lastDay===null)lastDay=m.lastDaily;else if(m.lastDaily!==lastDay){lastDay=m.lastDaily;if(m.streak>0&&m.streak%7===0){m.coins+=200;m.stats.earned+=200;const pool=S.BALLS.filter(b=>b.price>0&&!b.yol&&!S.ownsItem("ball",b.id));const b=pool[0];if(b){m.own.ball.push(b.id)}S.saveMeta();toast("7-kun bonusi!",`+200 tanga${b?" va yangi to'p: "+b.name:""}`)}}
 /* sinash: bajarilgan kundalik topshiriqlar soni */
 const dd=q.daily.filter(x=>x.done).length;if(dd>(m._dqd||0)){m.stats.questsDone=(m.stats.questsDone||0)+(dd-(m._dqd||0));m._dqd=dd;S.saveMeta()}
 if(dd<(m._dqd||0)){m._dqd=dd}
