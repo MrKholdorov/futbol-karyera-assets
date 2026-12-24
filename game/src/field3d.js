@@ -60,6 +60,6 @@ if(g.index)g=g.toNonIndexed();for(const k of Object.keys(g.attributes))if(k!=="p
 g.applyMatrix4(M.multiplyMatrices(inv,o.matrixWorld));const c=isH?hair:skin,P=g.attributes.position,n=P.count,C=new Float32Array(n*3);g.computeBoundingBox();const bb=g.boundingBox,hh=bb.max.y-bb.min.y,bd=look.beard&&look.beard!=="none"&&nm==="body";for(let i=0;i<n;i++){let r=c.r,G=c.g,b=c.b;if(bd){const y=P.getY(i);if(y<bb.min.y+hh*.46&&y>bb.min.y+hh*.2&&P.getZ(i)>.0){r=r*.35+hair.r*.65;G=G*.35+hair.g*.65;b=b*.35+hair.b*.65}}C.set([r,G,b],i*3)}g.setAttribute("color",new T.BufferAttribute(C,3));parts.push(g)}
 for(const o of kill)o.parent&&o.parent.remove(o);
 if(parts.length){const g=mergeGeometries(parts),m=new T.Mesh(g,HM);m.castShadow=false;a.head.add(m);a._lh=m}
-if(sk){sk.geometry=decimate(sk.geometry,window.__hd===0?.026:.016,true);a._lb=sk}
+if(sk&&sk.userData.lod){sk.geometry=sk.userData.lod(window.__hd===0?2:1);a._lb=sk}else if(sk){sk.geometry=decimate(sk.geometry,window.__hd===0?.026:.016,true);a._lb=sk}
 a._tri=(a._lh?a._lh.geometry.attributes.position.count/3:0)+(sk?sk.geometry.index.count/3:0);return a}
 const HM=new T.MeshStandardMaterial({vertexColors:true,roughness:.72});
