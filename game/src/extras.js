@@ -83,12 +83,12 @@ function more() {
   const s = X.s(), q = S.questsReady();
   const tiles = [
     ['trophy', 'Kubok javoni', 'cabinet', ''], ['star', 'Yutuqlar', 'achs', ''], ['gift', 'Vazifalar', 'quests', q ? `<em class="bdg">${q}</em>` : ''], ['list', 'Reyting', 'board', ''],
-    ['star', 'Mavsum yo\'li', 'yol', window.__yol && window.__yol.ready() ? `<em class="bdg">${window.__yol.ready()}</em>` : ''], ['play', 'Gollarim', 'gollar', ''], ['shield', 'Do\'stlar ligasi', 'liga', ''], ['bolt', 'Tez o\'yin', 'quick', ''], ['trophy', 'Jahon chempionati', 'wc', ''], ['target', 'Mashg\'ulot maydoni', 'maydon', ''], ['shield', 'Darvozabon rejimi', 'keeper', ''], ['check', 'Bulutda saqlash', 'cloud', ''], ['bolt', 'Sozlamalar', 'settings', ''],
+    ['star', 'Mavsum yo\'li', 'yol', window.__yol && window.__yol.ready() ? `<em class="bdg">${window.__yol.ready()}</em>` : ''], ['play', 'Gollarim', 'gollar', ''], ['shield', 'Do\'stlar ligasi', 'liga', ''], ['target', 'Kunlik chaqiriq', 'kunlik', window.__dc && window.__dc.ready() ? '<em class="bdg">1</em>' : ''], ['bolt', 'Tez o\'yin', 'quick', ''], ['trophy', 'Jahon chempionati', 'wc', ''], ['target', 'Mashg\'ulot maydoni', 'maydon', ''], ['shield', 'Darvozabon rejimi', 'keeper', ''], ['check', 'Bulutda saqlash', 'cloud', ''], ['bolt', 'Telefon sinovi', 'sinov', ''], ['bolt', 'Sozlamalar', 'settings', ''],
   ];
   if (s) { tiles.splice(4, 0, ['heart', 'Jamoa va murabbiy', 'team', ''], ['swap', 'Transfer bozori', 'market', '']); }
   X.setScreen('more', `<div class="col" style="flex:1;min-width:0">
     <div class="rowhead"><h2>Ko'proq</h2><button class="iconbtn" data-act="${s ? 'hub' : 'home'}" aria-label="Orqaga">${icon('back')}</button></div>
-    <div class="scroll" style="flex:1;min-height:0"><div class="grid g3 tiles">${tiles.map((t) => `<button class="card tile" data-act="${['keeper', 'quick', 'wc', 'maydon', 'cloud', 'yol', 'gollar', 'liga'].includes(t[2]) ? t[2] : 'x-' + t[2]}">${t[3]}<div class="ico">${icon(t[0])}</div><h3>${t[1]}</h3></button>`).join('')}</div></div></div>`, 'full');
+    <div class="scroll" style="flex:1;min-height:0"><div class="grid g3 tiles">${tiles.map((t) => `<button class="card tile" data-act="${['keeper', 'quick', 'kunlik', 'sinov', 'wc', 'maydon', 'cloud', 'yol', 'gollar', 'liga'].includes(t[2]) ? t[2] : 'x-' + t[2]}">${t[3]}<div class="ico">${icon(t[0])}</div><h3>${t[1]}</h3></button>`).join('')}</div></div></div>`, 'full');
 }
 
 // ============================================================ KUBOK JAVONI
