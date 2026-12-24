@@ -39,7 +39,9 @@ const VP=`#include <project_vertex>
 {float y=mk.x>.5&&mk.x<1.5?0.:position.y,o=0.;if(mk.x<.5)o=vB>.5?.035*smoothstep(1.15,1.19,y):(y<.8?.05*smoothstep(.565,.62,y):.004);else if(mk.x>1.5&&mk.x<2.5)o=.075*smoothstep(.71,.81,y);else if(mk.x>.5&&mk.x<1.5&&position.z<.0&&abs(position.x)<.1&&dot(transformedNormal,mvPosition.xyz)<0.)o=-.05*smoothstep(1.41,1.44,position.y);
 if(o!=0.){vec4 q=projectionMatrix*vec4(mvPosition.xyz*(1.+o/max(.1,length(mvPosition.xyz))),1.);gl_Position.z=q.z/q.w*gl_Position.w;}}
 `;
-const FH=`varying vec2 vT;varying vec4 vM;varying vec3 vF;varying float vB;uniform sampler2D tA,tB,tN;uniform vec3 uC[9],uD[5];uniform float uPt,uNy;uniform vec3 uNc;float tRg;vec4 tA0;
+const FH=`varying vec2 vT;varying vec4 vM;varying vec3 vF;varying float vB;uniform sampler2D tA,tB,tN;uniform vec3 uC[9],uD[5];uniform float uPt,uNy;uniform vec3 uNc;uniform vec4 uKr;float tRg,tSw;vec4 tA0;
+float kh(vec2 p){p=fract(p*vec2(127.1,311.7));p+=dot(p,p+19.19);return fract(p.x*p.y);}
+float kn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(kh(i),kh(i+vec2(1,0)),f.x),mix(kh(i+vec2(0,1)),kh(i+vec2(1,1)),f.x),f.y);}
 `,FC=`#include <color_fragment>
 {tA0=texture2D(tA,vT);float rg=floor(vM.x+.5),m=0.;tRg=rg;vec3 c;float d=tA0.a,ao=min(tA0.b*1.1,1.05);
 if(rg<.5){c=uC[0]*(.55+.9*d);if(uC[5].x>=0.&&vB>.5){float gl=1.-step(.8855,vM.z);float cf=step(.868,vM.z)*gl;c=mix(uC[1],mix(uC[5],uC[6],cf),gl);tRg=1.;}}
@@ -53,8 +55,15 @@ if(bk>.5){vec2 n=vec2(.5-x/.27,.5+(y-uNy)/.27);if(n.x>0.&&n.x<1.&&n.y>0.&&n.y<1.
 #endif
 float f=1.-smoothstep(.0004,.0012,aw);c*=1.-.07*f*(sin(q.x*2800.)*sin(q.y*2800.)*.5+.5);}
 else if(rg<2.5)c=mix(uC[2],uD[2],d);else if(rg<3.5)c=mix(uC[3],uD[3],d);else if(rg<4.5)c=mix(uC[4],uD[4],d);else c=uC[8];
+tSw=0.;
+if(uKr.x+uKr.y+uKr.z>.02){float yy=vM.z,ax=abs(vM.y),bk=vM.w;vec2 kp=vec2(vM.y+bk*3.,yy)+uKr.w;float n1=kn(kp*9.),n2=kn(kp*27.),n=n1*.62+n2*.38;
+/* ter: ko'krak, qo'ltiq va umurtqa bo'ylab */
+if(rg>.5&&rg<1.5){float z=max((1.-smoothstep(.02,.13,ax))*smoothstep(1.02,1.12,yy)*(1.-smoothstep(1.36,1.46,yy)),(1.-smoothstep(.0,.13,abs(yy-1.27)))*smoothstep(.12,.2,ax)*.9);tSw=smoothstep(.62-uKr.z*.55,.98-uKr.z*.45,z*.75+n*.35)*uKr.z;c*=1.-.26*tSw;}else if(rg<.5)tSw=uKr.z;
+/* kir: shortik, tizza, paypoq va futbolkaning pasti */
+float k=0.;if(rg>1.5&&rg<2.5)k=uKr.x*(.75+.25*smoothstep(.02,.16,ax));else if(rg>2.5&&rg<3.5)k=uKr.x*.8;else if(rg<.5)k=uKr.x*.7*(1.-smoothstep(.5,.66,yy))*(1.-vB);else if(rg<1.5)k=uKr.y*(.45+.55*(1.-smoothstep(1.,1.36,yy)));
+k=smoothstep(.92-k*.74,1.04-k*.46,n+k*.18);c=mix(c,mix(vec3(.16,.076,.012),vec3(.085,.115,.014),n2)*(.75+.5*n1),k*.84);tSw*=1.-k;}
 diffuseColor.rgb=c*mix(1.,ao,rg<.5?.8:.9);}`,
-FR=`float roughnessFactor=roughness*(tRg<.5?.80:tRg<2.5?1.:tRg<3.5?1.25:tRg<4.5?.55:.7);`,
+FR=`float roughnessFactor=roughness*(tRg<.5?.80:tRg<2.5?1.:tRg<3.5?1.25:tRg<4.5?.55:.7)*(1.-.34*tSw*step(tRg,.5));`,
 FN=`{vec3 ep=-vViewPosition,q0=dFdx(ep),q1=dFdy(ep);vec2 s0=dFdx(vT),s1=dFdy(vT);vec3 a=cross(q1,normal),b=cross(normal,q0);vec3 Tt=a*s0.x+b*s1.x,Bt=a*s0.y+b*s1.y;float dt=max(dot(Tt,Tt),dot(Bt,Bt));float sc=dt==0.?0.:inversesqrt(dt);vec2 n=tA0.rg*2.-1.0039;
 #ifdef FOLD
 if(tRg>.5&&tRg<2.5&&vF.x+vF.y>.01){vec4 g=texture2D(tB,vT)*2.-1.0039;n=n*(1.-.65*max(vF.x,vF.y))+g.rg*vF.x+g.ba*vF.y;}
@@ -62,8 +71,8 @@ if(tRg>.5&&tRg<2.5&&vF.x+vF.y>.01){vec4 g=texture2D(tB,vT)*2.-1.0039;n=n*(1.-.65
 n*=tRg<.5?.8:1.5;float l=dot(n,n);n*=l>.8?sqrt(.8/l):1.;normal=normalize(Tt*sc*n.x*faceDirection+Bt*sc*n.y*faceDirection+normal*sqrt(1.-min(.8,l)));}`;
 const col=(c,k=1)=>new T.Color(c).multiplyScalar(k),lum=c=>c.r*.3+c.g*.6+c.b*.1;
 export function mat(look,kit,boot,num){const bt=boot||"#14161a",bx=bootx(bt),tr=kit.trim||"#eeeeee",m=new T.MeshStandardMaterial({roughness:.72,metalness:0,side:T.DoubleSide});const none=new T.Color(-1,-1,-1);
-const U={tA:{value:TA},tB:{value:TB},tN:{value:num||null},uNy:{value:D.h.num},uNc:{value:(t=>Math.abs(lum(t)-lum(col(kit.shirt)))<.05?col(lum(col(kit.shirt))>.35?"#14161c":"#ffffff"):t)(col(tr))},uPt:{value:PAT[kit.pat]||0},uC:{value:[col(teri(look.skin)),col(kit.shirt),col(kit.shorts),col(kit.socks||kit.shirt),col(bt),kit.glove?col(kit.glove):none,col("#1b1d22"),none,bx?col(bx.s):lum(col(bt))>.4?col("#1b1d22"):col("#d9dadd")]},uD:{value:[none,col(tr),col(kit.trim&&kit.trim!==kit.shorts?kit.trim:kit.shirt),col(tr),bx?col(bx.d):lum(col(bt))>.4?col("#1b1d22"):col("#f2f2f2")]}};
+const U={uKr:{value:new T.Vector4(0,0,0,Math.random()*50)},tA:{value:TA},tB:{value:TB},tN:{value:num||null},uNy:{value:D.h.num},uNc:{value:(t=>Math.abs(lum(t)-lum(col(kit.shirt)))<.05?col(lum(col(kit.shirt))>.35?"#14161c":"#ffffff"):t)(col(tr))},uPt:{value:PAT[kit.pat]||0},uC:{value:[col(teri(look.skin)),col(kit.shirt),col(kit.shorts),col(kit.socks||kit.shirt),col(bt),kit.glove?col(kit.glove):none,col("#1b1d22"),none,bx?col(bx.s):lum(col(bt))>.4?col("#1b1d22"):col("#d9dadd")]},uD:{value:[none,col(tr),col(kit.trim&&kit.trim!==kit.shorts?kit.trim:kit.shirt),col(tr),bx?col(bx.d):lum(col(bt))>.4?col("#1b1d22"):col("#f2f2f2")]}};
 if(num)m.defines={...m.defines,NUM:1};if(TB)m.defines={...m.defines,FOLD:1};
 m.onBeforeCompile=a=>{Object.assign(a.uniforms,U);a.vertexShader=a.vertexShader.replace("#include <common>","#include <common>\n"+VH).replace("#include <skinbase_vertex>",VS).replace("#include <project_vertex>",VP);a.fragmentShader=a.fragmentShader.replace("#include <common>","#include <common>\n"+FH).replace("#include <color_fragment>",FC).replace("#include <roughnessmap_fragment>",FR).replace("#include <normal_fragment_maps>",FN)};
-m.customProgramCacheKey=()=>"tana1";soft(m,.22);m.userData.own=1;return m}
+m.customProgramCacheKey=()=>"tana2";soft(m,.22);m.userData.own=1;m.userData.kr=U.uKr;return m}
 export const lods=()=>D.t.length;

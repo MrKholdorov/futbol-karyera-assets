@@ -3,6 +3,10 @@
 export const PH={
 intro:["Assalomu alaykum, aziz futbol muxlislari! Bugun maydonda {m} va {o}!","Xush kelibsiz! Bizni katta futbol kutmoqda. {m}, {o} bilan bahslashadi.","Stadion to'la, kayfiyat a'lo! {m} va {o}, ajoyib o'yin bo'ladi!"],
 start:["Hushtak chalindi, o'yin boshlandi!","Va biz boshladik! O'yin ketdi!"],
+clg:["Chempionlar kubogi oqshomiga xush kelibsiz, aziz muxlislar!"],
+cls:["Chempionlar kubogining yarim finali! Stadion to'lib ketgan!"],
+clf:["Mana u, katta final! Chempionlar kubogi bugun o'z egasini topadi!"],
+clw:["Kubok bizniki! Chempionlar kubogi g'olibi aniqlandi!"],
 walk:["Jamoalar maydonga chiqib kelyapti!","Futbolchilar maydonda, muxlislar oyoqqa turdi!"],
 sub:["{t} almashtirish o'tkazdi.","Maydonga yangi futbolchi tushdi.","Murabbiy tarkibni yangiladi."],
 o_atk:["Murabbiy jamoani oldinga chorlayapti!","Endi faqat hujum! Hamma oldinda!"],

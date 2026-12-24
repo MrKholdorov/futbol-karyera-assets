@@ -1,3 +1,4 @@
+import { emblem, clubNames } from './emblem.js';
 const P = {
   boot: '<path d="M4 16.5c0-3.4 1-6 2-10h4v6c0 1 .6 1.7 1.6 2.1l6.6 2.4c1 .4 1.8 1.1 1.8 2.2v.8H4z"/><path d="M8 20.5v-3M12 20.5v-2M16 20.5v-1.5"/>',
   bolt: '<path d="M13 2.5L5 13.5h5.5L10 21.5l8-11h-5.5z"/>',
@@ -31,14 +32,16 @@ export function icon(name, cls = '') {
 }
 
 // Klub nishoni (kod orqali yaratiladi)
-/* haqiqiy emblemalar: bitta rasmda 13 ustunli katak */
-const CL = ("Neftchi|Paxtakor|Navbahor|Nasaf|Lokomotiv|OKMK|Buxoro|Qizilqum|Dinamo|So'g'diyona|Andijon|Surxon|Xorazm|Bunyodkor|Qo'qon-1912|Mash'al|O'zbekiston termasi|Arsenal|Manchester City|Liverpool|Brentford|Brighton|Leeds United|Chelsea|Bournemouth|Newcastle United|Hull City|Tottenham Hotspur|Aston Villa|Everton|Coventry City|Nottingham Forest|Fulham|Sunderland|Ipswich Town|Manchester United|Crystal Palace|Barcelona|Real Madrid|Atlético Madrid|Real Betis|Sevilla|Villarreal|Athletic Club|Real Sociedad|Alavés|Racing Santander|Osasuna|Deportivo|Rayo Vallecano|Espanyol|Valencia|Celta Vigo|Levante|Getafe|Elche|Málaga|Lazio|AS Roma|Internazionale|AC Milan|Como|Frosinone|Juventus|Bologna|Napoli|Atalanta|Genoa|Cagliari|Torino|Monza|Lecce|Fiorentina|Sassuolo|Venezia|Udinese|Parma|Borussia Dortmund|Bayern Munich|Bayer Leverkusen|Freiburg|RB Leipzig|Eintracht Frankfurt|Werder Bremen|Elversberg|Augsburg|VfB Stuttgart|Cologne|Mainz|Hamburg SV|Paderborn 07|Hoffenheim|Schalke 04|Union Berlin|Borussia Mönchengladbach|Paris Saint-Germain|Marseille|Paris FC|Lyon|AS Monaco|Lille|Brest|Lens|Nice|Stade Rennais|Lorient|Toulouse|Le Mans|Troyes|Strasbourg|Auxerre|Angers|Le Havre AC|Galatasaray|Trabzonspor|Amed SFK|Besiktas|Kasimpasa|Fenerbahce|Basaksehir|Kocaelispor|Rizespor|Goztepe|Çorum FK|Genclerbirligi|Erzurum BB|Konyaspor|Alanyaspor|Samsunspor|Gaziantep FK|Eyupspor|Braziliya|Argentina|Fransiya|Angliya|Ispaniya|Germaniya|Italiya|Portugaliya|Niderlandiya|Xorvatiya|Yaponiya|Janubiy Koreya|Eron|Saudiya Arabistoni|Avstraliya|Marokash|Senegal|Meksika|AQSH|Turkiya|Qozog'iston|Tojikiston|Qirg'iziston|Kolumbiya|Urugvay|Janubiy Afrika|Chexiya|Kanada|Bosniya va Gersegovina|Qatar|Shveytsariya|Gaiti|Shotlandiya|Paragvay|Kyurasao|Kot-d'Ivuar|Ekvador|Shvetsiya|Tunis|Belgiya|Misr|Yangi Zelandiya|Kabo-Verde|Iroq|Norvegiya|Jazoir|Avstriya|Iordaniya|Kongo DR|Gana|Panama").split('|'), CI = new Map(CL.map((n, i) => [n.toUpperCase(), i])), CR = Math.ceil(CL.length / 13);
+/* davlat bayroqlari: bitta rasmda 13 ustunli katak */
+const CL = ("O'zbekiston termasi|Braziliya|Argentina|Fransiya|Angliya|Ispaniya|Germaniya|Italiya|Portugaliya|Niderlandiya|Xorvatiya|Yaponiya|Janubiy Koreya|Eron|Saudiya Arabistoni|Avstraliya|Marokash|Senegal|Meksika|AQSH|Turkiya|Qozog'iston|Tojikiston|Qirg'iziston|Kolumbiya|Urugvay|Janubiy Afrika|Chexiya|Kanada|Bosniya va Gersegovina|Qatar|Shveytsariya|Gaiti|Shotlandiya|Paragvay|Kyurasao|Kot-d'Ivuar|Ekvador|Shvetsiya|Tunis|Belgiya|Misr|Yangi Zelandiya|Kabo-Verde|Iroq|Norvegiya|Jazoir|Avstriya|Iordaniya|Kongo DR|Gana|Panama").split('|'), CI = new Map(CL.map((n, i) => [n.toUpperCase(), i])), CR = Math.ceil(CL.length / 13);
 CI.set("O'ZBEKISTON", CI.get("O'ZBEKISTON TERMASI"));
-export const hasCrest = (n) => CI.has(String(n).toUpperCase());
+const UP = new Map(clubNames().map((n) => [n.toUpperCase(), n]));
+export const hasCrest = (n) => { n = String(n).toUpperCase(); return CI.has(n) || UP.has(n); };
 export function crest(name, size = 44) {
   const k = CI.get(String(name).toUpperCase());
-  if (k !== undefined) return `<svg class="crest" role="img" aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 128 128"><svg width="128" height="128" viewBox="${(k % 13) * 128} ${Math.floor(k / 13) * 128} 128 128" overflow="hidden"><image href="/crests2.webp" width="1664" height="${CR * 128}"/></svg></svg>`;
-  return gen(name, size);
+  if (k !== undefined) return `<svg class="crest" role="img" aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 128 128"><svg width="128" height="128" viewBox="${(k % 13) * 128} ${Math.floor(k / 13) * 128} 128 128" overflow="hidden"><image href="/bayroq1.webp" width="1664" height="${CR * 128}"/></svg></svg>`;
+  const c = UP.get(String(name).toUpperCase());
+  return c ? emblem(c, size) : gen(name, size);
 }
 function gen(name, size) {
   let h = 0;

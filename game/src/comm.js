@@ -30,7 +30,7 @@ const m=s.min,A=s.T[0].score,B=s.T[1].score,once=(k,c,f)=>{if(c&&!this.m.has(k)&
 once("m30",m>=30&&m<40,()=>this.say("m30",{},2));once("m60",m>=60&&m<70,()=>this.say("m60",{},2));once("m75",m>=75&&m<82,()=>this.say("m75",{},2));
 once("m85",m>=85&&m<90,()=>this.say(A===B?"m85d":A>B?"m85w":"m85l",{},3));once("add",s.hf===2&&s.ht>s.half,()=>this.say("add",{},3));
 if(this.t>this.end+3.2){const P=s.T[0].s.poss,Q=s.T[1].s.poss,r=P/(P+Q||1),me=s.T[0].p.find(p=>p.me&&!p.off),c=[];if(m>15&&(r>.6||r<.4))c.push(["poss",{t:r>.5?0:1},40]);if(m>25&&!A&&!B)c.push(["nil",{},50]);if(A+B>3)c.push(["many",{},60]);if(me&&me.st<.3&&m>55)c.push(["tired",{p:me},60]);c.push(["mid",{},22]);const z=c.filter(x=>!(this.t<(this.cool[x[0]]||0)))[0];z&&this.say(z[0],z[1],1,{cd:z[2]})}}
-walk(){this.first=2;this.say("intro",{},4);this.q.push({k:"walk",pr:4,x:this.t+9})}
+walk(c){this.first=2;if(c){this.say(c,{},4);this.q.push({k:"intro",pr:4,x:this.t+9})}else this.say("intro",{},4);this.q.push({k:"walk",pr:4,x:this.t+9})}
 ev(e){const s=this.sim,b=s.b,p=e.p;switch(e.k){
 case"so":if(e.ok){this.pn=0;this.say("sogoal",{},5,{q:1})}else if(this.pn){this.pn=0;this.say("penmiss",{},5,{q:1})}if(e.w)this.q.push({k:e.w===1?"sowin":"solose",v:{},pr:5,x:this.t+9});break;
 case"cut":this.lo=this.own=null;this.chain=0;if(e.type==="kickoff"){if(this.first===2){this.first=false;this.q.length=0;this.say("start",{},4,{q:4})}else if(this.first){this.first=false;this.say("intro",{},4);this.q.push({k:"start",pr:4,x:this.t+9})}else if(this.h2){this.h2=0;this.say("start2",{},4,{q:4})}else this.say("restart",{},2,{q:2.5})}

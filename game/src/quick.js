@@ -1,7 +1,7 @@
 /* Tez o'yin: karyerasiz, istalgan ikki klub bilan darhol o'ynash */
-import*as S from"./store.js";import{CLUBS,LEAGUES}from"./leagues.js";import{squadOf}from"./squad.js";import{crest,icon}from"./icons.js";import{kits,against,shirt,level}from"./clubs.js";import{sfx}from"./audio.js";import{TEAMS,wcSquad}from"./wcdata.js";
+import*as S from"./store.js";import{CLUBS,LEAGUES}from"./leagues.js";import{squadOf}from"./squad.js";import{crest,icon}from"./icons.js";import{kits,against,shirt,level}from"./clubs.js";import{sfx}from"./audio.js";import{alias}from"./nomlar.js";import{TEAMS,wcSquad}from"./wcdata.js";
 const X=()=>window.__ctx,esc=s=>X().esc(s),LS=[...LEAGUES.filter(l=>l.tier>0),{id:"wc",name:"Terma jamoalar",country:"Termalar"}],sq=c=>c.list?wcSquad(c):squadOf(c),of=l=>l==="wc"?[...TEAMS].sort((a,b)=>b.str-a.str||a.name.localeCompare(b.name)):CLUBS.filter(c=>c.league===l).map(c=>({...c,str:level(c.name)||c.str})).sort((a,b)=>b.str-a.str||a.name.localeCompare(b.name));
-const DB=Object.fromEntries(LS.map(l=>[l.id,of(l.id)])),ALL=Object.values(DB).flat(),by=n=>ALL.find(c=>c.name===n);
+const DB=Object.fromEntries(LS.map(l=>[l.id,of(l.id)])),ALL=Object.values(DB).flat(),by=n=>{n=alias(n);return ALL.find(c=>c.name===n)};
 const st=document.createElement("style");st.textContent=`
 .qk{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 168px minmax(0,1fr);gap:12px}
 .qk .tm{background:var(--chalk);color:var(--ink);border-radius:var(--r);padding:11px 13px;display:flex;flex-direction:column;gap:8px;min-height:0;border-top:7px solid var(--k)}
@@ -14,7 +14,7 @@ const st=document.createElement("style");st.textContent=`
 .qkr{display:grid;grid-template-columns:1fr auto 1fr;gap:4px 14px;align-items:start;margin:10px 0 14px}.qkr .tn{display:flex;align-items:center;gap:8px;font:800 condensed 18px/1.1 var(--disp)}.qkr .tn:last-of-type{justify-content:flex-end;text-align:right}.qkr .sc{font:900 condensed 40px/1 var(--disp)}.qkr div.g{font:500 13px/1.45 var(--sans)}.qkr div.g:last-child{text-align:right}.qkr div.m{font:500 12.5px/1.45 var(--sans);text-align:center}
 @media (max-height:380px){.qk .tm{padding:7px 11px;gap:4px}.qk .fig .crest{width:50px;height:56px}.qk .fig b{font-size:36px}.qk .fig .kshirt{width:52px}.qk .md{gap:6px}.qk .md .btn{min-height:40px}.qk .md .btn.go{min-height:48px}}
 @media (max-width:760px){.qk{grid-template-columns:minmax(0,1fr) 142px minmax(0,1fr);gap:8px}.qk .rw .nm{font-size:19px}.qk .fig{gap:9px}}`;document.head.append(st);
-let Q;try{Q=JSON.parse(localStorage.getItem("fk-qk"))}catch{}if(!Q||!by(Q.a)||!by(Q.b)||Q.a===Q.b)Q={a:"Real Madrid",b:"Barcelona"};
+let Q;try{Q=JSON.parse(localStorage.getItem("fk-qk"))}catch{}if(!Q||!by(Q.a)||!by(Q.b)||Q.a===Q.b)Q={a:"Real Castela",b:"Costa Dorada"};Q.a=alias(Q.a);Q.b=alias(Q.b);
 const keep=()=>{try{localStorage.setItem("fk-qk",JSON.stringify(Q))}catch{}};let pick=null,pl=null,busy=false;
 const kitsOf=()=>{const a=kits(Q.a)[0];return[a,against(a,Q.b)]};
 const top3=c=>{const q=sq(c);return q.xi.filter(p=>p.pos!=="GK").sort((x,y)=>y.ovr-x.ovr+2*(/W|ST/.test(y.pos)-/W|ST/.test(x.pos))).slice(0,3)};

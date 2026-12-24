@@ -2,136 +2,136 @@ import{OPP_KITS}from"./characters.js";
 /* W oq, K qora, R qizil, B ko'k, N to'q ko'k, Y sariq, G yashil, S havorang, M bordo, O to'q sariq, P siyohrang, E kulrang, D to'q qizil, F to'q yashil, T feruza */
 const C={W:"#f4f5f7",K:"#16181d",R:"#d5152b",B:"#1c50c4",N:"#15224f",Y:"#ffd41c",G:"#0f9150",S:"#79bdee",M:"#7c1836",O:"#f26a1f",P:"#5d2c92",E:"#8f98a8",D:"#a5121f",F:"#0c5138",T:"#1fb5b0",V:"#c9a24a",I:"#f4a6c0"};
 /* klub: daraja | uy formasi | mehmon formasi. Forma: ko'ylak, bezak, shorti, paypoq, naqsh */
-const RAW=`Neftchi:0|YKWWstripes|WGWW
-Paxtakor:0|NYWN|YNNY
-Navbahor:0|BWWB|WBBW
-Nasaf:0|BOOK|WBWW
-Lokomotiv:0|RWWR|WRRW
-OKMK:0|WYYK|YKKY
-Buxoro:0|NSWN|WNNW
-Qizilqum:0|RKWRpin|WRRW
-Dinamo:0|WBBW|BWWB
-So'g'diyona:0|WKBWstripes|BWWB
-Andijon:0|RWWR|WRRW
-Surxon:0|YNNY|NYYN
-Xorazm:0|WBBW|BWWB
-Bunyodkor:0|NBWN|WNBW
-Qo'qon-1912:0|BWWB|WBBW
-Mash'al:0|BKWKstripes|WBBW
-Arsenal:88|RWWWslv|YNNY
-Manchester City:87|SWWS|KYKK
-Liverpool:86|RWRR|WRKW
-Brentford:78|RWKKstripes|SNNS
-Brighton:80|BWBWstripes|YBYY
-Leeds United:76|WBWW|YBBY
-Chelsea:85|BWBW|WBWW
-Bournemouth:79|RKKKstripes|WNWW
-Newcastle United:82|KWKKstripes|GWGG
-Hull City:72|OKKOstripes|WKWW
-Tottenham Hotspur:81|WNNW|NYNN
-Aston Villa:82|MSWSslv|WMMW
-Everton:78|BWWW|YNNY
-Coventry City:73|SWSS|KSKK
-Nottingham Forest:79|RWWR|WRWW
-Fulham:78|WKKW|RWRR
-Sunderland:77|RWKKstripes|NRNN
-Ipswich Town:73|BWWB|OKKO
-Manchester United:83|RKWK|WRKW
-Crystal Palace:80|BRBBstripes|YBBY
-Barcelona:90|MBNNstripes|YBBY
-Real Madrid:90|WVWW|NVNN
-Atlético Madrid:86|RWBRstripes|NRNN
-Real Betis:81|GWWGstripes|KGKK
-Sevilla:78|WRWK|RWRR
-Villarreal:82|YBYY|NYNN
-Athletic Club:82|RWKKstripes|NRNN
-Real Sociedad:80|BWWBstripes|KEKK
-Alavés:75|BWBWstripes|KBKK
-Racing Santander:73|WGKK|GWGG
-Osasuna:77|RNNN|WRWW
-Deportivo:74|BWBBstripes|WBWW
-Rayo Vallecano:77|WRWWsash|KRKKsash
-Espanyol:76|BWBBstripes|RWRR
-Valencia:77|WKKW|OKOO
-Celta Vigo:78|SRWS|KSKK
-Levante:74|BDBBstripes|WBWW
-Getafe:75|BWBB|RWRR
-Elche:74|WGWWband|GWGG
-Málaga:72|SWWSstripes|PWPP
-Lazio:80|SWWW|KSKK
-AS Roma:83|MOMK|WMWW
-Internazionale:87|BKKKstripes|WBWW
-AC Milan:84|RKWKstripes|WRWW
-Como:81|BWBB|WBWW
-Frosinone:72|YBBY|WYWW
-Juventus:84|WKWWstripes|YKKY
-Bologna:80|RNWNstripes|WRWW
-Napoli:86|SWWS|WSWW
-Atalanta:82|BKKKstripes|WBWW
-Genoa:75|DNNNhalf|WRWW
-Cagliari:74|DNNNhalf|WNWW
-Torino:76|MWWM|WMWW
-Monza:73|RWRRmid|WRWW
-Lecce:73|YRBYstripes|WYWW
-Fiorentina:79|PWPP|WPWW
-Sassuolo:75|GKKKstripes|WGWW
-Venezia:73|KOKK|WGWW
-Udinese:76|WKWWstripes|YBBY
-Parma:74|WKWW|YBBY
-Borussia Dortmund:84|YKKY|KYKK
-Bayern Munich:90|RWRR|WRWW
-Bayer Leverkusen:84|KRKK|WRWW
-Freiburg:78|RWWW|WKWW
-RB Leipzig:82|WRRW|NRNN
-Eintracht Frankfurt:80|KRKKstripes|WKWW
-Werder Bremen:76|GWWG|WGWW
-Elversberg:71|WKKW|KWKK
-Augsburg:75|WRGW|GRGG
-VfB Stuttgart:81|WRWWband|RWRR
-Cologne:75|WRRR|RWWR
-Mainz:77|RWWR|WRWW
-Hamburg SV:75|WBRB|BWBB
-Paderborn 07:71|BKKB|WBWW
-Hoffenheim:78|BWBB|WBWW
-Schalke 04:74|BWWB|WBWW
-Union Berlin:75|RYWR|WRWW
-Borussia Mönchengladbach:76|WGWW|GKGG
-Paris Saint-Germain:91|NRNNmid|WRWW
-Marseille:82|WSWS|NSNN
-Paris FC:76|NSNN|WNWW
-Lyon:80|WBWWmid|KRKK
-AS Monaco:81|RWRRdiag|KVKK
-Lille:80|RNNR|WRWW
-Brest:75|RWWR|WRWW
-Lens:79|YRKR|KYKK
-Nice:77|RKKKstripes|WRWW
-Stade Rennais:79|RKKK|WKWW
-Lorient:73|OKKO|WOWW
-Toulouse:75|PWPP|WPWW
-Le Mans:69|RYRR|WRWW
-Troyes:70|BWBB|WBWW
-Strasbourg:79|SWWS|KSKK
-Auxerre:72|WBWW|BWBB
-Angers:71|KWKKstripes|WKWW
-Le Havre AC:71|SNNS|WSWW
-Galatasaray:83|ORRRhalf|WRWW
-Trabzonspor:79|MSMMstripes|WMWW
-Amed SFK:70|GRGG|WGWW
-Besiktas:79|WKKW|KWKK
-Kasimpasa:70|NWNN|WNWW
-Fenerbahce:82|YNNYstripes|WNWW
-Basaksehir:76|OBOO|NONN
-Kocaelispor:70|GKKGstripes|WGWW
-Rizespor:71|GBGG|WGWW
-Goztepe:74|YRRYstripes|WRWW
-Çorum FK:69|RKRR|WRWW
-Genclerbirligi:70|RKKRhalf|WRWW
-Erzurum BB:68|BWBB|WBWW
-Konyaspor:71|GWGG|WGWW
-Alanyaspor:71|OGOO|WGWW
-Samsunspor:74|RWRR|WRWW
-Gaziantep FK:71|RKRRstripes|WKWW
-Eyupspor:70|PYPP|WPWW
+const RAW=`Toshkent Lochin:0|NYWN|YNNY
+Farg'ona Burgut:0|BWWB|WBBW
+Samarqand Arslon:0|WBBW|BWWB
+Buxoro Laylak:0|YKWWstripes|WGWW
+Qarshi Qoplon:0|YNNY|NYYN
+Navoiy Zarkon:0|RWWR|WRRW
+Andijon Chavandoz:0|RKWRpin|WRRW
+Namangan Anor:0|WBBW|BWWB
+Termiz Quyosh:0|RWWR|WRRW
+Urganch Daryo:0|BWWB|WBBW
+Xiva Qal'a:0|WKBWstripes|BWWB
+Jizzax Dovon:0|NBWN|WNBW
+Guliston Sahro:0|BKWKstripes|WBBW
+Nukus To'lqin:0|WYYK|YKKY
+Chirchiq Temir:0|BOOK|WBWW
+Qo'qon Toj:0|NSWN|WNNW
+Yildiztepe:83|WKKW|KWKK
+Altinova:79|GWGG|WGWW
+Karakaya:70|RKRRstripes|WKWW
+Gumushan:79|MSMMstripes|WMWW
+Denizkent:70|GRGG|WGWW
+Akdogan:82|GBGG|WGWW
+Kartalkaya:76|YRRYstripes|WRWW
+Bozdag:70|OGOO|WGWW
+Demirkale:71|PYPP|WPWW
+Yesilvadi:74|RKKRhalf|WRWW
+Kizilkum:69|BWBB|WBWW
+Mavisehir:70|YNNYstripes|WNWW
+Aslanbey:68|NWNN|WNWW
+Selvipinar:71|ORRRhalf|WRWW
+Gunestepe:71|RWRR|WRWW
+Sahinkaya:74|GKKGstripes|WGWW
+Turnagol:71|RKRR|WRWW
+Cinarli:70|OBOO|NONN
+Adlerstadt:84|WRRR|RWWR
+Eisenberg:90|WBRB|BWBB
+Rheinfeld:84|WRRW|NRNN
+Nordhafen:78|RWWR|WRWW
+Schwarzbach:82|WRGW|GRGG
+Goldenau:80|WKKW|KWKK
+Falkenstein:76|BKKB|WBWW
+Wolfsgrund:71|GWWG|WGWW
+Sternau:75|BWBB|WBWW
+Hohenfels:81|RYWR|WRWW
+Silberbach:75|BWWB|WBWW
+Lindenthal:77|YKKY|KYKK
+Bärental:75|RWWW|WKWW
+Königsfurt:71|KRKK|WRWW
+Steinbrück:78|RWRR|WRWW
+Elbtal:74|WGWW|GKGG
+Grünfeld:75|KRKKstripes|WKWW
+Donautal:76|WRWWband|RWRR
+Beaumont:91|RKKK|WKWW
+Rivemer:82|NSNN|WNWW
+Montclair:76|SWWS|KSKK
+Port Royal:80|RWRRdiag|KVKK
+Valfleur:81|SNNS|WSWW
+Belrive:80|WSWS|NSNN
+Saint-Aurore:75|RYRR|WRWW
+Clairbois:79|OKKO|WOWW
+Rochenoire:77|YRKR|KYKK
+Lionville:79|NRNNmid|WRWW
+Grand Phare:73|KWKKstripes|WKWW
+Cap Soleil:75|WBWWmid|KRKK
+Boisvert:69|RNNR|WRWW
+Mirelac:70|PWPP|WPWW
+Hautecime:79|WBWW|BWBB
+Villedor:72|BWBB|WBWW
+Côte Rouge:71|RWWR|WRWW
+Pontbleu:71|RKKKstripes|WRWW
+Monterosso:80|WKWW|YBBY
+Porto Lupo:83|BKKKstripes|WBWW
+Valdoro:87|DNNNhalf|WRWW
+Castelforte:84|RNWNstripes|WRWW
+Aquila Nera:81|SWWW|KSKK
+Torre Bianca:72|BKKKstripes|WBWW
+Riva Azzurra:84|PWPP|WPWW
+Montefalco:80|RKWKstripes|WRWW
+Stella Alpina:86|WKWWstripes|YKKY
+Lago Blu:82|YBBY|WYWW
+Villa Reale:75|SWWS|WSWW
+Pietra Rossa:74|KOKK|WGWW
+Campo Marino:76|GKKKstripes|WGWW
+Valle Scura:73|DNNNhalf|WNWW
+Portofiore:73|WKWWstripes|YBBY
+San Dorato:79|BWBB|WBWW
+Collina Verde:75|MWWM|WMWW
+Fontana Chiara:73|YRBYstripes|WYWW
+Roccaforte:76|RWRRmid|WRWW
+Orsanera:74|MOMK|WMWW
+Thamesford:88|SWWS|KYKK
+Kingsmoor City:87|BRBBstripes|YBBY
+Harbour United:86|RWWWslv|YNNY
+Redmarsh:78|RWRR|WRKW
+Westhaven:80|KWKKstripes|GWGG
+Oakfield Rovers:76|SWSS|KSKK
+Stonebridge:85|RWWR|WRWW
+Silverdale:79|WKKW|RWRR
+Northgate:82|WNNW|NYNN
+Ravenhill:72|BWWB|OKKO
+Ashvale Town:81|MSWSslv|WMMW
+Wolfcastle:82|WBWW|YBBY
+Eastmere:78|RWKKstripes|NRNN
+Millbrook Athletic:73|RWKKstripes|SNNS
+Foxhill:79|RKKKstripes|WNWW
+Lakeside Albion:78|BWWW|YNNY
+Hawksworth:77|BWBWstripes|YBYY
+Swanbury:73|BWBW|WBWW
+Irondale:83|OKKOstripes|WKWW
+Highmoor:80|RKWK|WRKW
+Costa Dorada:90|WRWWsash|KRKKsash
+Real Castela:90|WRWK|RWRR
+Puerto Azul:86|WVWW|NVNN
+Sierra Blanca:81|MBNNstripes|YBBY
+Montaña Roja:78|SWWSstripes|PWPP
+Valle Verde:82|SRWS|KSKK
+Torre Alta:82|BWBBstripes|WBWW
+Campo Real:80|GWWGstripes|KGKK
+Isla Mayor:75|BWWBstripes|KEKK
+Bahía Sol:73|RWKKstripes|NRNN
+Luna Sur:77|BDBBstripes|WBWW
+Castillo Viejo:74|WGKK|GWGG
+Marina Sur:77|RNNN|WRWW
+Las Palomas:76|RWBRstripes|NRNN
+Olivares:77|BWBWstripes|KBKK
+Santa Aurora:78|WGWWband|GWGG
+Monte Lobo:74|BWBB|RWRR
+Vega Real:75|YBYY|NYNN
+Arenas Blancas:74|WKKW|OKOO
+Faro Norte:72|BWBBstripes|RWRR
 O'zbekiston termasi:0|WBWW|BWBB
 Braziliya:0|YGBW|BYWB
 Argentina:0|WSKWstripes|NSNN
