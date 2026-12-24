@@ -54,6 +54,17 @@ Qolgan: kurashda qo'l tegishi yarmidan kam, vaziyatga mos zarba turlari.
 - `kunlik.js`: vaziyat kun raqamidan hisoblanadi (hammaga bir xil), `playMatch({from:{m,sc,sec,seed,red,txt}})`; kuniga 3 urinish, `fk-dc`. Server: `tools/kunlik.sql` (`fk.dc`, `fk_dc_put/list/claim`). Funksiyalar bazaga qo'yilmagan bo'lsa, o'yin reytingsiz ishlaydi.
 - `sinov.js`: kompyuter o'zi o'ynaydigan 45 soniyalik o'lchov (`o.bench`, `window.__bn`), natija faqat telefonda, `fk-bn`.
 
+## 0.9.33: egiluvchan skelet, yangi nisbat va ko'rinish
+- `suyak.js`: mantiq 13 suyakda qoladi, `write()` oxirida `egil(a,s)` qo'shimcha 10 suyakni (ko'krak, bel, yelka kamari x2, kaft x2, barmoq x2, oyoq uchi x2) hisoblaydi. `ulash()` og'irliklarni tana.js `tmpl()` ichida qayta taqsimlaydi, `.bin` fayl o'zgarmagan.
+- Nisbat: gavda `O.d`=.085 ga qisqa, yelka balandligi `O.sh`=.415, ildiz `O.k`=1.075. Yelka joyi uchun `.5` yozilmaydi, `OL.sh` ishlatiladi.
+- Soch: yon tomoni qirtishlangan (`fade`), tola yaltirashi `fin()` shaderida. Peshona tasmasi `tasma()` bosh shakliga moslanadi.
+- Maysa rangi, yorug'lik va o'rta kamera (`ZM.mid`) translyatsiyaga yaqinlashtirilgan.
+- Yugurish: `mocap.js` `kuch()` qo'l va oyoq kengligini tezlikka bog'laydi. Yiqilish va turish: `body.js` `tumble()` (1 orqaga, 2 yonga, 3 oldinga), qaychi zarba va sakrab bosh ham shu bilan turadi. Tana sayqali: `moves.js` `sayqal()`.
+- Darvozabon: `qol.js` haqiqiy qo'l uzunligi (.27/.285), `aksh.js` `yer()` oyoqni maysadan yuqorida tutadi.
+- Stadion: `stadion.js` `weld()` bir xil materialli qismlarni birlashtiradi. Kechki osmon ranglari `game3d.js` da.
+- Portret (`portrait.js`) jonli turish pozasidan foydalanadi, mocap yuklanmaguncha to'liq rasm keshlanmaydi.
+- Naqsh balandligi `K[z]` va mato `P[y]` bir xil siljishi shart, aks holda yo'llar tishli chiqadi.
+
 ## Kutilayotgan va eslatmalar
 - Haqiqiy telefonda sinalmagan.
 - Tribuna ovozlari bo'yicha foydalanuvchi fikri kutilmoqda.

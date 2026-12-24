@@ -29,6 +29,8 @@ ${A}.lrn .hp{font-size:15px;padding:8px 14px}
 ${A}:not(.cut):not(.pen) .bn{top:max(17%,72px);gap:3px}${A}:not(.cut):not(.pen) .bn strong{font-size:clamp(20px,6.4vh,40px)}${A}:not(.cut):not(.pen) .bn span{font-size:12.5px;padding:4px 10px;border-left-width:3px}
 ${A} .pl{top:calc(env(safe-area-inset-top,0px) + 44px)}${A} .pl button{font-size:12.5px;padding:0 10px}
 ${A} .so{top:calc(env(safe-area-inset-top,0px) + 44px);padding:6px 11px;font-size:12px}
+/* tanaffus va yakun oynasi ustida pauza tugmasi turmaydi */
+body.mcp:has(#mc .st:not([hidden])) #pzb{visibility:hidden}
 `;document.head.append(css);
 /* tabloda klub nomi o'rniga uch harfli belgi */
 const SP={"atletiko madrid":"ATM","atletico madrid":"ATM"};

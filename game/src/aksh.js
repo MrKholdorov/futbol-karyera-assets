@@ -32,8 +32,11 @@ else if(k==="drvp"){add(o,1,.2*h,.24*wd-.2*f,0);set(o,9,f*.6,-.8,0,-.12);set(o,1
 else if(k==="whip"){/* aylantirib oshirish: gavda orqaga va yonga, oyoq ko'ndalang */add(o,1,-.16*h,.38*wd-.5*f,.24*h);add(o,0,-.05*h,-.18*f,.12*h);set(o,9,f*.85,-.95,.5,-.12);set(o,10,f*.8,.22);set(o,5,h*.6,-.3,0,1.3);set(o,3,h,-.6,0,-1.25);set(o,4,h*.8,-.35)}
 else if(k==="lng"){add(o,1,-.24*h,.3*wd-.3*f,.1*h);set(o,9,f*.8,-1.15,.1,-.05);set(o,10,f*.8,.2);set(o,3,h,-.5,0,-1.3);set(o,4,h*.8,-.3)}
 else return false;return true}
+/* oyoq maysaga kirmaydi: to'piq yerdan past bo'lsa tos ko'tariladi */
+const yq=new T.Quaternion,yv=new T.Vector3,yu=new T.Vector3;
+export function yer(o,h=.072){let m=9;for(const g of[-1,1]){const l=g<0?7:9;yq.copy(o.q[0]).multiply(o.q[l]);yv.set(g*.092,-.05,0).applyQuaternion(o.q[0]).add(o.p).add(yu.set(0,-.4,0).applyQuaternion(yq));yq.multiply(o.q[l+1]);yv.add(yu.set(0,-.37,0).applyQuaternion(yq));m=Math.min(m,yv.y)}if(m<h)o.p.y+=Math.min(.6,h-m)}
 /* zarba oldidan darvozabon: mayda sakrab, keng va past turib oladi */
-export function setp(o,q){if(q.cue!=="set")return;const t=q.cu,j=bell(t,0,.15),c=ss((t-.1)/.1)*(1-ss((t-.34)/.1)),w=ss(t/.07)*(1-ss((t-.34)/.1));o.p.y+=.07*j-.13*c;set(o,0,w*.8,.1);set(o,1,w*.8,.34);set(o,2,w*.8,-.3);for(const g of[-1,1]){const l=g<0?7:9,a=g<0?3:5;set(o,l,w*.9,-.5-.1*c,0,g*(.16+.12*c));set(o,l+1,w*.9,.62+.3*c);set(o,g<0?11:12,w*.9,-.2,0,-g*.15);set(o,a,w*.95,-.62,0,g*.62);set(o,a+1,w*.95,-.85)}}
+export function setp(o,q){if(q.cue!=="set")return;const t=q.cu,j=bell(t,0,.15),c=ss((t-.1)/.1)*(1-ss((t-.34)/.1)),w=ss(t/.07)*(1-ss((t-.34)/.1));o.p.y+=.07*j-.13*c;set(o,0,w*.8,.1);set(o,1,w*.8,.34);set(o,2,w*.8,-.3);for(const g of[-1,1]){const l=g<0?7:9,a=g<0?3:5;set(o,l,w*.9,-.5-.1*c,0,g*(.16+.12*c));set(o,l+1,w*.9,.62+.3*c);set(o,g<0?11:12,w*.9,-.2,0,-g*.15);set(o,a,w*.95,-.62,0,g*.62);set(o,a+1,w*.95,-.85)}yer(o)}
 /* yaqindan zarba: yulduzcha shaklida to'sish. Yolg'iz hujumchi: oyoq ostiga yotish */
 export function gkx(o,d,stand){const n=d.vr,w=ss(d.pr*1.7),m=(k,x,y=0,z=0)=>set(o,k,w,x,y,z),R=d.dir;
 if(n==="star"){o.p.x=lerp(0,cl(d.tgt.x*.35,-.3,.3),w);o.p.y=lerp(.8,.6,w);o.p.z=lerp(0,.12,w);m(0,.02);m(1,.18,0,-R*.08);m(2,-.2);for(const g of[-1,1]){const l=g<0?7:9,a=g<0?3:5;m(l,-.55,0,g*.82);m(l+1,.62);m(g<0?11:12,.1,0,-g*.35);m(a,-.3,0,g*1.12);m(a+1,-.18)}stand();return true}
