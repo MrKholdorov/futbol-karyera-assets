@@ -51,7 +51,7 @@ Qolgan: kurashda qo'l tegishi yarmidan kam, vaziyatga mos zarba turlari.
 
 ## 0.9.32: stadionlar, kunlik chaqiriq, telefon sinovi
 - `stadion.js`: kichik (s), o'rta (m), katta (l) arena va mashg'ulot maydoni (t); `kindOf(klub)`, `pick(o)`, `build(...)`; tez o'yinda `o.stad` bilan tanlanadi. O'zbek klublarida gumbaz va minoralar.
-- `kunlik.js`: vaziyat kun raqamidan hisoblanadi (hammaga bir xil), `playMatch({from:{m,sc,sec,seed,red,txt}})`; kuniga 3 urinish, `fk-dc`. Server: `tools/kunlik.sql` (`fk.dc`, `fk_dc_put/list/claim`). Funksiyalar bazaga qo'yilmagan bo'lsa, o'yin reytingsiz ishlaydi.
+- `kunlik.js`: vaziyat kun raqamidan hisoblanadi (hammaga bir xil), `playMatch({from:{m,sc,sec,seed,red,txt}})`; kuniga 3 urinish, `fk-dc`. Server: `tools/kunlik.sql` (`fk.dc`, `fk_dc_put/list/claim`). Bazaga qo'yilgan (2026-12-25, `fk_daily_challenge`) va haqiqiy serverda sinalgan.
 - `sinov.js`: kompyuter o'zi o'ynaydigan 45 soniyalik o'lchov (`o.bench`, `window.__bn`), natija faqat telefonda, `fk-bn`.
 
 ## 0.9.33: egiluvchan skelet, yangi nisbat va ko'rinish
