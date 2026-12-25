@@ -12,6 +12,11 @@ function tex(im,z){const w=im.width/2,h=im.height/2,W=w/z,H=h/z,c=document.creat
 export const ready=lim(Promise.all([fetch("/hero/body2.bin").then(r=>r.ok?r.arrayBuffer():Promise.reject()),img("/hero/tana1a.webp"),LOW?null:img("/hero/tana1b.webp")]).then(([b,a,c])=>{const n=new DataView(b).getUint32(0,!0),h=JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,n)));let p=4+n;const g=(A,k)=>{const r=new A(b,p,k);p+=r.byteLength;return r},v=h.v;D={h,q:g(Int16Array,v*4),m:g(Int8Array,v*4),uv:g(Uint16Array,v*2),bi:g(Uint8Array,v*4),bw:g(Uint8Array,v*4)};D.t=h.t.map(k=>{const r=g(Uint16Array,k);return r});TA=tex(a,LOW?2:1);TB=c&&tex(c,1);nisbat();return!0})).catch(()=>(D=null,!1));
 export const has=()=>!!D;
 /* --- to'r: har LOD uchun bir marta yig'iladi (o'ng tomon ko'zguda takrorlanadi) */
+/* erkin bichim: futbolka yelkadan pastga keng tushadi, yeng qo'ldan qochadi. Qaytadi: siljish [dx,dz] */
+const c01=v=>v<0?0:v>1?1:v;
+function keng(x,y,z,ar,l){let dx=0,dz=0;if(ar<1){const u=c01((1.335-y)/.53),X=x/.17,Z=(z-.015)/.12,q=Math.hypot(X,Z)||1,th=Math.atan2(X,Z),sd=Math.abs(X/q),st=c01(u*3.2),am=l>1?0:.0095*Math.pow(u,1.4);
+const f=.5*Math.sin(th*7+1.3+y*2.2)+.32*Math.sin(th*12-.7-y*3.1)+.18*Math.sin(th*19+2.1),e=(.007*st*st*(3-2*st)+.024*Math.pow(u,1.15))*(1-.38*sd)+am*f;let a=X/q/.17,b=Z/q/.12;const h=Math.hypot(a,b)||1;dx+=(1-ar)*e*a/h;dz+=(1-ar)*e*b/h}
+if(ar>0){const g=x<0?-1:1,X=x-g*.215,v=c01((1.31-y)/.29),q=Math.hypot(X,z)||1,o=.5+.5*g*X/q,ph=Math.atan2(X*g,z),e=Math.pow(v,1.1)*(.006+.016*o)+(l>1?0:.0035*v*Math.sin(ph*5+.8+y*6));dx+=ar*e*X/q;dz+=ar*e*z/q}return[dx,dz]}
 const TP=[],MB=[0,1,4,5,2,3,8,9,6,7,11,10];
 function tmpl(l){if(TP[l])return TP[l];const{h,q,m,uv,bi,bw}=D,t=D.t[l],mp=new Map,P=[],N=[],V=[],B=[],W=[],K=[],ix=[];
 const add=(i,z)=>{const k=i*2+z;let r=mp.get(k);if(r!==void 0)return r;r=K.length/4;mp.set(k,r);const s=z?-1:1,f=q[i*4+3],rg=f>>2,sd=f>>1&1,u=uv[i*2]/65535,w=uv[i*2+1]/65535;P.push(s*q[i*4]/h.s,q[i*4+1]/h.s,q[i*4+2]/h.s);N.push(s*m[i*4]/127,m[i*4+1]/127,m[i*4+2]/127);V.push(u,w);for(let j=0;j<4;j++){B.push(z?MB[bi[i*4+j]]:bi[i*4+j]);W.push(bw[i*4+j]/255)}
@@ -19,7 +24,10 @@ const M=rg===1?h.mat[sd]:null;K.push(rg,M?M.sx*u+M.ox:0,M?M.sy*w+M.oy:q[i*4+1]/h
 for(let i=0;i<t.length;i+=3){ix.push(add(t[i],0),add(t[i+1],0),add(t[i+2],0));if(q[t[i]*4+3]&1)ix.push(add(t[i],1),add(t[i+2],1),add(t[i+1],1))}
 /* gavda qisqaradi (oyoqlar nisbatan uzun), og'irliklar egiluvchan suyaklarga bo'linadi */
 const n=K.length/4,SI=new Uint8Array(n*4),SW=new Float32Array(n*4),yw=.8919+O.sh-.27-HW,yf=yw-FK-.036;for(let i=0;i<n;i++){const w={};for(let k=0;k<4;k++)if(W[i*4+k])w[B[i*4+k]]=(w[B[i*4+k]]||0)+W[i*4+k];/* futbolka etagi: son o'rtasigacha emas, chanoqqacha tushadi */if(K[i*4]===1){const sq=v=>{const d=1.08-v;if(d<=0)return v;const e=Math.min(1,d/.2);return 1.08-d*(1-.36*e*e*(3-2*e))};const p0=P[i*3+1];P[i*3+1]=sq(p0);K[i*4+2]+=P[i*3+1]-p0;{const u=Math.max(0,Math.min(1,(P[i*3+1]-.95)/.12)),f=.82+.18*u;for(const b of[6,8])if(w[b]){w[0]=(w[0]||0)+w[b]*f;w[b]*=1-f}}}const ar=(w[2]||0)+(w[3]||0)+(w[4]||0)+(w[5]||0),y=P[i*3+1],r=Math.max(0,Math.min(1,(y-.9)/.36));P[i*3+1]=y-O.d*(ar+(1-ar)*r);const x=P[i*3],Y=P[i*3+1];
-ulash(x,Y,P[i*3+2],w).forEach((q,k)=>{SI[i*4+k]=q[0];SW[i*4+k]=q[1]});/* barmoq uchlari tabiiy bukilgan */if(ar>.5&&Y<yf+.02&&K[i*4]===0){const s=x<0?-1:1,t=Math.min(1,(yf+.02-Y)/.04)*.6,cx=s*.178,dx=x-cx,dy=Y-yf,c=Math.cos(t),z=Math.sin(t)*-s;P[i*3]=cx+dx*c-dy*z;P[i*3+1]=yf+dx*z+dy*c}}
+ulash(x,Y,P[i*3+2],w).forEach((q,k)=>{SI[i*4+k]=q[0];SW[i*4+k]=q[1]});if(K[i*4]===1&&Y<1.12){/* mato keng yoy bo'lib egiladi: tos va bel orasidagi o'tish yumshoq */const v={};for(let k=0;k<4;k++)if(SW[i*4+k])v[SI[i*4+k]]=(v[SI[i*4+k]]||0)+SW[i*4+k];const t=(v[0]||0)+(v[12]||0),u=c01((Y-.79)/.27),f=u*u*(3-2*u);v[0]=t*(1-f);v[12]=t*f;const e=Object.entries(v).filter(q=>q[1]>1e-3).sort((a,b)=>b[1]-a[1]).slice(0,4),m=e.reduce((a,b)=>a+b[1],0);for(let k=0;k<4;k++){SI[i*4+k]=e[k]?+e[k][0]:0;SW[i*4+k]=e[k]?e[k][1]/m:0}}
+if(K[i*4]===1){const z=P[i*3+2],a=Math.min(1,ar),h=.003,o=keng(x,Y,z,a,l),q=[keng(x+h,Y,z,a,l),keng(x,Y+h,z,a,l),keng(x,Y,z+h,a,l)].map(v=>[(v[0]-o[0])/h,(v[1]-o[1])/h]);
+/* normal: J^-T n, J=I+grad; siljish faqat x,z bo'yicha */const A=1+q[0][0],Bz=q[2][0],Cx=q[0][1],E=1+q[2][1],dt=Math.max(.2,A*E-Bz*Cx),nx=N[i*3],ny=N[i*3+1],nz=N[i*3+2],mx=(E*nx-Cx*nz)/dt,mz=(A*nz-Bz*nx)/dt,my=ny-q[1][0]*mx-q[1][1]*mz,L=Math.hypot(mx,my,mz)||1;N[i*3]=mx/L;N[i*3+1]=my/L;N[i*3+2]=mz/L;/* bel ustidagi zinapoyani to'ldiramiz */const X=x/.17,Z=(z-.015)/.12,q0=Math.hypot(X,Z)||1,sd=X*X/q0/q0,t=c01((1.17-Y)/.215),fl=(1-a)*c01((Y-.944)/.016)*t*t*(3-2*t)*(.0055+.0115*sd);P[i*3]=x+o[0]+fl*X/q0;P[i*3+2]=z+o[1]+fl*Z/q0}
+/* barmoq uchlari tabiiy bukilgan */if(ar>.5&&Y<yf+.02&&K[i*4]===0){const s=x<0?-1:1,t=Math.min(1,(yf+.02-Y)/.04)*.6,cx=s*.178,dx=x-cx,dy=Y-yf,c=Math.cos(t),z=Math.sin(t)*-s;P[i*3]=cx+dx*c-dy*z;P[i*3+1]=yf+dx*z+dy*c}}
 return TP[l]={P,N,V,B,W,K,ix,n,s:{tc:new T.BufferAttribute(new Float32Array(V),2),mk:new T.BufferAttribute(new Float32Array(K),4),skinIndex:new T.BufferAttribute(SI,4),skinWeight:new T.BufferAttribute(SW,4),ix:new T.BufferAttribute(new Uint16Array(ix),1)}}}
 const GC=new Map;
 export function geo(l,bw,lw,gl){bw=Math.round(bw*50)/50;lw=Math.round(lw*50)/50;const key=l+"|"+bw+"|"+lw+"|"+(gl?1:0);let g=GC.get(key);if(g)return g;const t=tmpl(l),n=t.n,p=new Float32Array(n*3),nr=new Int8Array(n*4),ba=(bw+1)/2,bz=1+(bw-1)*.6;
@@ -28,7 +36,7 @@ let e=0;if(gl&&t.K[i*4]===0&&ax>.5)e=y<.885-O.d?.0042:.0022;p[i*3]=x+dx+e*t.N[i*
 g=new T.BufferGeometry;g.setAttribute("position",new T.BufferAttribute(p,3));g.setAttribute("normal",new T.BufferAttribute(nr,4,!0));for(const k of["tc","mk","skinIndex","skinWeight"])g.setAttribute(k,t.s[k]);g.setIndex(t.s.ix);g.userData.tana=1;GC.set(key,g);return g}
 /* --- material */
 const PAT={stripes:1,hoops:2,pin:3,band:4,half:5,chevron:6,sash:7,check:8,slv:9,mid:10};
-const VH=`attribute vec2 tc;attribute vec4 mk;varying vec2 vT;varying vec4 vM;varying vec3 vF;varying float vB;
+const VH=`uniform vec4 uW;attribute vec2 tc;attribute vec4 mk;varying vec2 vT;varying vec4 vM;varying vec3 vF;varying float vB;
 `,VS=`#include <skinbase_vertex>
 vT=tc;vM=mk;vF=vec3(0.);vB=dot(vec4(greaterThan(skinIndex,vec4(1.5)))*vec4(lessThan(skinIndex,vec4(5.5)))+vec4(greaterThan(skinIndex,vec4(16.5))),skinWeight);
 #ifdef FOLD
@@ -36,6 +44,13 @@ if(mk.x>.5&&mk.x<2.5){mat3 H=mat3(getBoneMatrix(0.));H/=length(H[0]);
 if(mk.x<1.5){mat3 Tm=mat3(getBoneMatrix(1.));Tm/=length(Tm[0]);vec3 dl=-(mat3(getBoneMatrix(2.))[1]),dr=-(mat3(getBoneMatrix(4.))[1]);float l=1.-dot(normalize(dl),-Tm[1]),r=1.-dot(normalize(dr),-Tm[1]);float s=smoothstep(-.09,.09,position.x);vF.x=smoothstep(.03,.75,mix(l,r,s));vF.y=smoothstep(.0,.075,(1.-dot(H[1],Tm[1]))+(1.-dot(H[0],Tm[0]))*.8);}
 else{vec3 d=normalize(-(mat3(getBoneMatrix(position.x<0.?6.:8.))[1]));float c=1.-dot(d,-H[1]),f=dot(d,H[2]);float w=smoothstep(.02,.42,c);float k=smoothstep(-.05,.25,f);vF.x=w*(1.-k);vF.y=w*k;}}
 #endif
+`;
+/* mato og'irligi: gavda egilsa yoki qo'l ko'tarilsa futbolka pastga osiladi, yugurganda orqasi shamolda hilpiraydi */
+const VB=`#include <begin_vertex>
+if(mk.x>.5&&mk.x<1.5){vec3 P0=position;float ar=clamp(vB,0.,1.),u=1.-smoothstep(.82,1.3,P0.y);
+{mat3 M=mat3(getBoneMatrix(1.));vec3 g=-vec3(M[0].y,M[1].y,M[2].y)/length(M[0]);float up=smoothstep(.3,.85,-g.y);g.y=0.;float s=length(g);vec3 d=g/max(s,1e-3),r=normalize(vec3(P0.x,0.,P0.z*1.7+1e-4));
+float w=min(uW.y/8.,1.);vec3 o=d*(.08*min(s,.5)*max(0.,dot(r,d))*u);o+=r*(u*w*(.013*max(0.,-r.z)+.0055*(sin(uW.x*19.+P0.x*24.+P0.y*13.)+.6*sin(uW.x*31.-P0.x*37.+P0.y*21.))));transformed+=o*up*(1.-ar);}
+if(ar>.01){float k=P0.x<0.?-1.:1.,v=1.-smoothstep(1.03,1.27,P0.y);mat3 M=mat3(getBoneMatrix(P0.x<0.?2.:4.));vec3 g=-vec3(M[0].y,M[1].y,M[2].y)/length(M[0]);g.y=0.;float s=length(g);vec3 d=g/max(s,1e-3),r=normalize(vec3(P0.x-k*.215,0.,P0.z+1e-4));transformed+=ar*v*(d*(.04*s*max(0.,dot(r,d)))+r*(.004*min(uW.y/8.,1.)*sin(uW.x*23.+P0.z*30.+k)));}}
 `;
 /* qatlamlar tartibi: teri < shortik < futbolka. Kiyim ostidagi qism chuqurlikda sal orqaga suriladi, shunda keskin harakatda ham teshib chiqmaydi */
 const VP=`#include <project_vertex>
@@ -74,8 +89,8 @@ if(tRg>.5&&tRg<2.5&&vF.x+vF.y>.01){vec4 g=texture2D(tB,vT)*2.-1.0039;n=n*(1.-.65
 n*=tRg<.5?.8:1.5;float l=dot(n,n);n*=l>.8?sqrt(.8/l):1.;normal=normalize(Tt*sc*n.x*faceDirection+Bt*sc*n.y*faceDirection+normal*sqrt(1.-min(.8,l)));}`;
 const col=(c,k=1)=>new T.Color(c).multiplyScalar(k),lum=c=>c.r*.3+c.g*.6+c.b*.1;
 export function mat(look,kit,boot,num){const bt=boot||"#14161a",bx=bootx(bt),tr=kit.trim||"#eeeeee",m=new T.MeshStandardMaterial({roughness:.72,metalness:0,side:T.DoubleSide});const none=new T.Color(-1,-1,-1);
-const U={uKr:{value:new T.Vector4(0,0,0,Math.random()*50)},tA:{value:TA},tB:{value:TB},tN:{value:num||null},uNy:{value:D.h.num},uNc:{value:(t=>Math.abs(lum(t)-lum(col(kit.shirt)))<.05?col(lum(col(kit.shirt))>.35?"#14161c":"#ffffff"):t)(col(tr))},uPt:{value:PAT[kit.pat]||0},uC:{value:[col(teri(look.skin)),col(kit.shirt),col(kit.shorts),col(kit.socks||kit.shirt),col(bt),kit.glove?col(kit.glove):none,col("#1b1d22"),none,bx?col(bx.s):lum(col(bt))>.4?col("#1b1d22"):col("#d9dadd")]},uD:{value:[none,col(tr),col(kit.trim&&kit.trim!==kit.shorts?kit.trim:kit.shirt),col(tr),bx?col(bx.d):lum(col(bt))>.4?col("#1b1d22"):col("#f2f2f2")]}};
+const U={uW:{value:new T.Vector4()},uKr:{value:new T.Vector4(0,0,0,Math.random()*50)},tA:{value:TA},tB:{value:TB},tN:{value:num||null},uNy:{value:D.h.num},uNc:{value:(t=>Math.abs(lum(t)-lum(col(kit.shirt)))<.05?col(lum(col(kit.shirt))>.35?"#14161c":"#ffffff"):t)(col(tr))},uPt:{value:PAT[kit.pat]||0},uC:{value:[col(teri(look.skin)),col(kit.shirt),col(kit.shorts),col(kit.socks||kit.shirt),col(bt),kit.glove?col(kit.glove):none,col("#1b1d22"),none,bx?col(bx.s):lum(col(bt))>.4?col("#1b1d22"):col("#d9dadd")]},uD:{value:[none,col(tr),col(kit.trim&&kit.trim!==kit.shorts?kit.trim:kit.shirt),col(tr),bx?col(bx.d):lum(col(bt))>.4?col("#1b1d22"):col("#f2f2f2")]}};
 if(num)m.defines={...m.defines,NUM:1};if(TB)m.defines={...m.defines,FOLD:1};
-m.onBeforeCompile=a=>{Object.assign(a.uniforms,U);a.vertexShader=a.vertexShader.replace("#include <common>","#include <common>\n"+VH).replace("#include <skinbase_vertex>",VS).replace("#include <project_vertex>",VP);a.fragmentShader=a.fragmentShader.replace("#include <common>","#include <common>\n"+FH).replace("#include <color_fragment>",FC).replace("#include <roughnessmap_fragment>",FR).replace("#include <normal_fragment_maps>",FN)};
-m.customProgramCacheKey=()=>"tana3";soft(m,.22);m.userData.own=1;m.userData.kr=U.uKr;return m}
+m.onBeforeCompile=a=>{Object.assign(a.uniforms,U);a.vertexShader=a.vertexShader.replace("#include <common>","#include <common>\n"+VH).replace("#include <skinbase_vertex>",VS).replace("#include <begin_vertex>",VB).replace("#include <project_vertex>",VP);a.fragmentShader=a.fragmentShader.replace("#include <common>","#include <common>\n"+FH).replace("#include <color_fragment>",FC).replace("#include <roughnessmap_fragment>",FR).replace("#include <normal_fragment_maps>",FN)};
+m.customProgramCacheKey=()=>"tana4";soft(m,.22);m.userData.own=1;m.userData.kr=U.uKr;m.userData.uW=U.uW;return m}
 export const lods=()=>D.t.length;

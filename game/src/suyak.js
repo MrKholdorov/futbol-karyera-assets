@@ -20,7 +20,7 @@ else if(b===10||b===11){const t=ss((z-TZ+.022)/.044);put(b,v*(1-t));put(b===10?1
 const e=Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,4),s=e.reduce((a,b)=>a+b[1],0);return e.map(q=>[+q[0],q[1]/s])}
 const q1=Q(),q2=Q(),qe=Q(),v1=V(),v2=V(),v3=V(),d=V(),e=new T.Euler;
 /* har kadr: tayyor pozadan qo'shimcha suyaklar. s.o poza, s.t vaqt */
-export function egil(a,s){if(!a.chest)return;const o=s.o,q=o.q,B=s.sk||(s.sk={t:s.t,e:0,f:[.5,.5],l:[0,0],p:[null,null],tw:[0,0]});if(!(B.e+B.f[0]+B.f[1]+B.l[0]+B.l[1]+B.tw[0]+B.tw[1]<1e9)){B.e=0;B.f=[.5,.5];B.l=[0,0];B.tw=[0,0];B.p=[null,null]}let dt=s.t-B.t;B.t=s.t;if(!(dt>=0&&dt<.2))dt=0;const S=O.sh,k=s.k||"",v=s.v||0,z=r=>dt?1-Math.exp(-dt*r):1;
+export function egil(a,s){if(!a.chest)return;const o=s.o,q=o.q,B=s.sk||(s.sk={t:s.t,e:0,f:[.5,.5],l:[0,0],p:[null,null],tw:[0,0]});if(!(B.e+B.f[0]+B.f[1]+B.l[0]+B.l[1]+B.tw[0]+B.tw[1]<1e9)){B.e=0;B.f=[.5,.5];B.l=[0,0];B.tw=[0,0];B.p=[null,null]}let dt=s.t-B.t;B.t=s.t;if(!(dt>=0&&dt<.2))dt=0;if(a._uW===void 0){a._uW=null;a.root.traverse(m=>{const u=m.material&&m.material.userData&&m.material.userData.uW;if(u)a._uW=u.value})}a._uW&&(a._uW.x=s.t%600,a._uW.y+=((s.v||0)-a._uW.y)*Math.min(1,dt*5));const S=O.sh,k=s.k||"",v=s.v||0,z=r=>dt?1-Math.exp(-dt*r):1;
 /* ko'krak: gavda oldinga egilsa yuqori qismi ko'proq bukiladi, orqaga ketsa bel yoyiladi */
 const T1=q[1],p=2*Math.atan2(T1.x,T1.w),w=p>Math.PI?p-2*Math.PI:p,br=Math.sin(s.br||s.t*1.7)*.012;B.e+=(cl(w*.42+.03,-.2,.38)-B.e)*z(22);qe.setFromAxisAngle(X,B.e+br);a.chest.quaternion.copy(qe);v1.set(0,S,0).applyQuaternion(qe);a.chest.position.set(-v1.x,S-v1.y,-v1.z);
 /* bo'yin ko'krakka ergashadi, yoqadan chiqib ketmaydi */const H=a.head.position;H.y-=S;H.applyQuaternion(qe);H.y+=S;
