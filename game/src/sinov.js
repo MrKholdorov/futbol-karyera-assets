@@ -1,6 +1,6 @@
 /* Telefon sinovi: haqiqiy o'yin sahnasida kadr tezligi, qotish va qizishni o'lchaydi, mos sozlamani topadi. Natija faqat telefonda qoladi, uni o'yinchining o'zi yuboradi */
 import{launch,DB,clubBy,squadFor}from"./quick.js";import{kits,against}from"./clubs.js";import{icon}from"./icons.js";import{sfx}from"./audio.js";
-const X=()=>window.__ctx,T0=performance.now(),NM={1:"Past",3:"O'rta",4:"Full HD"},ST=[[1,7],[3,7],[4,7]],HEAT=14,VER="0.9.34";
+const X=()=>window.__ctx,T0=performance.now(),NM={1:"Past",3:"O'rta",4:"Full HD"},ST=[[1,7],[3,7],[4,7]],HEAT=14,VER="0.9.35";
 const css=document.createElement("style");css.textContent=`
 body.bnc #mc>*,body.bnc #hud,body.bnc #pzb,body.bnc #vcb{visibility:hidden!important}
 #bnp{position:fixed;inset:auto 0 0 0;z-index:70;padding:0 calc(env(safe-area-inset-right,0px) + 16px) calc(env(safe-area-inset-bottom,0px) + 14px) calc(env(safe-area-inset-left,0px) + 16px);display:flex;align-items:end;justify-content:space-between;gap:16px;font-family:Archivo,system-ui,sans-serif;color:#fff}#bnp[hidden]{display:none}

@@ -71,6 +71,14 @@ Qolgan: kurashda qo'l tegishi yarmidan kam, vaziyatga mos zarba turlari.
 - Email orqali kirish: pochta sozlamasini foydalanuvchi o'zi tugatadi.
 - O'yin kayfiyati (oxirgi daqiqalar bosimi) taklifi rad etilgan.
 
+
+## 0.9.35: to'p nazorati, paslar, forma
+- `sim.js moveAll`: dumalayotgan to'p (p.fr) bilan yugurishda yo'nalishlar orasida sakrash yo'q; to'p yangi tomonga silliq buriladi, TEZ qo'yilganda tormoz to'pga moslanadi.
+- `sim.js passPlan / longPlan / thrPlan / doThr / rt`: PAS, UZUN, OLDINGA uchun yetib borish vaqti solishtiriladi (faqat foydalanuvchi tugmasi). Joystiksiz standart vaziyatda PAS eng ochiq sherikka.
+- `act()`: standart vaziyatning birinchi .35 s dagi bosish navbatga tushadi; penaltida hamma tugma zarba; kickoffda hamma `stay=1`.
+- `match3d.js`: "keskin tegish" faqat haqiqiy ikki tez bosishda; OLDINGA belgisi to'p tushadigan joyda.
+- `tana.js`: `keng` (futbolka), `kengS` (shortik), yoqa yuqoriga va ichkariga; mato ichki tomoni teri rangida soyalangan. Forma: juda keng ham, yopishgan ham emas (foydalanuvchi talabi).
+
 ### 0.9.34: erkin futbolka
 - `tana.js` `keng()`: bichim kengligi va etak burmalari (normal ham qayta hisoblanadi); `VB`: mato og'irligi (gavda egilsa pastga osiladi) va yugurganda hilpirash, `uW=(vaqt, tezlik)` ni `suyak.js` `egil()` yangilaydi.
 - Futbolkaning tos→bel og'irligi 25 sm ga yoyilgan (Y .79–1.06); tor bo'lsa qorinda keskin chiziq chiqadi.
