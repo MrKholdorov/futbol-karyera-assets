@@ -27,11 +27,11 @@ const T1=q[1],p=2*Math.atan2(T1.x,T1.w),w=p>Math.PI?p-2*Math.PI:p,br=Math.sin(s.
 /* bel: tos bilan ko'krak orasidagi yoy */
 q1.copy(T1).multiply(qe);v1.set(0,SP+.1,0).applyQuaternion(qe).add(a.chest.position).applyQuaternion(T1);v2.set(0,SP-.1,0);a.spine.position.copy(v1).add(v2).multiplyScalar(.5);a.spine.quaternion.copy(I).slerp(q1,.5);
 /* yelka kamari va bilak */
-const ball=Math.max(s.hd_||0,s.dh_||0,k==="dive"?1:0),fist=k==="dive"||s.hd_>.3?.12:cl(.42+v*.075,.42,.95);
+const ball=Math.max(s.hd_||0,s.dh_||0,k==="dive"||s.yt>0?1:0),fist=k==="dive"||s.hd_>.3?.12:s.yt>0?.04:cl(.42+v*.075,.42,.95);
 for(let i=0;i<2;i++){const m=i?1:-1,n=i?"R":"L",A=q[i?5:3],F=q[i?6:4];d.set(0,-1,0).applyQuaternion(A);const el=Math.acos(cl(-d.y,-1,1)),u=ss((el-.45)/1.9),f=1-ball*.85;
 v3.set(-m*.026*u*f,(.05*u-.008)*f,(d.z*.036*Math.min(1,el*1.2))*f);const arm=a["arm"+n];arm.position.set(m*.215+v3.x,S+v3.y,v3.z);
 v1.set(m*(.215-CX),.01,0);v2.copy(v1).add(v3).normalize();v1.normalize();a["clav"+n].quaternion.setFromUnitVectors(v1,v2);
 /* qo'l siltanganda kaft ortda qoladi */const g=d.z;if(B.p[i]===null)B.p[i]=g;const sp=dt?(g-B.p[i])/dt:0;B.p[i]=g;B.l[i]+=(cl(sp*.05,-.38,.38)-B.l[i])*z(16);const fx=2*Math.atan2(F.x,F.w),bent=cl(-fx/1.6);
-a["hand"+n].quaternion.setFromEuler(e.set(B.l[i]*(1-ball),0,-m*(.1+.1*bent)*(1-ball)));B.f[i]+=(fist-B.f[i])*z(6);a["fin"+n].quaternion.setFromEuler(e.set(0,0,-m*B.f[i]*1.15))}
+a["hand"+n].quaternion.setFromEuler(e.set(B.l[i]*(1-ball),0,-m*(.1+.1*bent)*(1-ball)));B.f[i]+=(fist-B.f[i])*z(s.yt>0?16:6);a["fin"+n].quaternion.setFromEuler(e.set(0,0,-m*B.f[i]*1.15))}
 /* oyoq uchi: tovon ko'tarilganda maysada tekis qoladi */
 for(let i=0;i<2;i++){const L=i?9:7,n=i?"R":"L";q1.copy(q[0]).multiply(q[L]);v1.set(i?.092:-.092,-.05,0).applyQuaternion(q[0]).add(o.p).add(v2.set(0,-.4,0).applyQuaternion(q1));q1.multiply(q[L+1]);v1.add(v2.set(0,-.37,0).applyQuaternion(q1));q1.multiply(q[i?12:11]);v2.set(0,0,1).applyQuaternion(q1);const pt=Math.asin(cl(-v2.y,-1,1)),hy=v1.y+v3.set(0,-.06,.1).applyQuaternion(q1).y,w=1-ss((hy-.02)/.07);const t=cl(pt,0,.75)*w-.06*(1-w);B.tw[i]+=(t-B.tw[i])*z(40);a["toe"+n].quaternion.setFromAxisAngle(X,-B.tw[i])}}

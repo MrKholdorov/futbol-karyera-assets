@@ -8,7 +8,7 @@ const css=document.createElement("style");css.textContent=`
 #mc .dr>div{display:flex;align-items:center;gap:12px;background:#071040;border-radius:5px;padding:0 14px;height:44px;pointer-events:none}#mc .dr b{font:800 condensed 22px/1 Archivo,system-ui,sans-serif;font-variant-numeric:tabular-nums}#mc .dr em{font-style:normal;color:#c3cdf5;font-size:12.500px;margin-right:5px;font-weight:600}
 #mc .dr button{height:44px;padding:0 14px;border:0;border-radius:5px;background:#071040;color:#fff;font:700 14px Archivo,system-ui,sans-serif;pointer-events:auto}
 #mc.drl .od,#mc.drl .pl,#mc.drl .rd,#mc.drl .cm,body.drl #pzb,body.drl #vcb,#mc.drl .nm{display:none!important}
-#mc.drl .hp{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);max-width:42%}#mc.drl .bn{top:calc(env(safe-area-inset-top,0px) + 70px)}
+#mc.drl .hp{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);max-width:42%}@media(max-width:760px){#mc.drl .hp,#mc.drl.lrn .hp{left:43%;max-width:38%;font-size:14px;padding:7px 12px}}#mc.drl .bn{top:calc(env(safe-area-inset-top,0px) + 70px)}
 #mc .dres{text-align:center}#mc .dres strong{display:block;font:900 condensed 64px/1 Archivo,system-ui,sans-serif;margin:4px 0}#mc .dres p{color:#56628a;margin:0 0 6px;font-size:14px}`;document.head.append(css);
 const cone=new T.ConeGeometry(.24,.7,10);cone.translate(0,.35,0);
 export class Drill{

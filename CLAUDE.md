@@ -82,3 +82,14 @@ Qolgan: kurashda qo'l tegishi yarmidan kam, vaziyatga mos zarba turlari.
 ### 0.9.34: erkin futbolka
 - `tana.js` `keng()`: bichim kengligi va etak burmalari (normal ham qayta hisoblanadi); `VB`: mato og'irligi (gavda egilsa pastga osiladi) va yugurganda hilpirash, `uW=(vaqt, tezlik)` ni `suyak.js` `egil()` yangilaydi.
 - Futbolkaning tos→bel og'irligi 25 sm ga yoyilgan (Y .79–1.06); tor bo'lsa qorinda keskin chiziq chiqadi.
+
+## 0.9.36: xatolarni tozalash, yangi yuklanish rasmlari
+- `public/promo/*2_{b,f}.webp`: 6 sahna o'yin modelidan qayta chizilgan (1920x1080). Rasm o'zgarsa YANGI nom kerak, `sw.js` nom bo'yicha saqlaydi.
+- `sim.js`: OLDINGA uchun ochiq yo'l bo'lmasa shu tomondagi sherikka pas (46 dan 74% ga); yuz titrashi yo'q; raqibsiz maydonda (dars) `passPlan` yiqilmaydi.
+- `feet.js yotma()`: yotganda qo'l-oyoq yerga kirmaydi. Qorda maydon oq. OLDINGA nishoni ekrandan chiqsa chetda ko'rsatkich.
+- `match3d.js dispose`: raqam va suyak teksturalari har o'yindan keyin bo'shatiladi. Fintda vibratsiya yo'q.
+- `net.js`: uzilishda yo'qolgan hodisalar qayta so'raladi, P2P uzilsa server yo'li. `sw.js`: JS/CSS o'rnatishda saqlanadi, 500 yoki 6 s jimlikda saqlangan versiya.
+- Mavsum vazifalari (penalti, erkin zarba, 1x1, tanga) to'liq va tezkor o'yinda ham sanaladi.
+- `main.p*.part` eskirgan, asosiysi `main.js`.
+- `tana.js`: shortik ostidagi son ingichkaroq (teri teshib chiqmaydi), ko'tarilgan sonda ustki mato teriga yotadi. Ichki devorni chuqurlikda surish sinalgan, yomonlashtiradi.
+- Sinovda `act="slide"` ni qo'lda qo'yganda `p.tf` ham kerak (kodda zaxira bor).

@@ -179,10 +179,10 @@ function settings() {
     <div class="rowhead"><h2>Sozlamalar</h2><button class="iconbtn" data-act="more" aria-label="Orqaga">${icon('back')}</button></div>
     <h3>Qiyinlik darajasi</h3>
     <div class="grid g4">${S.DIFFS.map((d) => `<button class="card tile ${m.diff === d.id ? 'sel' : ''}" data-act="setdiff" data-v="${d.id}"><h3>${d.name}</h3><p style="font-size:11px">Darvozabon ${d.keeper > 0 ? '+' : ''}${Math.round(d.keeper * 100)}% · xato ×${d.sigma}<br>Mukofot ×${d.reward}</p></button>`).join('')}</div>
-    <p class="sub" style="margin-top:8px">Qiyinroq daraja — darvozabon kuchliroq, zarba aniqligi pastroq, lekin tanga va tajriba ko'proq.</p>
+    <p class="sub" style="margin-top:8px">Qiyinroq darajada darvozabon kuchliroq, zarba aniqligi pastroq, lekin tanga va tajriba ko'proq.</p>
     <h3>Bulutda saqlash</h3><p class="sub">Telefon almashsa ham karyerangiz qoladi.</p>
     <button class="btn ghost sm" style="max-width:240px" data-act="cloud">Ochish</button>
-    <h3>Jahon</h3><p class="sub">Stadion, to'p, sevinch va mahorat zarbalarini Do'kondan oling.</p>
+    <h3>Do'kon</h3><p class="sub">Stadion, to'p, sevinch va mahorat zarbalarini Do'kondan oling.</p>
     <button class="btn ghost sm" style="max-width:240px" data-act="shop">${icon('cart')} Do'kon</button>
   </div>`, 'full');
 }
@@ -241,7 +241,7 @@ function doNeg(v) {
   X.closeModal();
   if (r.ok) {
     X.joinClub(n.club, r.pay);
-    if (n.fromMarket) s.marketUsed = true;
+    if (n.fromMarket) { s.marketUsed = true; X.save(); }
   } else {
     const i = n.arr.indexOf(n.club); if (i >= 0) n.arr.splice(i, 1);
     if (n.fromMarket && !n.arr.length) s.marketUsed = true;
@@ -347,7 +347,7 @@ function keeper() {
     g.fillStyle = '#fafafa'; g.beginPath(); g.arc(bx, by, br, 0, 7); g.fill(); g.strokeStyle = '#16181d'; g.lineWidth = 2; g.beginPath(); g.arc(bx, by, br * 0.45, 0, 7); g.stroke();
     // xabar
     if (st.msg) { g.font = '900 54px system-ui,sans-serif'; g.textAlign = 'center'; g.fillStyle = st.out === 'save' ? '#3be08a' : '#ff7a86'; g.fillText(st.msg, 400, 90); }
-    g.font = '700 14px system-ui,sans-serif'; g.textAlign = 'right'; g.fillStyle = '#9fb3c8'; g.fillText(`${Math.min(st.shot + 1, N)}/${N}`, 790, 24);
+    g.font = '700 14px system-ui,sans-serif'; g.textAlign = 'right'; g.fillStyle = '#9fb3c8'; g.fillText(`${Math.min(st.shot + 1, N)}/${N}`, 700, 60);
     requestAnimationFrame(draw);
   }
   requestAnimationFrame(draw);

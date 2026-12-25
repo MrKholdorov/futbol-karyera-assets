@@ -377,3 +377,16 @@ body:not(.mcp) #sb .sb-team{max-width:23vw;min-width:0}body:not(.mcp) #sb .sb-te
 .card.up{gap:9px}.card.up h3{font-stretch:75%}.card.up p{font-size:12px!important;font-stretch:80%;line-height:1.25}
 .card.up .buy{padding-left:9px;padding-right:9px;min-width:62px}
 @media (max-height:520px) and (max-width:1000px){.til button small{display:none}.fx-boost .bchip{min-height:40px}}
+
+/* 0.9.36: tor ekranlar */
+.buy .yl{display:block;max-width:64px;white-space:normal;font:700 semi-condensed 13px/1.1 var(--sans)}
+@media (max-width:760px) and (orientation:landscape){
+  .g3:has(>.card.up){grid-template-columns:repeat(2,1fr)}
+  .tr.th span{font-stretch:62%;letter-spacing:-.01em}
+  .sd .tbl.mini .tr{grid-template-columns:18px minmax(0,1fr) 28px;padding:4px 6px}.sd .tbl.mini .tr>span:nth-child(3):not(:last-child){display:none}
+}
+.kitprev img{object-position:50% 100%}
+.home .right{overflow:clip}
+@media (max-height:520px){.home .right{justify-content:space-between}.home .pcard{flex:0 1 auto;min-height:0;display:flex;flex-direction:column}.home .pcard>*{flex:none}.home .pcard .pc-img{min-height:0;flex:0 1 auto;object-fit:contain;object-position:50% 100%}}
+@media (max-height:400px){.hero{font:900 30px/1 var(--disp)}.hero span{display:inline}.hero .l2{margin-left:.22em}}
+.home .btn .spb{top:-5px;right:-5px}#nav em{top:4px;right:-1px}

@@ -218,12 +218,12 @@ export const MISSIONS = [
   { id: 'pen', text: (n) => `Penaltidan ${n} gol uring`, goal: () => 2, reward: 40, get: (t) => t.byType.penalty },
   { id: 'free', text: (n) => `Erkin zarbadan ${n} gol uring`, goal: () => 2, reward: 70, get: (t) => t.byType.free },
   { id: 'one', text: (n) => `1×1 vaziyatdan ${n} gol uring`, goal: () => 2, reward: 50, get: (t) => t.byType.one },
-  { id: 'coin', text: (n) => `${n} ta tangani yig'ing`, goal: () => 10, reward: 50, get: (t) => t.coinCount },
+  { id: 'coin', text: (n) => `O'yinlarda ${n} tanga ishlang`, goal: () => 150, reward: 50, get: (t) => t.earn || 0 },
   { id: 'win', text: (n) => `${n} ta o'yinda g'alaba qozoning`, goal: (s) => 5 + s.club.tier, reward: 80, get: (t) => t.wins },
   { id: 'multi', text: (n) => `Bir o'yinda 2 gol uring (${n} marta)`, goal: () => 2, reward: 70, get: (t) => t.multi },
 ];
 export function pickMissions() { return [...MISSIONS].sort(() => Math.random() - 0.5).slice(0, 3).map((m) => m.id); }
-export const newTally = () => ({ goals: 0, shots: 0, coinCount: 0, coinValue: 0, wins: 0, multi: 0, byType: { open: 0, penalty: 0, free: 0, one: 0 } });
+export const newTally = () => ({ goals: 0, shots: 0, coinCount: 0, coinValue: 0, earn: 0, wins: 0, multi: 0, byType: { open: 0, penalty: 0, free: 0, one: 0 } });
 
 // ---------- XP va rivojlanish ----------
 export const xpNeed = (lv) => 80 + 28 * lv;
@@ -260,7 +260,9 @@ export function settleLeagueSeason(s, pos, n) {
   const notes = [];
   if (pos === 1) { s.trophies += 1; s.titles = (s.titles || 0) + 1; notes.push(`Klubingiz ${leagueById(s.club.league).name} chempioni bo'ldi!`); }
   if (goals >= n * 0.6 + tier * 2) {
-    s.trophies += 1; notes.push("Mavsumning eng yaxshi to'purari!");
+    /* to'purarlar jadvalida birinchi bo'lsagina kubok; aks holda jadvalga zid yozuv chiqmasin */
+    const me0 = s.lg && s.lg.pl && s.lg.pl.find((p) => p.u), best = !me0 || topScorers(s.lg, 'g', 1)[0] === me0;
+    if (best) s.trophies += 1; if (!me0) notes.push("Mavsumning eng yaxshi to'purari!"); else if (!best) notes.push(`Zo'r mavsum: ${goals} gol!`);
     if (tier >= 3 && goals >= n * 0.9) { s.awards.push(`Oltin to'p nomzodi (${s.age} yosh)`); s.fame += 40; notes.push("Oltin to'p uchun nomzod bo'ldingiz!"); }
   }
   s.log.push({ age: s.age, club: s.club.name, goals, rating, pos });

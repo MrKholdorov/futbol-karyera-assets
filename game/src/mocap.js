@@ -1,5 +1,5 @@
 // Motion capture player animation. Clips: mocap.cs.cmu.edu (NSF EIA-0196217).
-import*as T from"three";import{cad}from"./sim.js";import{mirror,feet}from"./feet.js";import{blend,drive,recv,trip,tumble,keep,kvar}from"./body.js";import{plan,strafe,resid,body,fallDir}from"./moves.js";import{leap,kicks,setp}from"./aksh.js";import{fpose,phase}from"./fint.js";import{nishon,hug,rung,KINDS}from"./nishon.js";import{hands}from"./qol.js";import{O as OL,egil}from"./suyak.js";import{gait as manner,rest,pose2}from"./uslub.js";
+import*as T from"three";import{cad}from"./sim.js";import{mirror,feet,yotma}from"./feet.js";import{blend,drive,recv,trip,tumble,keep,kvar}from"./body.js";import{plan,strafe,resid,body,fallDir}from"./moves.js";import{leap,kicks,setp}from"./aksh.js";import{fpose,phase}from"./fint.js";import{nishon,hug,rung,KINDS}from"./nishon.js";import{hands}from"./qol.js";import{O as OL,egil}from"./suyak.js";import{gait as manner,rest,pose2}from"./uslub.js";
 const NB=13,B=["hips","torso","head","armL","foreL","armR","foreR","legL","shinL","legR","shinR","footL","footR"];
 const PI=Math.PI,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=x=>{x=cl(x);return x*x*(3-2*x)},lerp=(a,b,t)=>a+(b-a)*t;
 const Y=new T.Vector3(0,1,0),DN=new T.Vector3(0,-1,0);
@@ -192,6 +192,8 @@ manner(o,s,q,dt,!still&&!k&&!q.cue&&!q.hold&&!q.att&&(!s.mv||s.mv.n==="x")&&s.lo
 /* turtilganda muvozanatni yo'qotish */
 if(!still)trip(o,s,q,i);else s.tw=0;
 if(k!=="dive"&&(s.lp_||s.lr_)){o.q[1].premultiply(e(qa,0,0,-s.lr_*.3));o.q[2].premultiply(e(qa,-s.lp_*.6,0,-s.lr_*.45))}
-const spin=(fk==="roul"?q.fx*PI*2*ss(fu):0)+(s.tw||0);R.rotation.order="YXZ";R.rotation.set(k==="dive"?0:s.lp_,s.yaw+spin,k==="dive"?0:s.lr_);{const kk_=s.kick?s.kick.id:0,key=s.k+m+kk_+(k||"")+(k?q.aid:"")+(k?"":q.cue||"")+(q.hold?1:0)+(k?"":(s.mv?s.mv.id:"")+(s.loc||"")+(s.loc==="s"?s.lg:""));blend(s,o,key,kk?cl(4/Math.max(.08,q.w),16,34):k==="dive"||k==="fall"||k==="slide"?20:k==="feint"||k==="tackle"||q.cue?19:11,dt,R,q.cut||s.jmp,!!kk);if(k!=="dive"&&k!=="bike"&&k!=="dhead"&&k!=="slide"||dv&&s.ld&&(s.ld.vr!=="dive"&&s.ld.vr!=="one"||s.ld.af>.55)){if(k==="fall"&&!fv){const u=ss(q.at/.25)*(1-ss((q.at-q.ad+.7)/.35));o.q[11].slerp(e(qa,1.15,0,0),u);o.q[12].slerp(e(qa,1.15,0,0),u)}const lo=foot(a,o);if(lo<-.015)o.p.y-=lo+.015}}
-if(k!=="cele"&&k!=="sad")feet(a,s,q,dt,ball&&ball.position);hands(a,s,q,dt,k,ball&&ball.position);write(a,s)}
+const spin=(fk==="roul"?q.fx*PI*2*ss(fu):0)+(s.tw||0);R.rotation.order="YXZ";R.rotation.set(k==="dive"?0:s.lp_,s.yaw+spin,k==="dive"?0:s.lr_);{const kk_=s.kick?s.kick.id:0,key=s.k+m+kk_+(k||"")+(k?q.aid:"")+(k?"":q.cue||"")+(q.hold?1:0)+(k?"":(s.mv?s.mv.id:"")+(s.loc||"")+(s.loc==="s"?s.lg:""));blend(s,o,key,kk?cl(4/Math.max(.08,q.w),16,34):k==="dive"||k==="fall"||k==="slide"?20:k==="feint"||k==="tackle"||q.cue?19:11,dt,R,q.cut||s.jmp,!!kk);if(k!=="dive"&&k!=="bike"&&k!=="dhead"&&k!=="slide"||dv&&s.ld&&(s.ld.vr!=="dive"&&s.ld.vr!=="one"||s.ld.af>.55)){if(k==="fall"&&!fv){const u=ss(q.at/.25)*(1-ss((q.at-q.ad+.7)/.35));o.q[11].slerp(e(qa,1.15,0,0),u);o.q[12].slerp(e(qa,1.15,0,0),u)}const lo=k==="fall"?0:foot(a,o);if(lo<-.015)o.p.y-=lo+.015}}
+if(k!=="cele"&&k!=="sad")feet(a,s,q,dt,ball&&ball.position);
+/* yiqilgan, sakrab tushgan va turayotgan tana yer ustida qoladi */{const y=k==="fall"||k==="slide"||(k==="bike"||k==="dhead")&&q.at>.3||dv&&s.ld&&s.ld.af>0;s.yt=q.cut?0:y?.45:Math.max(0,(s.yt||0)-dt);if(s.yt>0)yotma(o,dv&&s.ld&&s.ld.hug?0:1)}
+hands(a,s,q,dt,k,ball&&ball.position);write(a,s)}
 export const hasClips=()=>!!D;

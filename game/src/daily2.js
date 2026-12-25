@@ -17,6 +17,11 @@ S.ACHS.push(
 }catch(e){}
 /* gol turini sanash */
 P.finish=function(r,e){try{if(r==="goal"){const m=S.getMeta(),c=this.cfg||{},t=c.type||"open",s=m.stats;e=e||{};if(t==="free"||t==="knuckle")s.fkGoals=(s.fkGoals||0)+1;if(t==="penalty")s.penGoals=(s.penGoals||0)+1;if(t==="one")s.oneGoals=(s.oneGoals||0)+1;if(Math.abs(e.tx||0)>2.4&&(e.ty||0)>1.55)s.topGoals=(s.topGoals||0)+1;S.saveMeta()}}catch(x){}return F0.apply(this,arguments)};
+/* 3D o'yindagi gollar ham turi bo'yicha sanaladi: jarima, penalti, yakkama-yakka, yuqori burchak */
+let wrp=0;const wrap=()=>{if(wrp||typeof P.playMatch!=="function")return;wrp=1;const F=P.playMatch;P.playMatch=function(o){if(!o||o.net||o.bench||o.drill)return F.apply(this,arguments);let last=null,info=null;const sim=()=>{const g=window.__mt&&window.__mt();return g&&g.sim};
+const look=()=>{try{const s=sim(),h=s&&s.b.shot;if(!h||h===last||!h.p||h.p.t!==0)return;last=h;const p=h.p,X=52.5*s.T[0].dir,dx=X-p.x,dy=-p.y,D=Math.hypot(dx,dy)||1;let k=h.set==="pen"?"penalty":h.set==="kick"?"free":"open";if(k==="open"&&D<22&&!s.T[1].p.some(q=>{if(q.gk||q.off)return false;const u=((q.x-p.x)*dx+(q.y-p.y)*dy)/D,w=Math.abs((q.x-p.x)*dy-(q.y-p.y)*dx)/D;return u>.6&&w<3.5}))k="one";info={p,k}}catch{}};
+const iv=setInterval(look,90),on=o.onGoal,oo={...o,onGoal(e,mine){try{look();window.__gk={kind:"open"};if(mine&&e&&!e.og){const k=info&&info.p===e.p?info.k:"open",st=S.getMeta().stats,b=sim().b,f={penalty:"penGoals",free:"fkGoals",one:"oneGoals"}[k];window.__gk.kind=f?k:null;f&&(st[f]=(st[f]||0)+1);Math.abs(b.y)>2.4&&b.h>1.55&&(st.topGoals=(st.topGoals||0)+1);S.saveMeta()}}catch{}return on&&on.call(o,e,mine)}};
+const r=F.call(this,oo);Promise.resolve(r).catch(()=>{}).then(()=>clearInterval(iv));return r}};setInterval(wrap,700);
 /* ---- UI ---- */
 const css=document.createElement("style");css.textContent=``;document.head.appendChild(css);
 const T=document.createElement("div");T.id="dqt";document.body.appendChild(T);

@@ -1,1 +1,14 @@
-const V="fk-v4",CORE=["/","/manifest.webmanifest","/icon-192.png","/icon.svg"];self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(t=>t.addAll(CORE)).then(()=>self.skipWaiting()))}),self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(t=>Promise.all(t.filter(n=>n!==V).map(n=>caches.delete(n)))).then(()=>self.clients.claim()))}),self.addEventListener("fetch",e=>{const t=e.request;if(t.method!=="GET")return;const n=new URL(t.url),a=n.host.includes("fonts.g");if(!(n.origin!==location.origin&&!a)){if(t.mode==="navigate"){e.respondWith(fetch(t).then(s=>{if(n.pathname==="/"){const c=s.clone();caches.open(V).then(i=>i.put("/",c))}return s}).catch(()=>caches.match("/")));return}e.respondWith(caches.match(t).then(s=>s||fetch(t).then(c=>{if(c&&c.status===200){const i=c.clone();caches.open(V).then(h=>h.put(t,i))}return c}).catch(()=>s)))}});
+/* Kesh nomi o'zgarmaydi: aks holda har yangilanishda o'nlab megabayt qayta yuklanadi. Fayl o'zgarsa, nomi ham o'zgaradi */
+const V="fk-v4",CORE=["/manifest.webmanifest","/icon-192.png","/icon.svg"];
+const refs=h=>[...h.matchAll(/["'](\/assets\/[^"']+)["']/g)].map(m=>m[1]);
+/* bosh sahifani saqlash: unga kerakli JS va CSS ham birga olinadi, ikki versiyadan eskisi o'chiriladi */
+const keep=async r=>{if(!r||!r.ok||r.redirected||!/html/.test(r.headers.get("content-type")||""))return;const c=await caches.open(V),h=await r.clone().text(),n=refs(h);if(!n.length)return;const o=await c.match("/"),p=o?refs(await o.text()):[];
+await Promise.all(n.map(async u=>{if(!await c.match(u)){const f=await fetch(u);if(!f.ok)throw 0;await c.put(u,f)}}));await c.put("/",r);const ok=new Set([...n,...p]);if(p.some(u=>!n.includes(u)))for(const q of await c.keys()){const u=new URL(q.url);if(u.origin===location.origin&&u.pathname.startsWith("/assets/")&&!ok.has(u.pathname))await c.delete(q)}};
+self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>fetch("/")).then(keep).then(()=>self.skipWaiting()))});
+self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(t=>Promise.all(t.filter(n=>n!==V).map(n=>caches.delete(n)))).then(()=>self.clients.claim()))});
+/* sahifa: avval tarmoq, 6 soniyada javob bo'lmasa yoki server xato bersa saqlangani */
+const page=async e=>{const u=new URL(e.request.url),root=u.pathname==="/",net=fetch(e.request).then(r=>{if(root){const k=keep(r.clone()).catch(()=>{});try{e.waitUntil(k)}catch{}}return r}),old=root?await caches.match("/"):null;
+if(!old)return net.catch(async x=>await caches.match("/")||Promise.reject(x));e.waitUntil(net.catch(()=>{}));
+return Promise.race([net.then(r=>r.status>=500?old:r,()=>old),new Promise(q=>setTimeout(()=>q(old),6000))])};
+self.addEventListener("fetch",e=>{const t=e.request;if(t.method!=="GET")return;const n=new URL(t.url);if(n.origin!==location.origin&&!n.host.includes("fonts.g"))return;if(t.mode==="navigate")return e.respondWith(page(e));
+e.respondWith(caches.match(t).then(s=>s||fetch(t).then(c=>{if(c.status===200){const i=c.clone();e.waitUntil(caches.open(V).then(h=>h.put(t,i)).catch(()=>{}))}return c})))});
