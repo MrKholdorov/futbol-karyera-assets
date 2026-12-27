@@ -40,11 +40,11 @@ if(s.fph!=null){let d=s.fph-s.ph;d-=Math.round(d);s.ph+=d*Math.min(1,dt*20)}
 gs_(GAIT[i],s.ph,out);if(w>.01){gs_(GAIT[i+1],s.ph,P3);out.mix(P3,w)}kuch(out,s,v0,GAIT[w>.5?i+1:i],dt);return out}
 const e=(q,x,y=0,z=0)=>q.setFromEuler(ea.set(x,y,z));
 // goalkeeper dive. pr 0..1 take-off to full stretch, af = seconds after the reach
-function dive(a,s,d,out){const{pr,af,dir,th,hy0,hx,hy,tgt}=d;samp("gk",0,out);const load=Math.sin(PI*cl(pr/.38)),go=ss((pr-.18)/.82);
+function dive(a,s,d,out){const{pr,af,dir,th,hy0,hx,hy,tgt}=d;samp("gk",0,out);const load=Math.sin(PI*cl(pr/.38)),g0_=cl((pr-.1)/.9),go=ss(g0_)*.55+g0_*.45*cl(g0_*5);
 let ang=lerp(.12*load,th,go),y=lerp(out.p.y-.16*load,hy,Math.sin(go*PI/2)),x=lerp(0,hx,go);
 if(af>0){const fall=y-3.6*af*af-.5*af,gr=.2;const k=cl((y-Math.max(gr,fall))/Math.max(.05,y-gr));y=Math.max(gr,fall);if(y<=gr+.001&&!s.lt)s.lt=af;ang=lerp(ang,Math.max(th,1.5),k);x+=dir*.42*(1-Math.exp(-4*af))*(th>.5?1:0);if(th<=.5){y=Math.max(.8,hy-2.5*af*af);ang=lerp(d.th,0,ss(af*3))}}
-out.p.set(x,y,.0);const k=ss(go*1.3);const tilt=e(new T.Quaternion,.06*go,dir*.25*go,-dir*ang);
-out.q[0].slerp(tilt,k);out.q[1].slerp(e(qa,.05,0,-dir*.18*go),k);out.q[2].slerp(e(qa,-.12,dir*.2,dir*.25*go),k);
+out.p.set(x,y,.0);const k=ss(go*1.3),kt=ss(pr*3.2);const tilt=e(new T.Quaternion,.06*go,dir*.25*go,-dir*ang);
+out.q[0].slerp(tilt,kt);out.q[1].slerp(e(qa,.05,0,-dir*.18*go),k);out.q[2].slerp(e(qa,-.12,dir*.2,dir*.25*go),k);
 const nr=dir>0?[9,10,12]:[7,8,11],fr=dir>0?[7,8,11]:[9,10,12],f=af>0?ss(af*2.5):0;
 out.q[nr[0]].slerp(e(qa,lerp(-.12,-.55,f),0,dir*.1),k);out.q[nr[1]].slerp(e(qa,lerp(.25,.95,f)),k);out.q[nr[2]].slerp(e(qa,.7),k);
 out.q[fr[0]].slerp(e(qa,lerp(-.85,-.6,f),0,-dir*.22),k);out.q[fr[1]].slerp(e(qa,lerp(1.25,1.05,f)),k);out.q[fr[2]].slerp(e(qa,.5),k);
@@ -143,7 +143,7 @@ if(s.kick){s.kick.t+=dt*(s.kick.t<C[s.kick.n].k?1:1.25);if(s.kick.t>s.kick.e)s.k
 if(k==="cele")m="celebrate",a.celeb=q.celeb||"hop";else if(k==="sad")m="sad";else if(k==="fall")m="idle";else if(k==="slide")m="slide";
 else if(k==="dive"&&q.dive){m="dive";dv=true}else if(q.v<1.15&&!kk&&!(s&&s.kick))m=q.guard?"ready":"idle";
 a.mode=m;R.rotation.set(0,q.f,0,"YXZ");if(s&&!dv)plan(s,q,dt,k,C,P1,samp,match,i);else if(s)s.mv=null,s.loc="f";
-if(s&&dv){const d=q.dive,sc=R.scale.x,R0=1.06,dx=d.dy,dir=Math.sign(dx)||1,ad=Math.abs(dx),ky=d.h,th=ad<.45?.12:cl(.45+(ad-.45)*.62+(ky<.7?.35:0)-(ky>1.5?.12:0),.3,1.52),pr=cl(d.t/d.dur),af=Math.max(0,d.t-d.dur);const tg={x:dx/sc,y:ky/sc,z:.14};if(af>0){tg.x+=dir*.42*(1-Math.exp(-4*af));tg.y=Math.max(.12,tg.y-3.6*af*af-.5*af)}
+if(s&&dv){const d=q.dive,sc=R.scale.x,R0=1.06,dx=d.dy,dir=Math.sign(dx)||1,ad=Math.abs(dx),ky=d.h,th=ad<.45?.12:cl(Math.min(.45+(ad-.45)*.62+(ky<.7?.35:0)-(ky>1.5?.12:0),.34+3.1*d.dur*(ky<.7?1.25:1)),.3,1.52),pr=cl(d.t/d.dur),af=Math.max(0,d.t-d.dur);const tg={x:dx/sc,y:ky/sc,z:.14};if(af>0){tg.x+=dir*.42*(1-Math.exp(-4*af));tg.y=Math.max(.12,tg.y-3.6*af*af-.5*af)}
 s.ld={pr,af,dir,th,hx:(dx-dir*R0*sc*Math.sin(th))/sc,hy:cl(ky/sc-R0*Math.cos(th),.3,1.3),tgt:tg,hug:d.hold,dur:d.dur,vr:kvar(ad,ky,d.hold,d.dur),dx,dh:ky};s.ld.tgt.y0=ky/sc}
 s=step(a,LS,i,dt,dv);const o=s.o;const mir=q.rf&&(kk||k==="tackle"||!k&&(q.cue==="cush"||q.cue==="thigh"));if(mir)mirror(o);
 const fk=k==="feint"?q.fk:"",fu=cl(q.at/(q.ad||.42));

@@ -101,3 +101,9 @@ Qolgan: kurashda qo'l tegishi yarmidan kam, vaziyatga mos zarba turlari.
 - `kochamaydon.js`: 6 maydon (`COURTS`, `buildCourt`). `kochaekran.js`: OLOV chizig'i, kirish sahnasi, kamera. `match3d.js`: `playMatch({st:{court,to,sec,n,hint}})`.
 - `kocha.js`: rejim, jamoa, yulduzlar, kuchaytirish; saqlash kaliti `fk-kocha` (bulutga ham kiradi). Rasmlar `public/kocha/*.webp`.
 - PAS tugmasini surish: tepaga bir-ikki, pastga devor orqali.
+
+## 0.9.38: yuzlar, uzun pas, darvozabon, yaqin tribuna, qoidalar
+- `yuz.js`: teri teshiklari va dog'lari, tolali soqol/qosh, `cover()` soch chegarasini bosh markazidan proyeksiya bilan topadi, `curl()` jingalak to'qima. Soch bo'laklarida `faceDirection` bekor qilinadi (aks holda qora yoriqlar). `alphaToCoverage` faqat CustomBlending bilan (shaffof tuvalda oq uchqun chiqmasin).
+- `sim.js`: UZUN `longPt`/`flyG` orqali nuqta tanlaydi; sheriklar `m.of_` bilan ochiladi (faqat odam boshqargan jamoa). To'g'ridan-to'g'ri qizil: `foul` hodisasida `why` 1 aniq imkoniyat, 2 orqadan qo'pol podkat, 3 ikkinchi sariq.
+- Qo'shimcha vaqt: `extra(first)`, `hf` 3 va 4, `hl` bo'lim uzunligi; penalti faqat hf 4 dan keyin. Sharh kalitlari `et1`, `et2` (ovozi yozilmagan).
+- `stadion.js`: `NG` kamera tomondagi tribuna, faqat kamera uni to'smaganda ko'rinadi (`onBeforeRender`).
