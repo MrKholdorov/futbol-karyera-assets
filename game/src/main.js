@@ -4,7 +4,7 @@ import*as CL from"./chemp.js";import*as CLU from"./chempui.js";import{Stadium as
     ${n?`<img class="pc-img" src="${n}" alt="">`:'<div class="pc-ph"></div>'}
     <div class="pc-name">${r(a.name)}</div>
     <div class="pc-stats"><div>${o.shooting}<span>ZRB</span></div><div>${o.pace}<span>TEZ</span></div><div>${o.passing}<span>PAS</span></div><div>${o.stamina}<span>CHD</span></div></div>
-  </div>`}function F(a,s,i=""){ua=a,navSet(a),Oa.innerHTML=`<div class="screen ${a} ${i} ${NAV.some(x=>x[2]===a)||a==="train"?"root":""}" data-screen="${a}">${s}</div>`,Oa.classList.remove("off"),Ya.classList.remove("off"),fa.hidden=!0,pa(),Hs()}function Xa(a){ra.innerHTML=`<div class="dialog">${a}</div>`,ra.hidden=!1}function Ra(){ra.hidden=!0,ra.innerHTML=""}function V(){const a=!!t;F("home",`
+  </div>`}function F(a,s,i=""){ua=a,navSet(a),Oa.innerHTML=`<div class="screen ${a} ${i} ${NAV.some(x=>x[2]===a)||a==="train"?"root":""}" data-screen="${a}">${s}</div>`,Oa.classList.remove("off"),Ya.classList.remove("off"),fa.hidden=!0,pa(),Hs()}function Xa(a){ra.innerHTML=`<div class="dialog">${a}</div>`,ra.hidden=!1}function Ra(){ra.hidden=!0,ra.innerHTML=""}function V(){if(window.__khome){window.__khome(F);l.dailyAvailable()&&setTimeout(()=>{ua==="home"&&ra.hidden&&Us()},450);return}const a=!!t;F("home",`
     <div class="col left">
       <div class="stripe"></div>
       <div class="hero"><span>Futbol</span><span class="l2">Karyera</span></div>

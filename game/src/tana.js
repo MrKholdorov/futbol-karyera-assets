@@ -88,7 +88,11 @@ if(bk>.5&&uPt<9.5)m*=max(smoothstep(.100,.102,abs(x)),max(smoothstep(uNy+.137,uN
 if(bk>.5){vec2 n=vec2(.5-x/.27,.5+(y-uNy)/.27);if(n.x>0.&&n.x<1.&&n.y>0.&&n.y<1.){c=mix(c,uNc,smoothstep(.12,.88,texture2D(tN,n).a));}}
 #endif
 float f=1.-smoothstep(.0004,.0012,aw);c*=1.-.07*f*(sin(q.x*2800.)*sin(q.y*2800.)*.5+.5);}
-else if(rg<2.5)c=mix(uC[2],uD[2],d);else if(rg<3.5)c=mix(uC[3],uD[3],d);else if(rg<4.5)c=mix(uC[4],uD[4],d);else c=uC[8];
+else if(rg<2.5)c=mix(uC[2],uD[2],d);else if(rg<3.5){c=mix(uC[3],uD[3],d);
+#ifdef KST
+c=mix(c,uC[0]*(.55+.9*d)*vec3(.9,.87,.85),smoothstep(.172,.176,vM.z));
+#endif
+}else if(rg<4.5)c=mix(uC[4],uD[4],d);else c=uC[8];
 tSw=0.;
 if(uKr.x+uKr.y+uKr.z>.02){float yy=vM.z,ax=abs(vM.y),bk=vM.w;vec2 kp=vec2(vM.y+bk*3.,yy)+uKr.w;float n1=kn(kp*9.),n2=kn(kp*27.),n=n1*.62+n2*.38;
 /* ter: ko'krak, qo'ltiq va umurtqa bo'ylab */
@@ -106,7 +110,7 @@ n*=tRg<.5?.8:1.5;float l=dot(n,n);n*=l>.8?sqrt(.8/l):1.;normal=normalize(Tt*sc*n
 const col=(c,k=1)=>new T.Color(c).multiplyScalar(k),lum=c=>c.r*.3+c.g*.6+c.b*.1;
 export function mat(look,kit,boot,num){const bt=boot||"#14161a",bx=bootx(bt),tr=kit.trim||"#eeeeee",m=new T.MeshStandardMaterial({roughness:.72,metalness:0,side:T.DoubleSide});const none=new T.Color(-1,-1,-1);
 const U={uW:{value:new T.Vector4()},uKr:{value:new T.Vector4(0,0,0,Math.random()*50)},tA:{value:TA},tB:{value:TB},tN:{value:num||null},uNy:{value:D.h.num},uNc:{value:(t=>Math.abs(lum(t)-lum(col(kit.shirt)))<.05?col(lum(col(kit.shirt))>.35?"#14161c":"#ffffff"):t)(col(tr))},uPt:{value:PAT[kit.pat]||0},uC:{value:[col(teri(look.skin)),col(kit.shirt),col(kit.shorts),col(kit.socks||kit.shirt),col(bt),kit.glove?col(kit.glove):none,col("#1b1d22"),none,bx?col(bx.s):lum(col(bt))>.4?col("#1b1d22"):col("#d9dadd")]},uD:{value:[none,col(tr),col(kit.trim&&kit.trim!==kit.shorts?kit.trim:kit.shirt),col(tr),bx?col(bx.d):lum(col(bt))>.4?col("#1b1d22"):col("#f2f2f2")]}};
-if(num)m.defines={...m.defines,NUM:1};if(TB)m.defines={...m.defines,FOLD:1};
+if(num)m.defines={...m.defines,NUM:1};if(TB)m.defines={...m.defines,FOLD:1};if(kit.st)m.defines={...m.defines,KST:1};
 m.onBeforeCompile=a=>{Object.assign(a.uniforms,U);a.vertexShader=a.vertexShader.replace("#include <common>","#include <common>\n"+VH).replace("#include <skinbase_vertex>",VS).replace("#include <begin_vertex>",VB).replace("#include <project_vertex>",VP);a.fragmentShader=a.fragmentShader.replace("#include <common>","#include <common>\n"+FH).replace("#include <color_fragment>",FC).replace("#include <roughnessmap_fragment>",FR).replace("#include <normal_fragment_maps>",FN)};
-m.customProgramCacheKey=()=>"tana13";soft(m,.22);m.userData.own=1;m.userData.nm=num;m.userData.kr=U.uKr;m.userData.uW=U.uW;return m}
+m.customProgramCacheKey=()=>"tana13"+(kit.st?"s":"");soft(m,.22);m.userData.own=1;m.userData.nm=num;m.userData.kr=U.uKr;m.userData.uW=U.uW;return m}
 export const lods=()=>D.t.length;

@@ -1,0 +1,35 @@
+/* Ko'cha o'yinining ekrani: olov o'lchagichi, to'p izi, kirish kadri va kamera o'lchamlari */
+import*as T from"three";
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),hy=Math.hypot;
+export const ZS={near:[13.5,6.4,38],mid:[16.2,7.8,37.500],far:[20.5,10.8,36]};
+const st=document.createElement("style");st.textContent=`
+#mc.str .rd,#mc.str .od,#mc.str .varb{display:none!important}
+#mc .ov{display:none}#mc.str .ov{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);transform:translateX(-50%);width:186px;pointer-events:none;display:grid;gap:5px}
+#mc .ov p{margin:0;display:grid;grid-template-columns:26px 1fr;gap:7px;align-items:center}
+#mc .ov svg{width:26px;height:26px;display:block;fill:rgba(255,255,255,.28);transition:fill .2s}
+#mc .ov u{display:block;height:11px;transform:skewX(-14deg);background:rgba(7,16,64,.68);box-shadow:0 0 0 1.500px rgba(255,255,255,.55);overflow:hidden}
+#mc .ov i{display:block;height:100%;width:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,#ffc21a,#ff6a13)}
+#mc .ov .q{grid-template-columns:1fr;width:110px;justify-self:center}#mc .ov .q u{height:5px;box-shadow:0 0 0 1px rgba(255,255,255,.4)}#mc .ov .q i{background:#ff6b7c}
+#mc .ov .hot svg{fill:#ff6a13}#mc .ov .hot u{box-shadow:0 0 0 2px #ffc21a,0 0 18px 3px rgba(255,106,19,.75)}#mc .ov .q.hot u{box-shadow:0 0 0 2px #ff6b7c,0 0 14px 3px rgba(255,59,74,.7)}
+#mc .ov b{position:absolute;left:50%;bottom:calc(100% + 3px);transform:translateX(-50%);white-space:nowrap;font:900 condensed 19px/1 Archivo,system-ui,sans-serif;color:#ffc21a;text-shadow:0 2px 6px #000}#mc .ov b:empty{display:none}
+#mc.str .nm{bottom:calc(env(safe-area-inset-bottom,0px) + 62px);font-size:14px}#mc.str .nm:has(+.x){display:none}
+#mc.str.cut .ov{visibility:hidden}
+#mc .kin{position:absolute;left:calc(env(safe-area-inset-left,0px) + 26px);bottom:calc(env(safe-area-inset-bottom,0px) + 24px);pointer-events:none;display:none;max-width:62%}#mc .kin.on{display:block}
+#mc .kin strong{display:block;font:900 condensed clamp(40px,15vh,84px)/.92 Archivo,system-ui,sans-serif;text-shadow:0 4px 22px rgba(0,0,0,.6);text-wrap:balance}
+#mc .kin span{display:inline-block;margin-top:9px;background:#ffc21a;color:#0b1437;padding:6px 14px;font:800 semi-condensed clamp(15px,4.500vh,21px)/1.2 Archivo,system-ui,sans-serif;transform:skewX(-10deg)}
+@media (max-height:340px){#mc.str .ov{width:150px}}`;document.head.append(st);
+const FL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 1c1 4-1.500 5.500-3 8-.8-1-.9-2-.8-3C6 8 4 11 4 14.500 4 19 7.500 23 12 23s8-3.700 8-8.300c0-3-1.500-5-2.700-6.700-.3 1.300-.9 2.200-1.900 2.800C15.700 7 15.500 3.500 13 1zM12 20.500c-2.200 0-3.600-1.600-3.600-3.500 0-1.700 1-2.800 2.100-4 .2 1 .7 1.600 1.500 2 .3-1.200.8-2 1.600-2.800 1 1.300 2 2.700 2 4.600 0 2.100-1.500 3.700-3.600 3.700z"/></svg>';
+let el=null,D=null;
+export function mount(root){el=root;const d=document.createElement("div");d.className="ov";d.innerHTML=`<b></b><p class="q"><u><i></i></u></p><p class="m">${FL}<u><i></i></u></p>`;const k=document.createElement("div");k.className="kin";k.innerHTML="<strong></strong><span></span>";el.append(d,k);D={d,b:d.children[0],q:d.children[1],m:d.children[2],k}}
+/* to'p izi va olov uchqunlari */
+function fx(F){if(F.fx)return F.fx;const n=22,g=new T.Group,a=[];for(let i=0;i<n;i++){const s=new T.Sprite(new T.SpriteMaterial({map:F.gl,color:"#fff",transparent:true,opacity:0,blending:T.AdditiveBlending,depthWrite:false,fog:false}));s.visible=false;g.add(s);a.push({s,l:0,x:0,y:0,h:0,v:0})}F.scene.add(g);return F.fx={g,a,i:0,t:0}}
+export function start(g,F){el.classList.add("str");fx(F);g.kfx=1;D.b.textContent="";g.intro=0;const o=g.o;D.k.children[0].textContent=F.court.n;D.k.children[1].textContent=`${o.myName} va ${o.oppName}`}
+export function end(F){el.classList.remove("str");D.k.classList.remove("on");if(F&&F.fx)for(const p of F.fx.a){p.s.visible=false;p.l=0}}
+/* kirish: kamera maydon ustidan suzib, o'z joyiga keladi */
+const V=new T.Vector3,C=new T.Vector3;
+export function intro(g,F,dt){const c=g.S.camera,t=g.pt+=dt,u=cl(t/3.3),e=u*u*(3-2*u),d=g.o.st.n%2?-1:1;D.k.classList.toggle("on",t>.15&&t<3.1);V.set(d*(17-17*e),2.2+5.6*e*(1.25-.25*e),13+4.2*e);C.set(d*(-10+10*e),3.6-3.4*e,-9+7.5*e);c.position.copy(V);c.fov=54-16.500*e;c.updateProjectionMatrix();c.lookAt(C);if(t>=3.3){D.k.classList.remove("on");return true}return false}
+export const clock=s=>{if(s.gold)return"OLTIN";const r=Math.max(0,Math.ceil(s.half-s.ht));return`${r/60|0}:${String(r%60).padStart(2,"0")}`};
+export function step(g,F,dt){const s=g.sim,b=s.b,X=F.fx,hot=s.burn(0)?0:s.burn(1)?1:-1;for(const[t,e]of[[0,D.m],[1,D.q]]){const on=s.burn(t),v=on?(s.fr_[t]-s.t)/11:s.fl[t],i=e.querySelector("i"),k=cl(v).toFixed(3);if(i.dataset.v!==k){i.dataset.v=k;i.style.transform=`scaleX(${k})`}e.classList.toggle("hot",on)}
+const tx=s.burn(0)?"OLOV! Gol ikki hisoblanadi":s.burn(1)?"Raqibda olov":"";if(D.b.textContent!==tx)D.b.textContent=tx;F.ring.material.color.set(s.burn(0)?"#ff7a1a":"#19d3c8");
+/* iz */const v=hy(b.vx,b.vy,b.vh),own=b.own;X.t-=dt;if(X.t<=0&&!g.ph&&(v>13&&!own||hot>=0&&(own?own.t===hot:v>4))){X.t=.022;const p=X.a[X.i=(X.i+1)%X.a.length];p.l=p.m=hot>=0?.5:.24;p.x=b.x+(Math.random()-.5)*.1;p.y=b.y+(Math.random()-.5)*.1;p.h=b.h+.13;p.v=hot>=0?.9+Math.random()*.8:0;p.r=hot>=0?.75:.34;p.s.material.color.set(hot===0?Math.random()<.5?"#ff8a1f":"#ffcf4a":hot===1?"#ff3b5c":"#cfe4ff");p.o=hot>=0?.85:.38}
+for(const p of X.a){if(p.l<=0){p.s.visible=false;continue}p.l-=dt;p.h+=p.v*dt;const k=cl(p.l/p.m);p.s.visible=k>0;p.s.position.set(p.x,p.h,p.y);p.s.scale.setScalar(p.r*(.35+.65*k));p.s.material.opacity=p.o*k}}

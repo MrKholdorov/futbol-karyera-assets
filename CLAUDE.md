@@ -93,3 +93,11 @@ Qolgan: kurashda qo'l tegishi yarmidan kam, vaziyatga mos zarba turlari.
 - `main.p*.part` eskirgan, asosiysi `main.js`.
 - `tana.js`: shortik ostidagi son ingichkaroq (teri teshib chiqmaydi), ko'tarilgan sonda ustki mato teriga yotadi. Ichki devorni chuqurlikda surish sinalgan, yomonlashtiradi.
 - Sinovda `act="slide"` ni qo'lda qo'yganda `p.tf` ham kerak (kodda zaxira bor).
+
+## 0.9.37: ko'cha futboli (asosiy o'yin)
+- Bosh sahifa endi ko'cha futboli 5x5; 11x11 (karyera, jahon chempionati, Ko'proq) ikkinchi qatorda, saqlangan karyeralar o'zgarmagan.
+- `kochasim.js` (`Kocha extends Sim`): devorli maydon, aut/burchak yo'q, olov (`fl`, `burn`), olovda gol ikki hisoblanadi, 5 golgacha yoki 3 daqiqa, durangda oltin gol. `field(on)` maydon o'lchamini almashtiradi: 11x11 oldidan `field(false)` shart.
+- `sim.js`: o'lchamlar `pitch(o)` orqali (L, W, GW, GH jonli import). `RT` darvozabon reaksiyasi, `VS` zarba tezligi. 11x11 natijasi bit darajasida o'zgarmasligi kerak.
+- `kochamaydon.js`: 6 maydon (`COURTS`, `buildCourt`). `kochaekran.js`: OLOV chizig'i, kirish sahnasi, kamera. `match3d.js`: `playMatch({st:{court,to,sec,n,hint}})`.
+- `kocha.js`: rejim, jamoa, yulduzlar, kuchaytirish; saqlash kaliti `fk-kocha` (bulutga ham kiradi). Rasmlar `public/kocha/*.webp`.
+- PAS tugmasini surish: tepaga bir-ikki, pastga devor orqali.

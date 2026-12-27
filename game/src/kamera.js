@@ -1,10 +1,10 @@
 /* Jonli kamera: silliq kuzatish, vaziyatga qarab yaqinlashish, gol va xavfli zarbalar takrori */
-const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),hy=Math.hypot,L=52.5;
+import{L}from"./sim.js";const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),hy=Math.hypot;
 const calm=()=>{try{return matchMedia("(prefers-reduced-motion:reduce)").matches}catch{return false}};
 /* tezligini eslab qoladigan silliq kuzatish: boshlanishi ham, to'xtashi ham yumshoq */
 export function follow(g,k,to,dt,T){const v="v_"+k;if(g.snap||g[k]===undefined){g[v]=0;return g[k]=to}const w=2/T,x=w*dt,E=1/(1+x+.48*x*x+.235*x*x*x),c=g[k]-to,m=(g[v]+w*c)*dt;g[v]=(g[v]-w*m)*E;return g[k]=to+(c+m)*E}
 /* 1 dan kichik: yaqinlashadi, katta: uzoqlashadi */
-export function zoom(g,dt){const s=g.sim,b=s.b,o=b.own;let z=1;if(!g.dr&&s.phase!=="set"){if(o&&!b.held){const x=b.x*s.T[o.t].dir;z=1-.13*cl((x-L+30)/14)}else if(b.h>2.5&&!b.shot)z=1+.07*cl((b.h-2.5)/4)}return follow(g,"zm",z,dt,1)}
+export function zoom(g,dt){const s=g.sim,b=s.b,o=b.own;let z=1;if(!g.dr&&s.phase!=="set"){if(o&&!b.held){const x=b.x*s.T[o.t].dir;z=g.st?1-.1*cl((x-L+13)/7):1-.13*cl((x-L+30)/14)}else if(b.h>2.5&&!b.shot)z=1+.07*cl((b.h-2.5)/4)}return follow(g,"zm",z,dt,1)}
 export const kick=(g,a)=>{if(!calm())g.shk=Math.max(g.shk||0,a)};
 export function shake(g,c,dt){const a=g.shk||0;if(a<.004)return;g.shk=a*Math.exp(-dt*5.5);const t=g.t*31;c.position.x+=Math.sin(t)*a;c.position.y+=Math.sin(t*1.37+1)*a*.7}
 /* gol nishonlash: uch xil aylanish */
