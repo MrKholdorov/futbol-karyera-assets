@@ -180,3 +180,10 @@ Qolgan: kurashda qo'l tegishi yarmidan kam, vaziyatga mos zarba turlari.
 - Reytingda kompyuter raqib: 30 s da odam topilmasa `fk_bot_new` -> `K.bot` (kocha.js `play` fx:1, qt:1) -> `fk_bot_end`. G'alaba +8, mag'lubiyat -4, 1160 (Oltin) dan yuqorida va kuniga 10 tadan keyin berilmaydi. "Kutaman" bosilsa avtomatik boshlanmaydi.
 - Reyting mavsumlari: `fk.seasons`, `fk.season_res`, `fk.roll()` (birinchi so'rov mavsumni yopadi, ball 1000 ga yarim yo'l qaytadi). `fk_season(id,key,took)`; sovg'a tangasi `SZ`, forma `RKITX` (maxsus.js, mavsum raqami bo'yicha aylanadi), telefonda oxirgi berilgani `fk-on.sn`. 1-mavsum 2027-01-31 oxirigacha, keyin har oy. `KITX` ga forma QO'SHILMAYDI (oylik yo'l modul bo'yicha aylanadi).
 - Jamoa yig'ish `src/karta.js`: 36 karta (9 maydon x 4 o'rin), egalik `fk-kocha` da: `crew` (id `k_<maydon><0-3>`), `cl` (takror darajasi 0-3), `pf` (bepul to'plam olingan), `py` (afsonasiz katta to'plamlar). Uslub (`TR`) `skill()` orqali o'yindagi `at` ga o'tadi, `bond()` bir maydondan bo'lganlarga +1..+3. To'plamlar faqat o'yin tangasiga, ehtimollar ekranda.
+
+## 0.9.50 Menyular noldan
+- `src/menyu.js` + `src/menyu.css`: umumiy qobiq. Chapda doim to'rt bo'lim (`rail`): O'yin, Jamoam, Sovg'alar, Do'kon; `bar` sarlavha va bo'lim ichidagi varaqlar, `poster` afisha, `go` bo'yoq tugma. Do'kon ham shu faylda. `menyu.css` tanlovchilari `#ui` bilan boshlanadi, chunki modul uslublari keyin qo'shiladi.
+- Ranglar: asfalt, oq bo'yoq `#f3f1ea`, sariq `#ffc400`, firuza `#0fa7a2`, qizil `#e5482e`. Shrift: KF (Sofia Sans Extra Condensed) va KB (Rubik), ikkalasi OFL, `public/f`. Bo'yoq yedirilishi `public/ui/boyoq.webp` niqobi.
+- Amallar: `onl` Onlayn, `kmh` mahorat, `sov` sovg'alar, `ct` tarkib (`ct-k` almashtirish), `kv` xaritada raqib tanlash. Mashq "Tez o'yin" ichida.
+- Menyu ochiq turganda 3D sahna chizilmaydi (`match3d.js` `hid()`), portretlar modellar yuklangach chiziladi (`K.ready`).
+- Tuzatildi: gol takrori va videosi 0.9.47 dan beri `g.mi` yo'qligi sabab qotardi.

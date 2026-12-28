@@ -5,29 +5,29 @@ export const MAXS=5;
 const OR=[["atk","Hujum","Jamoa oldinga chiqdi, himoyada bo'sh joy ko'payadi",'<path d="M4 18L12 7l8 11"/><path d="M8 20l4-6 4 6"/>'],["def","Himoya","Jamoa orqada qoldi, raqibga joy kam",'<path d="M12 3l7 3v6c0 4.500-3 7.500-7 9-4-1.500-7-4.500-7-9V6z"/>'],["prs","Bosim","To'p yo'qolsa darhol olamiz, kuch tez sarflanadi",'<path d="M3 12h6M9 12L6 9M9 12l-3 3M21 12h-6M15 12l3-3M15 12l3 3M12 3v5M12 21v-5"/>']];
 const css=document.createElement("style");css.textContent=`
 #mc .od{position:absolute;right:calc(env(safe-area-inset-right,0px) + 12px);top:calc(env(safe-area-inset-top,0px) + 10px);display:flex;gap:6px;pointer-events:auto;touch-action:manipulation}
-#mc .od button{position:relative;width:56px;height:44px;border:0;border-radius:5px;background:rgba(7,16,64,.82);color:#c3cdf5;font:700 condensed 12px/1 Archivo,system-ui,sans-serif;display:grid;place-items:center;align-content:center;gap:2px;padding:0}
+#mc .od button{position:relative;width:56px;height:44px;border:0;border-radius:0;background:rgba(21,22,24,.82);color:#c8c5bb;font:700 condensed 12px/1 KF,KB,sans-serif;display:grid;place-items:center;align-content:center;gap:2px;padding:0}
 #mc .od svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-#mc .od button[aria-pressed=true]{background:#ffc21a;color:#0b1437}
+#mc .od button[aria-pressed=true]{background:#ffc400;color:#1b1c1e}
 #mc .od .al.w::after{content:"";position:absolute;right:5px;top:5px;width:9px;height:9px;border-radius:50%;background:#ff6b7c}
 #mc .od button:focus-visible,#mc .pl button:focus-visible,#mc .sb button:focus-visible{outline:3px solid #19d3c8;outline-offset:2px}
 #mc.cut .od,#mc.cut .pl,#mc.gkp .p,#mc.pen .p button:not(.sh){visibility:hidden}
 #mc .pl{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 62px);transform:translateX(-50%);display:flex;gap:6px;pointer-events:auto;touch-action:manipulation}
 #mc .pl[hidden],#mc .so[hidden]{display:none}
-#mc .pl button{height:40px;padding:0 12px;border:0;border-radius:5px;background:rgba(7,16,64,.86);color:#fff;font:700 semi-condensed 14px/1 Archivo,system-ui,sans-serif;white-space:nowrap}
-#mc .pl button[aria-pressed=true]{background:#ffc21a;color:#0b1437}
+#mc .pl button{height:40px;padding:0 12px;border:0;border-radius:0;background:rgba(21,22,24,.86);color:#fff;font:700 semi-condensed 14px/1 KF,KB,sans-serif;white-space:nowrap}
+#mc .pl button[aria-pressed=true]{background:#ffc400;color:#1b1c1e}
 #mc.pls .cm{opacity:0!important}#mc.pls .hp{top:calc(env(safe-area-inset-top,0px) + 108px)}#mc.pls .bn{top:calc(env(safe-area-inset-top,0px) + 112px)!important}
-#mc .so{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 62px);transform:translateX(-50%);display:grid;grid-template-columns:auto auto auto;gap:5px 12px;align-items:center;background:rgba(7,16,64,.86);padding:8px 14px;border-radius:5px;font:700 13.500px/1 Archivo,system-ui,sans-serif;pointer-events:none}
+#mc .so{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 62px);transform:translateX(-50%);display:grid;grid-template-columns:auto auto auto;gap:5px 12px;align-items:center;background:rgba(21,22,24,.86);padding:8px 14px;border-radius:0;font:700 13.500px/1 KF,KB,sans-serif;pointer-events:none}
 #mc .so i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:4px;border:2px solid rgba(255,255,255,.45)}#mc .so i.y{background:#5fe08a;border-color:#5fe08a}#mc .so i.n{background:#ff6b7c;border-color:#ff6b7c}#mc .so b{font-size:17px}
 #mc.sot .cm{display:none}
 #mc .sb{width:min(680px,calc(100% - 136px))!important}
 #mc .sb .cols{display:grid;grid-template-columns:1.25fr 1fr;gap:14px}
-#mc .sb h4{margin:6px 0 4px;font:700 13px/1.2 Archivo,system-ui,sans-serif;color:#56628a}
-#mc .sb .rw{position:static;display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:8px;width:100%;height:34px;margin:0 0 4px;padding:0 9px;border-radius:5px;background:#e3e8f3;color:#0b1437;font:600 13.500px/1 Archivo,system-ui,sans-serif;text-align:left}
-#mc .sb .rw em{font-style:normal;color:#56628a;font-size:12px}#mc .sb .rw span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.3}
-#mc .sb .rw[aria-pressed=true]{background:#17309a;color:#fff}#mc .sb .rw[aria-pressed=true] em{color:#c3cdf5}
+#mc .sb h4{margin:6px 0 4px;font:700 13px/1.2 KF,KB,sans-serif;color:#5c5a53}
+#mc .sb .rw{position:static;display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:8px;width:100%;height:34px;margin:0 0 4px;padding:0 9px;border-radius:0;background:#e0ddd2;color:#1b1c1e;font:600 13.500px/1 KB,sans-serif;text-align:left}
+#mc .sb .rw em{font-style:normal;color:#5c5a53;font-size:12px}#mc .sb .rw span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.3}
+#mc .sb .rw[aria-pressed=true]{background:#33363a;color:#fff}#mc .sb .rw[aria-pressed=true] em{color:#c8c5bb}
 #mc .sb .rw[disabled]{opacity:.45}
-#mc .sb .rw u{display:block;width:44px;height:6px;border-radius:2px;background:rgba(11,20,55,.18);overflow:hidden}#mc .sb .rw u i{display:block;height:100%;background:#12b5ad}#mc .sb .rw u i.lo{background:#e0313c}
-#mc .sb .ft{position:sticky;bottom:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#f4f6fa;padding-top:4px}#mc .sb .ft button{position:static;margin:0}#mc .sb .ft .g{background:#dfe5f4}#mc .sb .ft button[disabled]{opacity:.45}
+#mc .sb .rw u{display:block;width:44px;height:6px;border-radius:0;background:rgba(11,20,55,.18);overflow:hidden}#mc .sb .rw u i{display:block;height:100%;background:#0fa7a2}#mc .sb .rw u i.lo{background:#e5482e}
+#mc .sb .ft{position:sticky;bottom:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#f3f1ea;padding-top:4px}#mc .sb .ft button{position:static;margin:0}#mc .sb .ft .g{background:#dcd9cf}#mc .sb .ft button[disabled]{opacity:.45}
 #mc:has(.bn.on) .hp{opacity:0}#mc.pen .rd,#mc.pen .nm,#mc.pen .se,#mc.pen .od,#mc.sbo .od{visibility:hidden}#mc.pen .hp,#mc.wk .hp{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);opacity:1}#mc.pen .hp{max-width:44%}#mc.pen .bn,#mc.wk .bn{top:calc(env(safe-area-inset-top,0px) + 118px)}#mc.pen.sot .bn{top:calc(env(safe-area-inset-top,0px) + 128px)}
 @media (max-width:700px){#mc .od button{width:48px;height:40px;font-size:11px}#mc .od{gap:4px}#mc .pl button{padding:0 9px;font-size:13px}}`;document.head.append(css);
 const mk=(c,h="")=>{const d=document.createElement("div");d.className=c;d.innerHTML=h;return d};

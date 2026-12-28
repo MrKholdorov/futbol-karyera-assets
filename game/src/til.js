@@ -1,5 +1,5 @@
 /* Til: o'zbekcha matn sahifaga chiqishi bilan rus yoki ingliz tiliga o'giriladi. Lug'at public/til/*.json, manbasi o'zbekcha matnning o'zi */
-const H={ru:"0e33dffa",en:"c8262797"},W=window;let L=W.__til||"uz",D=null,X=[],C=new Map(),U={};
+const H={ru:"d634d1aa",en:"9f66af13"},W=window;let L=W.__til||"uz",D=null,X=[],C=new Map(),U={};
 export const LG=[["uz","O'zbekcha"],["ru","Русский"],["en","English"]];
 const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
 /* son shakli: [гол/гола/голов] o'zidan oldingi, bo'lmasa keyingi songa qaraydi */
@@ -24,5 +24,4 @@ export async function setTil(l){if(l===L)return;L=W.__til=l;try{localStorage.set
 /* til tugmalari: sozlamalar va ism so'raladigan ekranda bir xil */
 export const tilBtns=()=>`<div class="sg tl" data-nt>${LG.map(([k,n])=>`<button type="button" data-til="${k}" lang="${k}" aria-pressed="${k===L}">${n}</button>`).join("")}</div>`;
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-til]");if(!b)return;const k=b.dataset.til;document.querySelectorAll("[data-til]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.til===k)));setTil(k)},!0);
-const s=document.createElement("style");s.textContent='@font-face{font-family:Archivo;font-weight:400 900;font-stretch:62% 125%;font-display:swap;src:url(/til/kir1.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}';document.head.append(s);
 go();
