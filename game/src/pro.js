@@ -104,3 +104,7 @@ pz.addEventListener("input",e=>{CF.vol=e.target.value/100;if(isMuted()!==(CF.vol
 document.addEventListener("keydown",e=>{if(e.key==="Escape"||e.key==="p"&&!/INPUT|TEXTAREA/.test(e.target.tagName)){if(!pz.hidden)close();else if(hud&&!hud.hidden)open()}});
 if(hud){const u=()=>{pb.hidden=vb.hidden=hud.hidden;if(hud.hidden&&inM&&!pz.hidden)close()};new MutationObserver(u).observe(hud,{attributes:!0,attributeFilter:["hidden"]});u()}
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&hud&&!hud.hidden)open()});
+/* telefon tik burilsa, ekranni "gorizontal buring" yozuvi yopadi: o'yin orqada davom etmasin (onlaynda do'stlar kutib qolmasligi uchun to'xtamaydi) */
+{const mq=matchMedia("(orientation:portrait) and (max-width:900px)"),f=()=>{if(mq.matches&&hud&&!hud.hidden&&!window.__netg)open()};mq.addEventListener?mq.addEventListener("change",f):mq.addListener(f)}
+/* o'yin payti va do'st kutilayotganda ekran o'zi o'chib qolmasin */
+if(navigator.wakeLock){let wl=null,bz=false;const keep=async()=>{const on=!document.hidden&&(hud&&!hud.hidden&&pz.hidden||!!window.__netg||(window.__rm||[]).some(f=>f()));if(bz||on===!!wl)return;bz=true;try{if(on){const l=await navigator.wakeLock.request("screen");wl=l;l.addEventListener("release",()=>{if(wl===l)wl=null})}else{const l=wl;wl=null;await l.release()}}catch{}bz=false};window.__wl=()=>!!wl;setInterval(keep,4000);document.addEventListener("visibilitychange",keep);for(const x of[hud,pz])x&&new MutationObserver(keep).observe(x,{attributes:!0,attributeFilter:["hidden"]})}

@@ -198,3 +198,7 @@ Qolgan: kurashda qo'l tegishi yarmidan kam, vaziyatga mos zarba turlari.
 ## 0.9.52: yuzma-yuz to'qnashuv
 - `face(c,dt)` sim.js (duel ichidan, faqat katak maydonda, mashqda emas): to'pli futbolchi qarama-qarshi turgan raqibga to'g'ri yugursa (yon chetlanish < 0.46 m), to'p raqibga o'tadi yoki sakrab ketadi. Fintdan keyin 1.15 s himoya bor (`lkT`), gandiraklagan yoki orqada qolgan raqib ololmaydi. O'yinchiga maslahat bir o'yinda 3 marta (`g.fcn`).
 - Sinov (yengil daraja): to'g'ri yugurganda raqib oladi 23 -> 93 %, fintlar 86-100 % o'tadi; kuch.mjs 98/71/61 %.
+
+## 0.9.53: telefon
+- `pro.js`: telefon tik burilsa yakka o'yin pauzaga tushadi (onlaynda emas, faqat burilish yozuvi chiqadi). O'yin payti va xona ochiq turganda `navigator.wakeLock` ekranni yoqiq ushlaydi, pauza va menyuda qo'yib yuboradi. Xonalar `window.__rm` ga "ochiqmi" funksiyasini qo'shadi (`dost.js`, `guruh.js`).
+- Barmoq sinovi CDP bilan: `touchEnd` ichida ko'tarilgan barmoq yuboriladi, qolgani emas. Surishlar kutmasdan yuboriladi, aks holda sekin sinov brauzerida fint chiqmaydi. Sinov brauzeri wakeLock ga ruxsat bermaydi, soxtasi qo'yiladi.
