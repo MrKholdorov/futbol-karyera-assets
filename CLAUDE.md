@@ -122,3 +122,10 @@ Qolgan: kurashda qo'l tegishi yarmidan kam, vaziyatga mos zarba turlari.
 - Sozlamalar: `kl` o'yin daqiqasi (2, 3, 5), `kd` tez o'yindagi raqib kuchi.
 - Modul tartibi: `seq.js` da yuqori darajali await bor, shuning uchun yuklanishda `__game` ni ishlatadigan fayl `import"./main.js"` bilan boshlanadi.
 - Saqlash ekranida eski onlayn laqab va reytingni o'chirish tugmasi qoldi (`fk_forget`).
+
+## 0.9.41: do'st bilan onlayn ko'cha o'yini
+- `dost.js`: xona (5 belgili kod, kanal `fk-K<kod>`), havola `/?x=KOD`, revansh, natija. Serverdagi bazaga hech narsa yozilmaydi, faqat Supabase Realtime broadcast yoki WebRTC. Do'stdan kelgan ism, yuz, forma `man()` va `safe()` dan o'tadi.
+- `net.js` `VER=4`: `pack` oxirida ko'cha bo'limi (olov, qolgan olov vaqti, oltin gol); yangi hodisalar `wall, olov, sovi, panna, dwall, oltin`; `full` hodisasida `ks` (ikkala jamoa statistikasi).
+- Mehmon kirish kadri tugagach `Net.ready()` yuboradi, mezbon shungacha kutadi (30 s). Kuchlar teng: hamma 70, `AT`. Tanga kuniga birinchi 5 o'yinga (`fk-dost`).
+- `Kocha.goal` ikki hisoblangan golda hodisaning o'ziga `x2` yozadi.
+- Sinov: `window.__nethalf` o'yin soniyasini qisqartiradi.
