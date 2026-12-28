@@ -137,3 +137,11 @@ Qolgan: kurashda qo'l tegishi yarmidan kam, vaziyatga mos zarba turlari.
 - Natija: mag'lub yozsa darhol qabul; g'olib yozsa tasdiq yoki 2 daqiqa kutiladi; ikkalasi "yutdim" desa qayta o'yin; chiqib ketgan 0:3.
 - `net.js`: `full` hodisasida mehmon yakuniy hisobni mezbondan oladi.
 - `kochamaydon.js`: kamera tomondagi uylar, panjara, odamlar va shaffof devor alohida guruh, TV kadrida yashirin.
+
+## 0.9.43: 5x5 qoidalari, Gol yeding chiqding, kunlik chaqiriq, mavsum
+- `kochasim.js`: `nf` jamoa qoidabuzarliklari, `fm` chegara (2-3 daqiqalik o'yinda 3-, 5 daqiqalikda 4-qoidabuzarlik) dan keyin devorsiz 10 metrlik (`set.ten`). Qizil karta: `sb` ro'yxati, `sbT=min(120,half*.4)` soniya yoki gol o'tkazguncha. `ko` rejimi: gol o'tkazgan jamoadan bir kishi chiqadi (`kx`), 4-golda tugaydi. `AN/DN` kam o'yinchili joylashuv.
+- `net.js` `VER=5`: `kq` bo'limi (qoidabuzarliklar, chetlatilganlar), hodisalar `ret`, `chiq`.
+- `chaqiriq.js`: kunlik chaqiriq. Vazifalar `J`, kun raqamidan aniqlanadi (`make(d)`), hamma uchun bir xil maydon, raqib, urug' va kuch (`fx`). Kuniga 3 urinish, telefonda `fk-kc`, serverda `fk_dc_put/list/claim`. Reytingga o'yinchi o'zi qo'shiladi (`fk_join`, kalit `fk-on`). `sc` boshlang'ich hisob.
+- `mavsum.js`: oylik 30 bosqich (`fk-meta-v2.yol`, olingan buyumlar `yolw`), sovg'alar `rewards(oy)`. "Ko'rinish" ekrani: forma, butsa, soch, rang, soqol, sevinch, to'p. Mavsum buyumlarida `m:1`, do'konda ko'rinmaydi. Tanlangan mavsum formasi `fk-kocha.skit`.
+- Yangi sevinchlar (`nishon.js`): burgut, lazgi, nogora, uyqu.
+- Sinov: `window.__chsec` chaqiriq o'yini soniyasi.
