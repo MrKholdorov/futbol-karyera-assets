@@ -18,7 +18,7 @@ ${A} .od button[aria-pressed=true]{background:none;color:#0b1437}${A} .od button
 ${A} .p button{background:rgba(7,16,64,.32);border-width:1.5px;font-size:10.5px}${A} .p button.on{background:rgba(25,211,200,.7)}
 ${A} .p button::before{content:"";position:absolute;inset:-5px;border-radius:50%}
 ${A} .p button svg{width:20px;height:20px;margin-bottom:1px}
-${A} .pa,${A} .sh{width:70px;height:70px;font-size:12.5px!important}${A} .th,${A} .lo{width:58px;height:58px}${A} .sp{width:54px;height:54px}${A} .sk{width:50px;height:50px}
+${A} .pa,${A} .sh{width:70px;height:70px;font-size:12.5px!important}${A} .th,${A} .lo{width:58px;height:58px}${A} .sp{width:54px;height:54px}${A} .sk{width:50px;height:50px}${A}.b4 .pa,${A}.b4 .sh{width:84px;height:84px;font-size:15px!important}${A}.b4 .th,${A}.b4 .sp{width:72px;height:72px;font-size:12.5px}${A}.b4 .sp{font-size:14px}${A}.b4 .p small{font-size:11px}${A}.b4 .p button svg{width:24px;height:24px}
 ${A} .b{width:104px;height:104px;margin:-52px 0 0 -52px;border-width:1.5px}${A} .b.rest{opacity:.32}${A} .k{width:44px;height:44px;margin:-22px 0 0 -22px}
 ${A} .rd{width:84px;height:54px;margin-left:-42px;bottom:calc(env(safe-area-inset-bottom,0px) + 4px);opacity:.62}
 ${A} .nm{font-size:11.5px;bottom:calc(env(safe-area-inset-bottom,0px) + 61px)}${A} .nm i{width:72px;height:3px;margin-top:2px}

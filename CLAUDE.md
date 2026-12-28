@@ -107,3 +107,10 @@ Qolgan: kurashda qo'l tegishi yarmidan kam, vaziyatga mos zarba turlari.
 - `sim.js`: UZUN `longPt`/`flyG` orqali nuqta tanlaydi; sheriklar `m.of_` bilan ochiladi (faqat odam boshqargan jamoa). To'g'ridan-to'g'ri qizil: `foul` hodisasida `why` 1 aniq imkoniyat, 2 orqadan qo'pol podkat, 3 ikkinchi sariq.
 - Qo'shimcha vaqt: `extra(first)`, `hf` 3 va 4, `hl` bo'lim uzunligi; penalti faqat hf 4 dan keyin. Sharh kalitlari `et1`, `et2` (ovozi yozilmagan).
 - `stadion.js`: `NG` kamera tomondagi tribuna, faqat kamera uni to'smaganda ko'rinadi (`onBeforeRender`).
+
+## 0.9.39: 4 tugmali boshqaruv
+- `tugma.js`: `B4()` (sozlama `CF.btn`, 4 yoki 6), `LT` (OLDINGA necha ms dan keyin UZUN), `V(q)` dars/mashq bosqichining 4 tugmali ko'rinishi (`f:{...}`).
+- 4 tada `.lo`, `.sk`, `.od` yashirin (`#mc.b4`). OLDINGA ushlansa UZUN, to'xtagan to'pda darhol UZUN. TEZ: qisqa bosish qaychi, darhol surish `WH.sk`, 330 ms dan keyin surish `WH.sk2`, ikki marta keskin. Sekin siljish fint emas.
+- Himoya: OLISH 450 ms ushlansa YORDAM, joystik bo'sh va to'p 7,5 m ichida bo'lsa KUTISH o'zi ishlaydi. Klaviaturada 6 tugma qolgan.
+- Buyruqlar va almashtirish pauzada (`__mtact.tac`). Ushlash vaqti `e.timeStamp` dan olinadi.
+- `lay.js`: joylashuv 4 tugma uchun alohida (`pos4`). Ixcham ekran o'lchamlari `hud.js` da, `match3d.js` dagini bosib ketadi.

@@ -1,17 +1,17 @@
-import*as T from"three";import{sfx}from"./audio.js";
+import*as T from"three";import{sfx}from"./audio.js";import{V}from"./tugma.js";
 /* Mashg'ulot maydonining mashqlari: erkin maydon, fintlar, jarima zarbasi, penalti. Drill sinfiga qo'shiladi */
 const L=52.5,PI=Math.PI,hy=Math.hypot,cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),TC=matchMedia("(pointer:coarse)").matches||navigator.maxTouchPoints>0;
 /* t: telefon, h: klaviatura, b: tugma, a: surish yo'nalishi, x: himoyachi masofasi, y: qachon ishlaydi */
 export const FEINTS=[
-{k:"step",n:"Qaychi",t:"FINT ni bir marta bosing",h:"Space ni bosing",b:"sk"},
-{k:"roul",n:"Ruletka",t:"FINT ni chapga suring",h:"Space ni ushlab, chap strelka",b:"sk",a:"l"},
-{k:"elast",n:"Elastiko",t:"FINT ni o'ngga suring",h:"Space ni ushlab, o'ng strelka",b:"sk",a:"r"},
-{k:"drag",n:"Orqaga tortish",t:"FINT ni pastga suring",h:"Space ni ushlab, pastki strelka",b:"sk",a:"d"},
-{k:"rain",n:"Kamalak",t:"FINT ni tepaga suring",h:"Space ni ushlab, yuqori strelka",b:"sk",a:"u"},
-{k:"knock",n:"Otib o'tish",t:"TEZ ni ushlab, FINT ni tepaga suring",h:"Shift + Space + yuqori strelka",b:"sk",b2:"sp",a:"u"},
-{k:"cut",n:"Burilish",t:"TEZ ni ushlab, FINT ni pastga suring",h:"Shift + Space + pastki strelka",b:"sk",b2:"sp",a:"d"},
-{k:"croq",n:"Kroketa",t:"TEZ ni ushlab, FINT ni chapga suring",h:"Shift + Space + chap strelka",b:"sk",b2:"sp",a:"l"},
-{k:"body",n:"Tana bilan aldash",t:"TEZ ni ushlab, FINT ni o'ngga suring",h:"Shift + Space + o'ng strelka",b:"sk",b2:"sp",a:"r"},
+{k:"step",n:"Qaychi",t:"FINT ni bir marta bosing",h:"Space ni bosing",b:"sk",f:{t:"TEZ ni bir marta qisqa bosing",b:"sp"}},
+{k:"roul",n:"Ruletka",t:"FINT ni chapga suring",h:"Space ni ushlab, chap strelka",b:"sk",a:"l",f:{t:"TEZ ni bosib, darhol chapga suring",b:"sp"}},
+{k:"elast",n:"Elastiko",t:"FINT ni o'ngga suring",h:"Space ni ushlab, o'ng strelka",b:"sk",a:"r",f:{t:"TEZ ni bosib, darhol o'ngga suring",b:"sp"}},
+{k:"drag",n:"Orqaga tortish",t:"FINT ni pastga suring",h:"Space ni ushlab, pastki strelka",b:"sk",a:"d",f:{t:"TEZ ni bosib, darhol pastga suring",b:"sp"}},
+{k:"rain",n:"Kamalak",t:"FINT ni tepaga suring",h:"Space ni ushlab, yuqori strelka",b:"sk",a:"u",f:{t:"TEZ ni bosib, darhol tepaga suring",b:"sp"}},
+{k:"knock",n:"Otib o'tish",t:"TEZ ni ushlab, FINT ni tepaga suring",h:"Shift + Space + yuqori strelka",b:"sk",b2:"sp",a:"u",f:{t:"TEZ ni ushlab yuguring, keyin tepaga suring",b:"sp"}},
+{k:"cut",n:"Burilish",t:"TEZ ni ushlab, FINT ni pastga suring",h:"Shift + Space + pastki strelka",b:"sk",b2:"sp",a:"d",f:{t:"TEZ ni ushlab yuguring, keyin pastga suring",b:"sp"}},
+{k:"croq",n:"Kroketa",t:"TEZ ni ushlab, FINT ni chapga suring",h:"Shift + Space + chap strelka",b:"sk",b2:"sp",a:"l",f:{t:"TEZ ni ushlab yuguring, keyin chapga suring",b:"sp"}},
+{k:"body",n:"Tana bilan aldash",t:"TEZ ni ushlab, FINT ni o'ngga suring",h:"Shift + Space + o'ng strelka",b:"sk",b2:"sp",a:"r",f:{t:"TEZ ni ushlab yuguring, keyin o'ngga suring",b:"sp"}},
 {k:"fake",n:"Yolg'on zarba",t:"ZARBA ni ushlab turib, PAS ni bosing",h:"K ni ushlab turib, J ni bosing",b:"pa",b2:"sh"},
 {k:"sharp",n:"Keskin tegish",t:"TEZ ni ketma-ket ikki marta bosing",h:"Shift ni ikki marta tez bosing",b:"sp"}];
 /* [darvozagacha masofa, yon] */
@@ -34,7 +34,7 @@ if(b.own===m){this.lx=m.x;this.ly=m.y}else if(b.own)this.bk=this.t+(b.own.gk?1:.
 ev_free(e){if(e.k==="shot"&&e.p===this.me)this.sn++,this.sv=0;else if(e.k==="save"||e.k==="block")this.sv=this.sv||this.t;else if(e.k==="post"){this.say("Ustun!","","#ffc21a")}if(this.bk)return;if(e.k==="dgoal"){if(this.g.sim.b.x>0){this.ok++;this.say("GOOOL!","","#5fe08a");sfx.goal()}this.bk=this.t+1.3}else if(e.k==="dout")this.bk=this.t+.7},
 /* ---------- fintlar ---------- */
 init_feint(){this.max=11;this.er=0;this.o=this.g.sim.T[1].p[5];this.one=this.g.o.one;if(this.one)this.K={...this.K,t:FEINTS.find(f=>f.k===this.one).n,n:1e9,lb:["Bajarildi","Xato"]};this.sg=0},
-fnow(){return this.one?FEINTS.find(f=>f.k===this.one):FEINTS[this.i]},
+fnow(){return V(this.one?FEINTS.find(f=>f.k===this.one):FEINTS[this.i])},
 go_feint(){const f=this.fnow(),o=this.o,v=this.sg===1;this.fo=0;this.lo=0;this.w=0;this.give(this.me,-4,0,0);this.place(o,v?6.5:f.k==="rain"?-1.4:-1.5,0,PI);o.stun=0;this.g.sim.inp.sprint=false;this.ui&&this.ui(f,v?`${f.n}: himoyachi yaqinlashganda bajaring va o'tib keting`:`${f.n}. ${TC?f.t:f.h}`,this.i)},
 tick_feint(dt){const s=this.g.sim,b=s.b,m=this.me,o=this.o,f=this.fnow();m.st=1;s.T[0].fz=0;m.lk=null;if(!this.sg){o.stun=Math.max(o.stun,.5);if(this.fo&&this.t-this.fo>1.05){this.sg=1;this.say("Endi himoyachiga qarshi","","#19d3c8");this.flash();this.go_feint();return}}
 else{const D=hy(o.x-m.x,o.y-m.y);o.hx=o.x;o.hy=o.y;if(!(o.stun>0)&&!o.act){o.tx=b.x+m.vx*.15;o.ty=b.y+m.vy*.15;o.sp=D>4?.6:.5}
