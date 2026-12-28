@@ -187,3 +187,10 @@ Qolgan: kurashda qo'l tegishi yarmidan kam, vaziyatga mos zarba turlari.
 - Amallar: `onl` Onlayn, `kmh` mahorat, `sov` sovg'alar, `ct` tarkib (`ct-k` almashtirish), `kv` xaritada raqib tanlash. Mashq "Tez o'yin" ichida.
 - Menyu ochiq turganda 3D sahna chizilmaydi (`match3d.js` `hid()`), portretlar modellar yuklangach chiziladi (`K.ready`).
 - Tuzatildi: gol takrori va videosi 0.9.47 dan beri `g.mi` yo'qligi sabab qotardi.
+
+## 0.9.51: guruh o'yini, nishonli standartlar, gol lahzasi
+- `guruhsim.js` (Guruh extends Kocha) va `guruh.js` (xona ekrani): bitta xonada 10 kishigacha, har jamoada 1–5 kishi. Maydon doim 5x5, bo'sh o'rin kompyuterniki. 3+ o'rinda har kim o'z futbolchisida qoladi (`fx()`). `SEAT=[9,8,10,3,0]`. Mezbon hisoblaydi, `net.js` da `Link/Hub/GNet`, VER 7.
+- `zarba.js` (Zarba extends Sim): jarima va penalti traektoriyasi (`plan`), kuch zonasi `ZN`, devor, darvozabon xotirasi (`guess`), seyv ehtimoli (`svs`). Zanjir: Sim -> Zarba -> Kocha -> Guruh.
+- `mojal.js`: nishon halqasi, kuch rangi, traektoriya nuqtalari. DIQQAT: `nishon.js` boshqa fayl (gol nishonlash raqslari), adashtirmang.
+- Gol lahzasi: batafsil model endi gol paytida yasalmaydi (telefon qotardi), `camGol` to'rga yaqinlashadi, `slo` vaqtni sekinlashtiradi, yozuv 0.28 s keyin va pastda (`#mc.gg .bn`). Gol rasmi (`GL.snap`) faqat kadr almashganda olinadi.
+- Balans: to'g'ri kuchdagi zarba bonusi (`shot.hq`) katak maydonda .45/.62, bundan oshirilsa karyera oxiri osonlashib ketadi (kuch.mjs: 98/61/54 %).

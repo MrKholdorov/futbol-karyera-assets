@@ -1,6 +1,6 @@
 /* Ko'cha futboli 5x5: sim.js dvigateli ustida. Atrofi devor: aut, burchak va ofsayd yo'q.
    Jamoada 11 o'rin saqlanadi (indekslar o'zgarmasin), lekin faqat 5 tasi maydonda: 0 darvozabon, 3 himoya, 8 va 10 qanot, 9 hujum. */
-import{Sim,pitch,ballStep,rollV}from"./sim.js";
+import{pitch,ballStep,rollV}from"./sim.js";import{Zarba}from"./zarba.js";
 export const SLOT=[0,3,8,10,9],LK=21,WK=12.5,GK_=1.75,HK=2.15,FENCE=4.2;
 const KP={L:LK,W:WK,GW:GK_,GH:HK,BX:6,BY:5,B1:5,B2:5,B3:5.6,B4:4.6,B5:5.8,B6:5,VK:.88,GS:.48,HS:.84,RS:.8,CT:8,DG:9,HC:6,ND:1.05,LP:6,KX:[0,0,0],KD:[9,6.5,8],RT:.15,VS:.84};
 export const field=on=>pitch(on?KP:null);
@@ -10,12 +10,11 @@ const AT={3:[-7.5,0],8:[1.5,-.72],10:[1.5,.72],9:[7.5,0]},DF={3:[-8.5,0],8:[-3.5
 /* odam kam qolganda o'rinlar: orqadan oldinga */
 const AN={3:[[-6.5,0],[2.5,-.6],[2.5,.6]],2:[[-5,.2],[4.5,-.25]],1:[[-1,0]]},DN={3:[[-8.5,0],[-4,-.42],[-4,.42]],2:[[-8.5,0],[-3.5,0]],1:[[-7,0]]};
 export const FIRE=11;
-export class Kocha extends Sim{
+export class Kocha extends Zarba{
 constructor(o){super({...o,cage:true});this.nq=true;this.hf=2;this.goalTo=o.goalTo||5;/* qoidabuzarliklar hisobi va jarima, chetga chiqqanlar {i, qaytish vaqti}, "gol yeding, chiqding" */this.nf=[0,0];this.fm=this.half>240?4:3;this.sb=[[],[]];this.sbT=Math.min(120,this.half*.4);this.ko=!!o.ko;this.kx=[[],[]];if(this.ko)this.goalTo=4;/* liga o'yini durang tugashi mumkin */this.dr=!!o.draw;/* zaxira: chiqqan o'yinchi dam olib, qaytib kira oladi. bk - zaxiradagilar, sq - navbat {i,k} */if(o.bk&&!this.ko){this.bk=o.bk.map(L=>L.map(src=>({src,fat:0,yel:0,goals:0,ast:0})));this.sq=[[],[]];this.sqt=[0,0];this.T.forEach((T,t)=>T.p.forEach((p,i)=>{p.src=o.teams[t][i]}))}this.fl=[0,0];this.fr_=[0,0];this.gold=false;this.combo=[0,0];this.st=[0,1].map(()=>({trick:0,panna:0,wall:0,fire:0,x2:0}))}
 get min(){return Math.max(1,this.ht/60)}
 late(T){const g=T.score-this.T[1-T.t].score,l=this.half-this.ht;return l>35?0:g<0?1:g>0?-1:0}
 oline(){return LK}
-fkd(){return false}
 burn(t){return(this.fr_?this.fr_[t]:0)>this.t}
 /* olovda zarba og'irroq: darvozabon yetib bo'lmaydi */
 kd(k){if(this.drill)return this.b.shot&&this.b.shot.set?.86:.5;return(this.burn(1-k.t)?.86:1)*(this.gold?.92:1)*(this.human<0?1:this.hu(k.t)?1.04:lerp(.94,1.5,this.diff))}
@@ -31,6 +30,7 @@ off_(){for(const p of this.all)if(!SLOT.includes(p.i)||this.kx&&(this.kx[p.t].in
 fixC(){for(const T of this.T){const L=T.p.filter(p=>!p.off&&!p.gk),co=this.co&&!T.t;if(T.p[T.ctl].off){const q=L.find(p=>!co||p.i!==T.c2);if(q)T.ctl=q.i;else if(co)T.ctl=0}if(co&&T.p[T.c2].off){const q=L.find(p=>p.i!==T.ctl);T.c2=q?q.i:0}}}
 /* to'xtagan to'p: kim tepadi yoki kim yaqin turadi. Ikki do'st navbat bilan */
 put(T,p){if(!this.co||T.t){T.ctl=p.i;return}if(this.hm(p))return;const g=u=>{const q=this.cp(u);return q.gk||q.off},u=g(2)&&!g(0)?2:g(0)&&!g(2)?0:(this.alt=2-this.alt);if(u===2)T.c2=p.i;else T.ctl=p.i}
+hk(){return null}
 /* maydondagi o'yinchilar, orqadan oldinga */
 men(T){return[3,8,10,9].map(i=>T.p[i]).filter(p=>!p.off)}
 /* jarima vaqti tugadi yoki jamoasi gol o'tkazdi: o'yinchi chetdan qaytadi */
@@ -46,13 +46,13 @@ moveAll(dt,dead){if(this.bk&&this.phase==="play")for(const t of[0,1])for(const z
 setPiece(type,team,x,y){if(this.bk)for(const t of[0,1])for(const z of this.sq[t].slice())this.T[t].p[z.i].off?this.sq[t]=[]:this.swap5(t,z);this.off_();const T=this.T[team],O=this.T[1-team],b=this.b,d=T.dir;this.endCele();b.own=null;b.vx=b.vy=b.vh=b.h=b.spin=b.lift=0;b.shot=b.tgt=null;b.held=false;b.net=0;this.offs=this.ofl=this.vr=null;this.asst=null;this.qk=null;for(const u of this.U)u.buf=null;
 let ten=0;if(type==="kick"&&x*d>LK-6&&Math.abs(y)<5)type="pen";else if(type==="kick"&&this.tenN===team){type="pen";ten=1}this.tenN=-1;if(type==="pen"){x=d*(LK-(ten?10:7));y=0}else if(type==="kickoff")x=y=0;else{type="kick";x=cl(x,-LK+1.6,LK-3);y=cl(y,-WK+1.4,WK-1.4)}b.x=x;b.y=y;
 for(const q of this.all){q.act=null;q.k=null;q.stun=q.cool=0;q.vx=q.vy=0;q.run=0;q.mk=q.jb=q.wk=q.dc=null;q.stay=0;q.dT=0;q.wl=q.wj=0;q.lag=0}
-this.shape(T,true,true);this.shape(O,true,false);const av=T.p.filter(p=>!p.off&&!p.gk);let tk=type==="kickoff"&&!T.p[9].off?T.p[9]:type==="kickoff"?av[av.length-1]:type==="pen"?av.reduce((a,p)=>p.sho+(p.me?.1:0)>a.sho+(a.me?.1:0)?p:a):av.reduce((a,p)=>hy(p.hx-x,p.hy-y)<hy(a.hx-x,a.hy-y)?p:a);
+this.shape(T,true,true);this.shape(O,true,false);const av=T.p.filter(p=>!p.off&&!p.gk);let tk=type==="kickoff"&&!T.p[9].off?T.p[9]:type==="kickoff"?av[av.length-1]:this.hk(T,av,type,x,y)||(type==="pen"?av.reduce((a,p)=>p.sho+(p.me?.1:0)>a.sho+(a.me?.1:0)?p:a):av.reduce((a,p)=>hy(p.hx-x,p.hy-y)<hy(a.hx-x,a.hy-y)?p:a));
 for(const S of this.T)for(const p of S.p){if(p.off)continue;let px=p.hx,py=p.hy;if(type==="kickoff"&&!p.gk){const q=(S===T?{3:[-9,0],8:[-2.2,-.52],10:[-2.2,.52],9:[0,0]}:{3:[-10,0],8:[-5.2,-.45],10:[-5.2,.45],9:[-4.2,0]})[p.i];px=S.dir*q[0];py=q[1]*WK*S.dir}
 if(p.gk&&(type==="kickoff"||S===T)){px=-S.dir*(LK-1.1);py=0}
-if(type==="pen"&&p!==tk){if(p.gk&&S===O){px=d*(LK-.25);py=0}else if(!p.gk){px=d*(LK-(ten?14:11.5)-(p.i%2));py=(S===T?1:-1)*(ten?3.4+(p.i%3)*1.8:1.5+(p.i%3)*2.2)}}
-if(type==="kick"&&S===O&&!p.gk){const D=hy(px-x,py-y);if(D<3.6){const a=Math.atan2(-y*.5,-d*-LK-x);px=x+Math.cos(a)*3.8;py=y+Math.sin(a)*3.8+(p.i-8)*.8}}
+if(type==="pen"&&p!==tk){if(p.gk&&S===O){px=d*(LK-.25);py=0}else if(!p.gk){px=d*(LK-(ten?13:10)-(p.i%2)*.8);py=(S===T?1:-1)*(5.6+(p.i%3)*1.7)}}
+if(type==="kick"&&S===O&&!p.gk&&!S.wl){const D=hy(px-x,py-y);if(D<3.6){const a=Math.atan2(-y*.5,-d*-LK-x);px=x+Math.cos(a)*3.8;py=y+Math.sin(a)*3.8+(p.i-8)*.8}}
 p.x=p.hx=cl(px,-LK+.5,LK-.5);p.y=p.hy=cl(py,-WK+.7,WK-.7);p.f=Math.atan2(y-p.y,x-p.x);p.stay=1}
-const face=type==="kickoff"?Math.atan2(-6*d,-2*d):Math.atan2(-y,d*LK-x);tk.f=face;tk.x=x-Math.cos(face)*.55;tk.y=y-Math.sin(face)*.55;b.own=tk;b.last=tk;this.phase="set";this.set={type,team,tk,t:0,wait:type==="kickoff"?.55:.7,x,y,q:false,ten};this.put(T,tk);this.put(O,type==="pen"?O.p[0]:this.near(O,x,y)[0]||this.men(O)[0]||O.p[9]);this.emit("cut",{type,team,p:tk,q:false,ten})}
+const face=type==="kickoff"?Math.atan2(-6*d,-2*d):Math.atan2(-y,d*LK-x);tk.f=face;tk.x=x-Math.cos(face)*.55;tk.y=y-Math.sin(face)*.55;b.own=tk;b.last=tk;this.phase="set";this.set={type,team,tk,t:0,wait:type==="kickoff"?.55:.7,x,y,q:false,ten};this.prep(T,O,tk);this.put(T,tk);this.put(O,type==="pen"?O.p[0]:this.near(O,x,y)[0]||this.men(O)[0]||O.p[9]);this.emit("cut",{type,team,p:tk,q:false,ten})}
 plan(){return false}
 shape(T,force,has){const b=this.b,d=T.dir,own=b.own?b.own.t:b.last?b.last.t:0,at=has!==undefined?has:own===T.t,bx=b.x*d,lt=this.late(T),S=this.sty(T);T.line=LK;const M=this.men(T),n=M.length;
 for(const p of T.p){if(p.off)continue;if(p.gk){const D=hy(b.x+d*LK,b.y),o=cl(D*.12,.55,at?3.2:[2.3,1.2,1.8][p.kp||0]),a=Math.atan2(b.y,b.x+d*LK);p.hx=-d*LK+Math.cos(a)*o*d*(d>0?1:-1)*(1);p.hx=-d*LK+Math.cos(a)*o;p.hy=cl(Math.sin(a)*o,-1.35,1.35);continue}
@@ -70,7 +70,7 @@ box(at){if(this.phase!=="play"||this.drill)return;const b=this.b,O=this.T[1-at],
 xg(x,y,d){const D=hy(d*LK-x,y),a=Math.abs(Math.atan2(GK_-y,d*LK-x)-Math.atan2(-GK_-y,d*LK-x)),an=Math.min(a,PI*2-a);return cl(an*1.25*Math.exp(-D/13))}
 /* ---------- sun'iy aql ---------- */
 brain(p){const T=this.T[p.t],O=this.T[1-p.t],d=T.dir,b=this.b,sk=this.hu(p.t)?.6:lerp(.3,1.25,this.diff),[on,pr]=this.near(O,p.x,p.y,null,true),set=this.phase==="set"?this.set.type:null,mates=T.p.filter(m=>m!==p&&!m.off);if(!mates.length&&p.gk)return;
-if(set==="pen")return this.doShot(p,.5+this.rnd()*.25,(this.rnd()<.5?-1:1)*(.55+this.rnd()*.4));
+if(set&&this.set.aim&&this.aimd(this.set)){if(this.set.ru)return;const D=hy(d*LK-p.x,p.y);if(set==="pen"||this.rnd()<cl(1.32-D*.045,.4,.92))return this.aimAI(p);return this.run(p,.24,this.set.a0,()=>{this.set.pas=1;this.brain(p)})}
 if(set==="kickoff"&&mates.length>1){const L=mates.filter(q=>!q.gk).sort((a,c)=>this.near(O,c.x,c.y)[1]-this.near(O,a.x,a.y)[1]),m=L[this.rnd()<.6?0:1]||L[0];return this.doPass(p,m)}
 const D=hy(d*LK-p.x,p.y),face=Math.cos(wrap(Math.atan2(-p.y,d*LK-p.x)-p.f)),block=this.lane(b.x,b.y,d*LK,p.y*.1,1-p.t,1),xg=this.xg(p.x,p.y,d)*(1-.6*block),nz=Math.max(0,1.05-sk)*.4+(this.vs(p)?.1:0);
 if(!p.gk&&(face>-.1||set)){const th=lerp(.27,.17,sk)+(pr>2.2&&D>7?.05:0)+this.rnd()*.07+(set?.05:0);if(xg>th||D<13&&block<.35&&this.rnd()<.05+.06*sk)return this.doShot(p,cl(.36+D*.018+this.gs()*.09,.25,.9),null)}
@@ -87,7 +87,7 @@ doWall(p,dx,dy){const b=this.b;if(p.act||b.held||this.phase!=="play")return fals
 /* to'p devordan qaytib, yuguruvchi yo'lini kesib o'tadi */const k=.74,V=5.9+1.6*p.pace,ang=v=>{let t=0,x=b.x,y=b.y;const u={x,y,h:0,vx:g*v[0],vy:s*v[1],vh:0,spin:0};while(t<2.2){ballStep(u,.025);t+=.025;if(u.y*s>Y){u.y=s*Y;u.vy*=-k;u.vx*=.93}if((u.y-p.y)*s<.25&&u.vy*s<0)return{t,x:u.x}}return{t:9,x:u.x}};let B=null,e=9;for(const vy of[7,9,11.5,14])for(const vx of[3,4.5,6,7.5,9]){const q=ang([vx,vy]);if(q.t>2)continue;const need=Math.abs(q.x-p.x)/V,z=Math.abs(q.t-need-.12)+(q.t<.55?.5:0)+Math.abs(Math.abs(q.x-p.x)-5)*.06;if(Math.abs(q.x)>LK-1.5)continue;if(z<e){e=z;B=[vx,vy,q.x]}}if(!B)return false;
 p.pa=Math.atan2(s*B[1],g*B[0]);p.sk="outs";p.f0=p.f;return this.kick(p,"pass",.08,z=>{z.vx=g*B[0];z.vy=s*B[1];z.tgt=p;this.dw={p,t:this.t};p.bst=1.1;p.cool=.2})}
 /* ---------- foydalanuvchi ---------- */
-act(k,pw=0,buffered,mod,tm=this.human){const T=this.T[tm===2?0:tm],p=this.cp(tm),b=this.b;if(!p||this.phase==="dead"||this.over)return;
+act(k,pw=0,buffered,mod,tm=this.human){const T=this.tu(tm),p=this.cp(tm),b=this.b;if(!p||this.phase==="dead"||this.over)return;if(this.aimAct(k,pw,mod,tm))return;
 if(b.own===p&&this.phase==="play"&&!b.held&&!p.act){if(k==="pass"&&mod==="wall"){const[x,y]=this.stickDir(p);if(this.doWall(p,x,y))return;mod=undefined}
 if(k==="long"){const[x,y]=this.stickDir(p),R=8+14*pw,m=this.longPlan(p,x,y,R);if(mod==="drv")return super.act("pass",Math.max(.5,pw),buffered,undefined,tm);const X=cl(p.x+x*R,-LK+2.5,LK-2.5),Y=cl(p.y+y*R,-WK+2,WK-2);return this.doLong(p,X,Y,m,{hi:mod==="hi"})}
 if(k==="skill"&&mod==="wall"){const[x,y]=this.stickDir(p);return this.doWall(p,x,y)}}
@@ -106,7 +106,7 @@ nextPen(){}
 edge(p){const b=this.b,X=LK-.13,Y=WK-.13,m=Math.abs(b.y)<GK_;if(Math.abs(b.y)>Y){b.y=Math.sign(b.y)*Y;b.vy*=-.35}if(Math.abs(b.x)>X&&!m){b.x=Math.sign(b.x)*X;b.vx*=-.35}return false}
 bounds(){const b=this.b,s=Math.sign(b.x);if(b.own)return;if(Math.abs(b.x)>=LK&&Math.abs(b.y)<GK_+.05&&b.h<HK+.05){const T=this.T[0].dir===s?this.T[0]:this.T[1];b.net=s;this.goal(T)}}
 box_(){for(const p of this.all){if(p.off)continue;const m=.36;if(Math.abs(p.y)>WK-m){p.y=Math.sign(p.y)*(WK-m);if(p.vy*p.y>0)p.vy*=-.05}if(Math.abs(p.x)>LK-m){p.x=Math.sign(p.x)*(LK-m);if(p.vx*p.x>0)p.vx*=-.05}}const b=this.b;if(b.own){this.edge(b.own);if(Math.abs(b.x)>=LK&&Math.abs(b.y)<GK_&&!b.held&&this.phase==="play"){const o=b.own;b.own=null;b.last=o;b.px=b.x;b.net=Math.sign(b.x);this.goal(this.T[0].dir===b.net?this.T[0]:this.T[1])}}}
-step(dt){if(this.phase==="play")for(const t of[0,1])for(const q of this.sb[t])if(this.ht>=q.t){this.ret(t,q.i);break}/* yolg'iz qolgan o'yinchi to'pni o'zi yurgizib boshlaydi */if(this.phase==="set"&&this.set.type!=="pen"&&!this.drill&&this.set.t>this.set.wait-.06&&!this.set.tk.k&&!this.set.tk.gk&&this.men(this.T[this.set.team]).length<2){this.phase="play";this.set.kt=this.t;this.b.own=this.set.tk}for(const p of this.all)p.vb=(this.burn(p.t)?1.07:1)*(this.bk&&!p.me&&!p.gk?1-.14*p.fat:1);if(this.bk&&this.phase==="play"){for(const L of this.bk)for(const q of L)q.fat=Math.max(0,q.fat-dt/this.half*.9);if(this.tick%60===0)for(const t of[0,1])if(!this.hu(t)&&!this.sq[t].length&&this.t-this.sqt[t]>15&&this.half-this.ht>12){const p=this.tired(t),k=p?this.fresh(t):-1;if(k>=0)this.ask5(t,p.i,k)}}for(const t of[0,1])if(this.fr_[t]&&this.fr_[t]<=this.t){this.fr_[t]=0;super.emit("sovi",{t})}
+step(dt){if(this.phase==="play")for(const t of[0,1])for(const q of this.sb[t])if(this.ht>=q.t){this.ret(t,q.i);break}/* yolg'iz qolgan o'yinchi to'pni o'zi yurgizib boshlaydi */if(this.phase==="set"&&this.set.type!=="pen"&&!this.drill&&this.set.t>this.set.wait-.06&&!this.set.tk.k&&!this.set.ru&&!this.set.tk.gk&&this.men(this.T[this.set.team]).length<2){this.phase="play";this.set.kt=this.t;this.b.own=this.set.tk}for(const p of this.all)p.vb=(this.burn(p.t)?1.07:1)*(this.bk&&!p.me&&!p.gk?1-.14*p.fat:1);if(this.bk&&this.phase==="play"){for(const L of this.bk)for(const q of L)q.fat=Math.max(0,q.fat-dt/this.half*.9);if(this.tick%60===0)for(const t of[0,1])if(!this.hu(t)&&!this.sq[t].length&&this.t-this.sqt[t]>15&&this.half-this.ht>12){const p=this.tired(t),k=p?this.fresh(t):-1;if(k>=0)this.ask5(t,p.i,k)}}for(const t of[0,1])if(this.fr_[t]&&this.fr_[t]<=this.t){this.fr_[t]=0;super.emit("sovi",{t})}
 if(this.phase==="dead"&&!this.hold&&this.next&&this.next[0]==="end"&&this.dead-dt<=0&&!this.fin){this.fin=1;this.dead=.3;super.emit("full",{});return}
 super.step(dt);this.box_();if(this._rp&&this.phase==="play"&&!this.b.own){this._rp=0;this.predict()}
 if(this.phase==="play"&&!this.drill&&this.ht>=this.half&&!this.gold){if(this.T[0].score===this.T[1].score&&!this.dr){this.gold=true;super.emit("oltin",{})}else if(!this.b.shot&&(this.ht>this.half+4||Math.abs(this.b.x)<LK-7)){this.fin=1;this.die("end",0,0,0,.9,"full",{})}}}

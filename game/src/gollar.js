@@ -12,11 +12,11 @@ async function save(m,f,img){const d=await enc({m,f}),at=Date.now();await put({i
 /* ---- o'yin ichida yozib olish ---- */
 const lookS=l=>simple({...l,name:"",number:l.number});
 export function cap(g,fr){const e=g.goal;if(!g.gcap){if(e._cap||g.pt<.75)return;e._cap=1;const base=(g.rec||g.buf).slice();let gi=base.length-1;if(g.gi!=null)gi=Math.min(g.gi,gi);else gi=Math.max(0,gi-21);const from=Math.max(0,gi-BEFORE);g.gcap={f:base.slice(from),gi:gi-from,n:gi-from+AFTER,t:g.pt}}const c=g.gcap;while(c.f.length<c.n&&g.pt-c.t>=1/30){c.t+=1/30;c.f.push(fr())}}
-export const shot=g=>{const c=g.gcap;if(c&&!c.sh&&g.pt<9){c.sh=1;g.shq=1}};
-export function snap(g){g.shq=0;const c=g.gcap;if(!c)return;try{const a=g.S.renderer.domElement,k=document.createElement("canvas");k.width=288;k.height=162;const r=Math.min(a.width/288,a.height/162),w=288*r,h=162*r;k.getContext("2d").drawImage(a,(a.width-w)/2,(a.height-h)/2,w,h,0,0,288,162);c.img=k.toDataURL("image/jpeg",.72)}catch{}}
+/* rasm kadr almashayotgan paytda olinadi: ekranni o'qish o'yinni qotirsa ham bilinmaydi */
+export function snap(g){g.shq=0;const c=g.shc;g.shc=null;if(!c)return;try{const a=g.S.renderer.domElement,k=document.createElement("canvas");k.width=288;k.height=162;const r=Math.min(a.width/288,a.height/162),w=288*r,h=162*r;/* ekran nusxasi fonda olinadi: toDataURL o'yinni qotirib qo'yardi */const X=(a.width-w)/2,Y=(a.height-h)/2,fin=i=>{k.getContext("2d").drawImage(i,0,0,288,162);i.close&&i.close();k.toBlob(b=>{if(!b)return;const r=new FileReader;r.onload=()=>{c.img=r.result;c.im_&&c.im_()};r.readAsDataURL(b)},"image/jpeg",.72)};if(window.createImageBitmap)c.imp=createImageBitmap(a,X,Y,w,h,{resizeWidth:288,resizeHeight:162}).then(fin).catch(()=>{})}catch{}}
 export function end(g){const c=g.gcap;if(!c)return;g.gcap=null;if(c.f.length<(g.st?30:40)||!window.CompressionStream||!window.indexedDB)return;const e=g.goal,s=g.sim,o=g.o,p=e.p,nm=x=>x.me?o.name:x.n;
 const m={n:nm(p),me:!!p.me,by:s.all.indexOf(p),as:e.as?nm(e.as):"",min:e.min|0,a:s.T[0].score,b:s.T[1].score,A:o.myName,B:o.oppName,home:o.home!==false,ct:g.st?(window.__F().court||{}).id:"",dx:g.goal.dx||s.T[0].dir,gi:c.gi,th:g.S.themeId,sd:(window.__F().ar||{}).k,ball:(b=>b&&{c1:b.c1,c2:b.c2})(S.itemOf("ball")),kits:g.kits.map(simple),dist:g.sh_?Math.round(Math.hypot(Math.abs(g.sh_.x)-L,g.sh_.y)):0,pl:s.all.map(q=>{const r={n:nm(q),u:q.num},a=g.ac.find(z=>z._i===q.id);if(q.off)r.o=1;if(q.me||g.st&&!q.off||g.net&&q.id===20)r.l=lookS(a&&a._lk||{});return r})};
-const run=()=>save(m,c.f,c.img).catch(()=>{});if(g.vg)g.gpend=run;else run()}
+const run=()=>{const go=()=>save(m,c.f,c.img).catch(()=>{});{g.shc=c;g.shq=1;let d=0;const f=()=>{d||(d=1,go())};c.im_=f;setTimeout(f,1500)}};if(g.vg)g.gpend=run;else run()}
 export function verdict(g,ok){const r=g.gpend;g.gpend=null;if(ok&&r)r()}
 /* ---- tomosha oynasi ---- */
 const css=document.createElement("style");css.textContent=`
