@@ -129,7 +129,9 @@ window.__khome=home;window.__kocha=()=>load();window.__kst=total;
 /* mashqlar uchun: ism, ko'rinish va forma */
 window.__kp=()=>{load();return{name:Z.name||"Siz",look:{...(Z.look||lookH("Jasur")),number:Z.num||10},kit:kitC(),opp:rival(kt("#e4572e","#ffffff","#20242e")),court:Z.last||"hovli",on:!!Z.name,crew:[0,3,8,10].map(s=>crewOf(s).n),open:COURTS.filter((_,i)=>openQ(i)).map(c=>c.id)}};
 /* do'st bilan o'ynash uchun avval ism kerak */
-export const named=f=>{load();if(Z.name)return f();then=f;create()};DO.init({named,lookH,KITS:KITS.map(k=>k[0]),pic,head,POS});
+export const named=f=>{load();if(Z.name)return f();then=f;create()};DO.init({named,lookH,KITS:KITS.map(k=>k[0]),pic,head,POS,
+/* do'st bilan bir jamoada: maydonning k-raqibi. Ismlar ikkala telefonda bir xil chiqadi */
+foe:(id,k)=>{const c=Math.max(0,COURTS.findIndex(x=>x.id===id)),o=OP[COURTS[c].id][k],b=BOSS[COURTS[c].id];return{n:o[0],kit:rival(o[1]),o:66+k*2+c*.5,d:cl(.34+k*.12+c*.03,.2,.92),xi:[0,3,8,9,10].map(s=>k===3&&b.s===s?b.n:onm(c,k,s))}}});
 /* mavsum sovg'alari, ko'rinish va kunlik chaqiriq */
 MV.init({named,head,pic,sp:n=>{load();Z.sp+=n;save()},look:()=>{load();return Z.look||lookH("Jasur")},kit:kitC,skit:()=>Z.skit,im:()=>im(Z.last),star:id=>window.__kstar?window.__kstar(id):0,kits:()=>KITS.map(([k,n],i)=>({i,kit:k,need:n,own:total()>=n,sel:!Z.skit&&i===Z.kit})),wearKit:v=>{load();if(typeof v==="number"){if(total()<KITS[v][1])return;Z.kit=v;Z.skit=""}else Z.skit=v;save()},wear:o=>{load();Z.look={...Z.look,...o};save()}});
 CH.init({named,head,me:()=>Z.name,opp:(c,k)=>OP[COURTS[c].id][k][0],play:m=>{const o=OP[COURTS[m.c].id][m.k],j=m.j;play({c:m.c,k:m.k,r:9,n:o[0],kit:rival(o[1]),o:69,d:.5,fx:1,seed:m.seed,sec:window.__chsec||120,sc:j.sc,ko:!!j.ko,draw:!!j.draw,hint:`${j.t}. ${j.h}`,done:m.done,fail:m.fail})}});

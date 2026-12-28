@@ -163,3 +163,9 @@ Qolgan: kurashda qo'l tegishi yarmidan kam, vaziyatga mos zarba turlari.
 - Harakat: `sim.js` `fbl()` to'pga qarab yurish chegarasi (yonga 5, orqaga 3 m/s). To'p qo'lidagi darvozabon yurgan tomoniga qaraydi (avval orqasi bilan yurardi), to'xtasa maydonga yuzlanadi; xavf bo'lsa to'pdan ko'z uzmaydi.
 - `gavda.js` `rost()`: gavda engashishi, yonga og'ishi va bosh qarashi yumshoq cheklanadi (feet() dan oldin chaqiriladi).
 - 11x11 qoldiqlari olib tashlandi: 28 modul, klub emblemalari, `snd/n8` (klub futbolchilari ovozi), `comm8` o'rniga `comm9.bin` (jamoa nomlarisiz), promo `*2_*`. Git tarixida 0.9.45 da bor.
+
+## 0.9.47 Do'st bilan bir jamoada
+- `Sim({co:true})`: ikkinchi odam `U[2]`, uning o'yinchisi `T[0].c2`. `hm(p)` odam boshqaryaptimi, `usr(p)`/`pad(p)` kimniki, `cp(u)` foydalanuvchining o'yinchisi. Oddiy va 1x1 rejimda natija eski sim bilan bir xil qolishi kerak.
+- `Net(room,host,co)`: `co` da maydon 180° burilmaydi, mehmonda `ctl` va `c2` almashadi. Tarmoq `VER` 6.
+- Mezbon 9-o'rinda, mehmon 8-da (`g.mi` o'z futbolchisi). Do'st ustida ismi va sariq halqa (`mateTag`).
+- Raqiblar `kocha.js` `foe(maydon,k)`: yutilsa keyingisi. Mehmon chiqib ketsa mezbon kompyuter sherik bilan davom etadi (`net.solo`).
