@@ -129,3 +129,11 @@ Qolgan: kurashda qo'l tegishi yarmidan kam, vaziyatga mos zarba turlari.
 - Mehmon kirish kadri tugagach `Net.ready()` yuboradi, mezbon shungacha kutadi (30 s). Kuchlar teng: hamma 70, `AT`. Tanga kuniga birinchi 5 o'yinga (`fk-dost`).
 - `Kocha.goal` ikki hisoblangan golda hodisaning o'ziga `x2` yozadi.
 - Sinov: `window.__nethalf` o'yin soniyasini qisqartiradi.
+
+## 0.9.42: Shahar ligasi, Ko'cha kubogi, Do'stlar turniri
+- `turnir.js` mantiq (localStorage `fk-tur`): 3 liga x 8 jamoa, 7 tur, 2 tasi chiqadi, 2 tasi tushadi; kubok 16 jamoa. Jamoa raqami `maydon*4+k`, o'zimizniki -1. `turnirui.js` ekranlar, `awards(o)` sovrindorlar ekrani.
+- `kocha.js` `play(m)`: `ct` maydon, `draw` durang mumkin, `cup` marosim, `done`, `fail`. Musobaqadan chiqish 0:3 texnik mag'lubiyat (`window.__quitl` pauza tugmasi matni).
+- `dturnir.js`: 4-8 kishilik onlayn turnir. Holat serverda: `fk.cups`, `fk.cup_members`, `fk.cup_games`, funksiyalar `fk_cup_*` (faqat ular orqali, RLS yopiq). Telefon kaliti `fk-dt`, havola `/?t=KOD` (6 belgi). O'yin `dost.js` `match(o)` orqali, xona kodini server beradi.
+- Natija: mag'lub yozsa darhol qabul; g'olib yozsa tasdiq yoki 2 daqiqa kutiladi; ikkalasi "yutdim" desa qayta o'yin; chiqib ketgan 0:3.
+- `net.js`: `full` hodisasida mehmon yakuniy hisobni mezbondan oladi.
+- `kochamaydon.js`: kamera tomondagi uylar, panjara, odamlar va shaffof devor alohida guruh, TV kadrida yashirin.

@@ -91,7 +91,7 @@ ${touch?`<div class="rw"><span>Kadr tezligi</span>${seg("fps",[["auto","Avto"],[
 ${inM?"":`<div class="rw"><span>Telefon sinovi<em>Mos sifatni 45 soniyada topadi</em></span><div class="sg"><button data-bn>Ochish</button></div></div>`}
 <div class="rw"><span>Tugmalar soni</span>${seg("btn",[[4,"4 ta"],[6,"6 ta"]])}</div>
 <div class="rw"><span>Tugmalar joyi va o'lchami</span><div class="sg"><button data-l>Moslash</button></div></div>
-<div class="ft">${inM&&(window.__netg||window.__mt&&window.__mt()&&window.__mt().st)?"<button data-q>O'yindan chiqish</button>":""}<button data-g>Boshqaruv qo'llanmasi</button><button class="p" data-x>${inM?"Davom etish":"Tayyor"}</button></div>
+<div class="ft">${inM&&(window.__netg||window.__mt&&window.__mt()&&window.__mt().st)?`<button data-q>${window.__quitl||"O'yindan chiqish"}</button>`:""}<button data-g>Boshqaruv qo'llanmasi</button><button class="p" data-x>${inM?"Davom etish":"Tayyor"}</button></div>
 ${inM?"":`<small>${touch?"Avto rejim telefoningizga mos grafikani o'zi tanlaydi. Full HD va 60 kadr chiroyliroq, lekin ko'proq qizdiradi. ":""}Sharhlovchi ovozi: Ovoz TTS v1, OvozAI (Apache 2.0). Harakatlar: mocap.cs.cmu.edu. The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.</small>`}</div>`}
 const aud=on=>(window.__fkAudio||[]).forEach(c=>{try{on?c.resume():c.suspend()}catch{}});
 function open(){if(!pz.hidden)return;inM=!!hud&&!hud.hidden;if(inM){window.__netg&&window.__netg.pause(1);window.__pause&&window.__pause();aud(!1)}draw();pz.hidden=!1;pz.querySelector("[data-x]").focus({preventScroll:!0})}

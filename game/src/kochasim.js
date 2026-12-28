@@ -9,7 +9,7 @@ const cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,hy=Math.hypot,PI=Math.PI,wrap=a=>Math.atan2(
 const AT={3:[-7.5,0],8:[1.5,-.72],10:[1.5,.72],9:[7.5,0]},DF={3:[-8.5,0],8:[-3.5,-.42],10:[-3.5,.42],9:[2,0]};
 export const FIRE=11;
 export class Kocha extends Sim{
-constructor(o){super({...o,cage:true});this.nq=true;this.hf=2;this.goalTo=o.goalTo||5;this.fl=[0,0];this.fr_=[0,0];this.gold=false;this.combo=[0,0];this.st=[0,1].map(()=>({trick:0,panna:0,wall:0,fire:0,x2:0}))}
+constructor(o){super({...o,cage:true});this.nq=true;this.hf=2;this.goalTo=o.goalTo||5;/* liga o'yini durang tugashi mumkin */this.dr=!!o.draw;this.fl=[0,0];this.fr_=[0,0];this.gold=false;this.combo=[0,0];this.st=[0,1].map(()=>({trick:0,panna:0,wall:0,fire:0,x2:0}))}
 get min(){return Math.max(1,this.ht/60)}
 late(T){const g=T.score-this.T[1-T.t].score,l=this.half-this.ht;return l>35?0:g<0?1:g>0?-1:0}
 oline(){return LK}
@@ -91,5 +91,5 @@ box_(){for(const p of this.all){if(p.off)continue;const m=.36;if(Math.abs(p.y)>W
 step(dt){for(const p of this.all)p.vb=this.burn(p.t)?1.07:1;for(const t of[0,1])if(this.fr_[t]&&this.fr_[t]<=this.t){this.fr_[t]=0;super.emit("sovi",{t})}
 if(this.phase==="dead"&&!this.hold&&this.next&&this.next[0]==="end"&&this.dead-dt<=0&&!this.fin){this.fin=1;this.dead=.3;super.emit("full",{});return}
 super.step(dt);this.box_();if(this._rp&&this.phase==="play"&&!this.b.own){this._rp=0;this.predict()}
-if(this.phase==="play"&&!this.drill&&this.ht>=this.half&&!this.gold){if(this.T[0].score===this.T[1].score){this.gold=true;super.emit("oltin",{})}else if(!this.b.shot&&(this.ht>this.half+4||Math.abs(this.b.x)<LK-7)){this.fin=1;this.die("end",0,0,0,.9,"full",{})}}}
+if(this.phase==="play"&&!this.drill&&this.ht>=this.half&&!this.gold){if(this.T[0].score===this.T[1].score&&!this.dr){this.gold=true;super.emit("oltin",{})}else if(!this.b.shot&&(this.ht>this.half+4||Math.abs(this.b.x)<LK-7)){this.fin=1;this.die("end",0,0,0,.9,"full",{})}}}
 }
