@@ -169,3 +169,9 @@ Qolgan: kurashda qo'l tegishi yarmidan kam, vaziyatga mos zarba turlari.
 - `Net(room,host,co)`: `co` da maydon 180° burilmaydi, mehmonda `ctl` va `c2` almashadi. Tarmoq `VER` 6.
 - Mezbon 9-o'rinda, mehmon 8-da (`g.mi` o'z futbolchisi). Do'st ustida ismi va sariq halqa (`mateTag`).
 - Raqiblar `kocha.js` `foe(maydon,k)`: yutilsa keyingisi. Mehmon chiqib ketsa mezbon kompyuter sherik bilan davom etadi (`net.solo`).
+
+## 0.9.48
+- Reyting o'yini (`src/reyting.js`): notanish raqib bilan onlayn 1x1. Navbat `fk_q` (har 2 s), chiqish `fk_q_out`; o'yin `DO.match` (dost.js, turnir yo'li) orqali; `fk_r_live` har 8 s; natija `fk_result`, taslim `fk_r_quit` (0:3), raqib yo'qolsa `fk_r_claim` (25 s jimlikdan keyin). Ikki telefon har xil hisob yuborsa, ball o'zgarmaydi.
+- Ligalar: Bronza, Kumush 1060, Oltin 1160, Olmos 1300, Afsona 1500; boshlanish 1000 ball, birinchi marta chiqqanda tanga. O'zlik `fk-on` (chaqiriq.js `reg()`/`me()`).
+- Bosh sahifada "Saqlash" o'rnida "Reyting"; bulutda saqlash sozlamalarda.
+- Navbatda faqat bir xil `VER` (net.js) dagi o'yinchilar juftlanadi.

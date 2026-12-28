@@ -25,7 +25,7 @@ export function make(d){if(memo.has(d))return memo.get(d);const q=Math.floor(d/J
 export function score(c,R){const s=R.st[0],ok=!!c.j.ok(R),mine=Math.max(0,R.my-(c.j.sc?c.j.sc[0]:0)),their=Math.max(0,R.opp-(c.j.sc?c.j.sc[1]:0)),goals=Math.min(6,mine)*150-Math.min(5,their)*60,win=w(R)?200:0,play=Math.min(10,s.trick)*15+Math.min(3,s.panna)*40+Math.min(10,s.wall)*10+Math.min(3,s.x2)*50;return{ok,win,goals,play,mine,their,pts:cl((ok?1000:0)+win+goals+play,0,2600)}}
 /* ---------- telefondagi yozuv ---------- */
 const LK="fk-kc",get=()=>{let o;try{o=JSON.parse(localStorage.getItem(LK))}catch{}o=o&&typeof o==="object"?o:{};const d=today();if(o.d!==d)o={d,n:0,best:0,a:0,b:0,ok:false,sent:0,st:o.d===d-1&&o.n?o.st||0:0};return o},put=o=>{try{localStorage.setItem(LK,JSON.stringify(o))}catch{}};
-const me=()=>{try{return JSON.parse(localStorage.getItem("fk-on"))||{}}catch{return{}}};
+export const me=()=>{try{return JSON.parse(localStorage.getItem("fk-on"))||{}}catch{return{}}};
 let D=null,err=0,ld=0,busy=false;
 async function load(){const o=me();let r;try{r=await rpc("fk_dc_list",o.id?{p_id:o.id,p_key:o.key}:{})}catch(e){if(!o.id)throw e;r=await rpc("fk_dc_list",{})}if(!r||!r.day)throw new Error("bosh");off=0;off=cl(num(r.day)-today(),-2,2);D=r;err=0;if(r.me){const g=get();if(r.me.n>g.n||r.me.pts>g.best){g.n=Math.max(g.n,r.me.n);if(r.me.pts>g.best)Object.assign(g,{best:r.me.pts,a:r.me.a,b:r.me.b,sent:r.me.pts});put(g)}}return r}
 async function send(){const o=me(),g=get();if(!o.id||!g.best||g.sent>=g.best)return false;const r=await rpc("fk_dc_put",{p_id:o.id,p_key:o.key,p_day:iso(g.d),p_pts:g.best,p_a:g.a,p_b:g.b});g.sent=g.best;put(g);return r}
@@ -33,7 +33,8 @@ async function claim(){const o=me();if(!o.id)return;let r;try{r=await rpc("fk_dc
 const vis=()=>!!document.querySelector(".kch");
 async function sync(){if(ld)return;ld=1;try{await load();if(await send().catch(()=>false))await load();vis()&&draw();claim()}catch{err=1;vis()&&draw()}finally{ld=0}}
 /* reytingga qo'shilish: o'yindagi ism hammaga ko'rinadi, shuning uchun o'yinchi o'zi bosadi */
-async function join(){if(busy)return;busy=true;sfx.click();try{const a=new Uint8Array(24);crypto.getRandomValues(a);const key=[...a].map(x=>x.toString(16).padStart(2,"0")).join(""),name=K.me(),id=await rpc("fk_join",{p_name:name,p_key:key});if(typeof id!=="string")throw 0;localStorage.setItem("fk-on",JSON.stringify({...me(),id,key,name}));ld=0;busy=false;await sync()}catch{X().toast("Reyting","Ulanib bo'lmadi. Internetni tekshirib, qayta bosing")}finally{busy=false}}
+export async function reg(){const a=new Uint8Array(24);crypto.getRandomValues(a);const key=[...a].map(x=>x.toString(16).padStart(2,"0")).join(""),name=K.me(),id=await rpc("fk_join",{p_name:name,p_key:key});if(typeof id!=="string")throw 0;localStorage.setItem("fk-on",JSON.stringify({...me(),id,key,name}));return id}
+async function join(){if(busy)return;busy=true;sfx.click();try{await reg();ld=0;busy=false;await sync()}catch{X().toast("Reyting","Ulanib bo'lmadi. Internetni tekshirib, qayta bosing")}finally{busy=false}}
 /* ---------- ekran ---------- */
 const css=document.createElement("style");css.textContent=`
 .kch{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px}
