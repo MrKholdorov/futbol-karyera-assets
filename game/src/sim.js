@@ -231,7 +231,7 @@ trap(p,v,D){if(p.gk||this.drill||this.so||this.phase!=="play")return;const b=thi
 heavy(p,m){const b=this.b,pv=hy(p.vx,p.vy),bv=hy(b.vx,b.vy),a=(pv>1.4?Math.atan2(p.vy,p.vx):bv>1?Math.atan2(b.vy,b.vx):p.f)+(this.rnd()-.5)*.9,s=pv*.95+1.3+m*1.7;p.cue=null;p.fr=1;p.ft=0;p.tk=0;p.tn=1;p.fd=4.6;p.hvt=this.t+.5;p.nz=0;p.bf=undefined;b.vx=Math.cos(a)*s;b.vy=Math.sin(a)*s;b.h=0;p.think=Math.max(p.think,.34);this.emit("heavy",{p})}
 /* yelka bilan kurash va to'pni tana bilan to'sish */
 duel(dt){const b=this.b,c=b.own;for(const p of this.all){p.du*=1-Math.min(1,dt*7);if(p!==c)p.shield=Math.max(0,p.shield-dt*5);if(p.bal<1)p.bal=Math.min(1,p.bal+dt*.22)}
-if(!c||c.gk||b.held||this.phase!=="play"||c.act==="fall")return;const[q,D]=this.near(this.opp(c),c.x,c.y);if(!q){c.shield=0;return}const me=this.hu(c.t);c.shT-=dt;if(!me&&D<1.8&&c.shT<-1.5&&this.rnd()<dt*1.4*c.str)c.shT=.9;
+if(!c||c.gk||b.held||this.phase!=="play"||c.act==="fall")return;const[q,D]=this.near(this.opp(c),c.x,c.y);if(!q){c.shield=0;return}if(this.cage&&!this.drill&&this.face(c,dt))return;const me=this.hu(c.t);c.shT-=dt;if(!me&&D<1.8&&c.shT<-1.5&&this.rnd()<dt*1.4*c.str)c.shT=.9;
 const want=!c.act&&(me?D<2.6&&hy(this.pad(c).inp.x,this.pad(c).inp.y)<.3:c.shT>0&&D<2.6);c.shield=cl(c.shield+(want?6:-6)*dt);c.shA=Math.atan2(c.y-q.y,c.x-q.x);
 /* kontakt: qisqa yelka kurashi, keyin aniq natija */
 if(D>1.1||q.act||q.stun>0||q.off){c.dt=Math.max(0,(c.dt||0)-dt);return}
@@ -245,6 +245,11 @@ if(z>.2&&bq<1.25){this.T[q.t].s.tack++;this.asst=null;{const k=cl(.4+(z-.2)*.8+g
 if(bq<.9&&this.rnd()<.7)this.take(q);else{b.own=null;const a=q.f+(this.rnd()-.5)*1.2,v=3.5+this.rnd()*3;b.vx=Math.cos(a)*v;b.vy=Math.sin(a)*v;b.vh=0;b.kt=this.t;b.tgt=null;b.pass=0;this.predict()}this.emit("tackle",{p:q,c,duel:1})}
 else if(z<-.12){/* hujumchi ustun: himoyachi gandiraklab ortda qoladi */{const k=cl(.2-z*.6-g*.4);q.stm=.3+.48*k;q.vx-=nx*(1.3+1.2*k);q.vy-=ny*(1.3+1.2*k)}q.stun=.22;q.lag=.8;q.cool=.5;c.bst=.45;c.dz=this.t+1.6}
 else{c.vx+=nx*.8;c.vy+=ny*.8;q.vx-=nx*.8;q.vy-=ny*.8;/* qoqildi, lekin yiqilmadi: to'p sal oldinga qochadi */if(z>-.01&&!c.act&&this.rnd()<.75){c.stm=.36+.2*this.rnd();c.vx*=.8;c.vy*=.8;this.heavy(c,.35+this.rnd()*.6);this.emit("stmb",{p:c,c:q})}else if(z<0&&this.rnd()<.5){q.stm=.3;q.lag=.35}}}
+/* yuzma-yuz: to'p bilan raqibning ustiga to'g'ri yugurgan to'pni oldiradi. Fint, burilish, pas yoki yonidan o'tish qutqaradi */
+face(c,dt){const b=this.b,v=hy(c.vx,c.vy);if(c.act||c.stun>0||v<1.5||c.hold<.22||b.h>.7||this.t-(c.lkT??-9)<1.15){c.fc=0;return false}const ux=c.vx/v,uy=c.vy/v;let q=null,e=1.25;for(const o of this.opp(c).p){if(o.off||o.gk||o.act||o.stun>0||o.lag>0)continue;const dx=o.x-c.x,dy=o.y-c.y,D=hy(dx,dy);if(D<e&&dx*ux+dy*uy>D*.72&&Math.abs(dx*uy-dy*ux)<.46&&Math.cos(o.f-Math.atan2(-dy,-dx))>.2){e=D;q=o}}
+if(!q||e>1.05&&hy(b.x-q.x,b.y-q.y)>.8){c.fc=0;return false}if((c.fc=(c.fc||0)+dt)<.05)return false;c.fc=0;c.dt=0;const nx=(q.x-c.x)/(e||1),ny=(q.y-c.y)/(e||1),k=cl(.35+v/12+(q.str-c.str)*.4),me=this.hu(q.t),ok=this.rnd()<(me?.94:lerp(.72,.94,this.diff))+(q.def-c.dri)*.12;
+this.T[q.t].s.tack++;this.asst=null;b.last=q;c.k=null;c.stm=.3+.4*k;c.stun=.34;c.cool=.8;c.lag=.5;c.vx=c.vx*.15-nx*1.5*k;c.vy=c.vy*.15-ny*1.5*k;q.vx*=.6;q.vy*=.6;q.dz=c.dz=this.t+1.1;this.emit("tackle",{p:q,c,duel:1,face:1});
+if(ok){this.take(q);if(b.own===q){q.dz=this.t+1.1;q.bst=Math.max(q.bst||0,.35)}}else{/* to'p himoyachidan sakrab, yonga qochadi */const a=Math.atan2(-ny,-nx)+(this.rnd()<.5?-1:1)*(1+this.rnd()*.8),s=3.2+this.rnd()*2.4;b.own=null;b.vx=Math.cos(a)*s;b.vy=Math.sin(a)*s;b.vh=0;b.kt=this.t;b.tgt=null;b.pass=0;b.shot=null;q.cool=.12;this.predict()}return true}
 /* zarbadan keyingi ikki-uch soniya: qaytgan to'p uchun kurash */
 crs(){return this.cr&&this.t-this.cr.at<2.8&&this.phase==="play"&&!this.b.held&&!this.so&&!this.drill}
 box(at){if(this.phase!=="play"||this.so||this.drill)return;const b=this.b,c=b.own,A=this.T[at],O=this.T[1-at],d=A.dir,gx=d*L,K=O.p[0],on=this.crs()&&!c;

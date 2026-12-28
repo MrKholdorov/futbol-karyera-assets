@@ -194,3 +194,7 @@ Qolgan: kurashda qo'l tegishi yarmidan kam, vaziyatga mos zarba turlari.
 - `mojal.js`: nishon halqasi, kuch rangi, traektoriya nuqtalari. DIQQAT: `nishon.js` boshqa fayl (gol nishonlash raqslari), adashtirmang.
 - Gol lahzasi: batafsil model endi gol paytida yasalmaydi (telefon qotardi), `camGol` to'rga yaqinlashadi, `slo` vaqtni sekinlashtiradi, yozuv 0.28 s keyin va pastda (`#mc.gg .bn`). Gol rasmi (`GL.snap`) faqat kadr almashganda olinadi.
 - Balans: to'g'ri kuchdagi zarba bonusi (`shot.hq`) katak maydonda .45/.62, bundan oshirilsa karyera oxiri osonlashib ketadi (kuch.mjs: 98/61/54 %).
+
+## 0.9.52: yuzma-yuz to'qnashuv
+- `face(c,dt)` sim.js (duel ichidan, faqat katak maydonda, mashqda emas): to'pli futbolchi qarama-qarshi turgan raqibga to'g'ri yugursa (yon chetlanish < 0.46 m), to'p raqibga o'tadi yoki sakrab ketadi. Fintdan keyin 1.15 s himoya bor (`lkT`), gandiraklagan yoki orqada qolgan raqib ololmaydi. O'yinchiga maslahat bir o'yinda 3 marta (`g.fcn`).
+- Sinov (yengil daraja): to'g'ri yugurganda raqib oladi 23 -> 93 %, fintlar 86-100 % o'tadi; kuch.mjs 98/71/61 %.
