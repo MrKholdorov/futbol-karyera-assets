@@ -114,3 +114,11 @@ Qolgan: kurashda qo'l tegishi yarmidan kam, vaziyatga mos zarba turlari.
 - Himoya: OLISH 450 ms ushlansa YORDAM, joystik bo'sh va to'p 7,5 m ichida bo'lsa KUTISH o'zi ishlaydi. Klaviaturada 6 tugma qolgan.
 - Buyruqlar va almashtirish pauzada (`__mtact.tac`). Ushlash vaqti `e.timeStamp` dan olinadi.
 - `lay.js`: joylashuv 4 tugma uchun alohida (`pos4`). Ixcham ekran o'lchamlari `hud.js` da, `match3d.js` dagini bosib ketadi.
+
+## 0.9.40: faqat ko'cha futboli
+- `main.js` qaytadan yozildi: faqat qobiq (ekran, tanga, do'kon, kunlik sovg'a, o'rnatish). `s()` doim null, `hub` = bosh sahifa. 11x11, karyera, liga, onlayn, jahon chempionati, kunlik chaqiriq skriptlari `index.html` va `v6.js` dan olib tashlandi, fayllari repoda turibdi (qaytarish mumkin). Foydalanuvchining `fk-slot-*` va boshqa eski ma'lumotlari o'chirilmaydi.
+- Mashq va dars ko'cha maydonida: `playDrill` `Kocha` simulyatsiyasini oladi (`this.drill` bo'lsa olov, oltin gol va yarim vaqt ishlamaydi, `kd()` darvozabonni yumshatadi). Yangi: `wall` mashqi va darsda devor bosqichi. O'lchamlar `sim.js` dagi jonli `L,W,GW,GH` dan.
+- `window.__kp()` mashqlar uchun ism, yuz, forma; `window.__kbench()` telefon sinovi o'yini; `window.__kst()` yulduzlar soni (do'kondagi yulduzli buyumlar `STAR`).
+- Sozlamalar: `kl` o'yin daqiqasi (2, 3, 5), `kd` tez o'yindagi raqib kuchi.
+- Modul tartibi: `seq.js` da yuqori darajali await bor, shuning uchun yuklanishda `__game` ni ishlatadigan fayl `import"./main.js"` bilan boshlanadi.
+- Saqlash ekranida eski onlayn laqab va reytingni o'chirish tugmasi qoldi (`fk_forget`).

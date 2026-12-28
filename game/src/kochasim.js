@@ -16,7 +16,7 @@ oline(){return LK}
 fkd(){return false}
 burn(t){return(this.fr_?this.fr_[t]:0)>this.t}
 /* olovda zarba og'irroq: darvozabon yetib bo'lmaydi */
-kd(k){return(this.burn(1-k.t)?.86:1)*(this.gold?.92:1)*(this.human<0?1:this.hu(k.t)?1.04:lerp(.94,1.5,this.diff))}
+kd(k){if(this.drill)return this.b.shot&&this.b.shot.set?.86:.5;return(this.burn(1-k.t)?.86:1)*(this.gold?.92:1)*(this.human<0?1:this.hu(k.t)?1.04:lerp(.94,1.5,this.diff))}
 /* devor: to'p qaytadi. Darvoza ichiga ketayotgan to'pga tegmaydi */
 bs(b,dt){ballStep(b,dt);const X=LK-.11,Y=WK-.11;let hit=0;if(Math.abs(b.y)>Y){const s=Math.sign(b.y);if(b.vy*s>0){hit=Math.abs(b.vy);b.vy*=-.74;b.vx*=.93;b.spin=0}b.y=s*Y}
 const ax=Math.abs(b.x);if(ax>X&&!b.net){const s=Math.sign(b.x),ay=Math.abs(b.y);if(b.vx*s>0||ax>LK+.3){if(ay<GK_-.02&&b.h<HK-.02);else if(ay<GK_+.13&&b.h<HK+.13){hit=99;b.x=s*(X-.02);b.vx*=-.58;if(ay>GK_-.02)b.vy+=Math.sign(b.y)*(ay>GK_+.05?1:-1)*2.4;else b.vh=-Math.abs(b.vh)*.35-.6}else{hit=Math.max(hit,Math.abs(b.vx));b.vx*=-.7;b.vy*=.93;b.spin=0;b.x=s*X}}}
@@ -48,10 +48,10 @@ if(!c||c.t!==T.t)continue;let best=-9,bx=p.hx,by=p.hy;for(let k=p.ox!==undefined
 p.tx=bx;p.ty=by;p.ox=bx-p.hx;p.oy=by-p.hy;const far=hy(bx-p.x,by-p.y);p.sp=far>5?1:far>2.2?.8:.55}
 if(c&&c.t===T.t&&!c.gk&&this.phase==="play"&&this.rnd()<.34*(this.sty(T).rn||1)){const q=[8,9,10,3][this.rnd()*3.3|0],p=T.p[q];if(!p.off&&p!==c&&p.run<=0){p.run=.9+this.rnd()*.8;p.rj=0;p.rt=this.press(c)<1.8&&this.rnd()<.4?"short":q===9||q===3?"deep":"diag";if(q===3&&c.x*d<2)p.run=0;if(p.run&&p.rt!=="short")p.ask=this.t+.9}}}
 /* qaytgan to'p va bo'sh darvoza */
-box(at){if(this.phase!=="play")return;const b=this.b,O=this.T[1-at],d=this.T[at].dir,gx=d*LK,K=O.p[0];if(hy(gx-b.x,b.y)<10&&(hy(K.x-gx,K.y)>3||K.act==="dive")){let m=null,e=8;for(const p of O.p){if(p.off||p.gk||p.act||p.prs===1||this.hu(O.t)&&p.i===O.ctl)continue;const q=hy(p.x-gx,p.y-b.y*.3);if(q<e){e=q;m=p}}if(m){m.tx=gx-d*.7;m.ty=cl(b.y*.35,-1.1,1.1);m.sp=1}}}
+box(at){if(this.phase!=="play"||this.drill)return;const b=this.b,O=this.T[1-at],d=this.T[at].dir,gx=d*LK,K=O.p[0];if(hy(gx-b.x,b.y)<10&&(hy(K.x-gx,K.y)>3||K.act==="dive")){let m=null,e=8;for(const p of O.p){if(p.off||p.gk||p.act||p.prs===1||this.hu(O.t)&&p.i===O.ctl)continue;const q=hy(p.x-gx,p.y-b.y*.3);if(q<e){e=q;m=p}}if(m){m.tx=gx-d*.7;m.ty=cl(b.y*.35,-1.1,1.1);m.sp=1}}}
 xg(x,y,d){const D=hy(d*LK-x,y),a=Math.abs(Math.atan2(GK_-y,d*LK-x)-Math.atan2(-GK_-y,d*LK-x)),an=Math.min(a,PI*2-a);return cl(an*1.25*Math.exp(-D/13))}
 /* ---------- sun'iy aql ---------- */
-brain(p){const T=this.T[p.t],O=this.T[1-p.t],d=T.dir,b=this.b,sk=this.hu(p.t)?.6:lerp(.3,1.25,this.diff),[on,pr]=this.near(O,p.x,p.y,null,true),set=this.phase==="set"?this.set.type:null,mates=T.p.filter(m=>m!==p&&!m.off);
+brain(p){const T=this.T[p.t],O=this.T[1-p.t],d=T.dir,b=this.b,sk=this.hu(p.t)?.6:lerp(.3,1.25,this.diff),[on,pr]=this.near(O,p.x,p.y,null,true),set=this.phase==="set"?this.set.type:null,mates=T.p.filter(m=>m!==p&&!m.off);if(!mates.length&&p.gk)return;
 if(set==="pen")return this.doShot(p,.5+this.rnd()*.25,(this.rnd()<.5?-1:1)*(.55+this.rnd()*.4));
 if(set==="kickoff"){const m=mates.filter(q=>!q.gk).sort((a,c)=>this.near(O,c.x,c.y)[1]-this.near(O,a.x,a.y)[1])[this.rnd()<.6?0:1];return this.doPass(p,m)}
 const D=hy(d*LK-p.x,p.y),face=Math.cos(wrap(Math.atan2(-p.y,d*LK-p.x)-p.f)),block=this.lane(b.x,b.y,d*LK,p.y*.1,1-p.t,1),xg=this.xg(p.x,p.y,d)*(1-.6*block),nz=Math.max(0,1.05-sk)*.4+(this.vs(p)?.1:0);
@@ -75,7 +75,7 @@ if(k==="long"){const[x,y]=this.stickDir(p),R=8+14*pw,m=this.longPlan(p,x,y,R);if
 if(k==="skill"&&mod==="wall"){const[x,y]=this.stickDir(p);return this.doWall(p,x,y)}}
 if(this.phase==="set"&&b.own===p&&this.set.type==="kick"&&k==="long")k="shoot";return super.act(k,pw,buffered,mod,tm)}
 /* ---------- olov: chiroyli o'yin yig'iladi, to'lganda gol ikki hisoblanadi ---------- */
-heat(t,v,k){if(this.over||this.phase!=="play"&&k!=="gol")return;if(this.burn(t))return;const c=this.combo[t]=this.t-(this.cT||0)<4&&this.cS===t?Math.min(3,this.combo[t]+1):1;this.cT=this.t;this.cS=t;this.fl[t]+=v*(1+.25*(c-1));if(this.fl[t]>=1){this.fl[t]=0;this.fr_[t]=this.t+FIRE;this.st[t].fire++;super.emit("olov",{t})}}
+heat(t,v,k){if(this.drill||this.over||this.phase!=="play"&&k!=="gol")return;if(this.burn(t))return;const c=this.combo[t]=this.t-(this.cT||0)<4&&this.cS===t?Math.min(3,this.combo[t]+1):1;this.cT=this.t;this.cS=t;this.fl[t]+=v*(1+.25*(c-1));if(this.fl[t]>=1){this.fl[t]=0;this.fr_[t]=this.t+FIRE;this.st[t].fire++;super.emit("olov",{t})}}
 emit(k,d){super.emit(k,d);if(!this.st||!this.fl)return;const h=(t,v)=>this.heat(t,v*(this.hu(t)?1:.5+.3*this.diff),k);switch(k){case"feint":if(d.nb){this.st[d.p.t].trick++;h(d.p.t,.15+.07*(d.nb-1));if(/croq|elast/.test(d.kind)){const q=this.near(this.opp(d.p),d.p.x,d.p.y)[0];if(q&&q.stun>0&&hy(q.x-d.p.x,q.y-d.p.y)<1.5&&this.rnd()<.6){this.st[d.p.t].panna++;h(d.p.t,.14);super.emit("panna",{p:d.p,c:q})}}}else h(d.p.t,.02);break;case"tackle":h(d.p.t,.07);break;case"shot":if(/volley|bike|dhead|chip/.test(d.sk||""))h(d.p.t,.14);else if(d.on)h(d.p.t,.04);break;case"save":if(d.p)h(d.p.t,.08);break;case"goal":this.fl[1-d.t]=Math.min(.95,this.fl[1-d.t]+.22);break}}
 take(p){const w=this.dw,pv=this.b.last,ps=this.b.pass;super.take(p);if(this.b.own===p){if(w&&w.p===p&&this.t-w.t<2.6&&this.t-w.t>.25){this.st[p.t].wall++;this.heat(p.t,.16,"wall");super.emit("dwall",{p})}else if(ps&&pv&&pv.t===p.t&&pv!==p&&!p.gk)this.heat(p.t,.03,"pas")}this.dw=null}
 goal(T){const b=this.b,x2=this.burn(T.t);super.goal(T);const g=this.goals[this.goals.length-1];if(x2){T.score++;g.x2=true;this.st[T.t].x2++;this.fr_[T.t]=0}const w=T.score>=this.goalTo||this.gold;if(w)this.next=["end",0,0,0]}
@@ -91,5 +91,5 @@ box_(){for(const p of this.all){if(p.off)continue;const m=.36;if(Math.abs(p.y)>W
 step(dt){for(const p of this.all)p.vb=this.burn(p.t)?1.07:1;for(const t of[0,1])if(this.fr_[t]&&this.fr_[t]<=this.t){this.fr_[t]=0;super.emit("sovi",{t})}
 if(this.phase==="dead"&&!this.hold&&this.next&&this.next[0]==="end"&&this.dead-dt<=0&&!this.fin){this.fin=1;this.dead=.3;super.emit("full",{});return}
 super.step(dt);this.box_();if(this._rp&&this.phase==="play"&&!this.b.own){this._rp=0;this.predict()}
-if(this.phase==="play"&&this.ht>=this.half&&!this.gold){if(this.T[0].score===this.T[1].score){this.gold=true;super.emit("oltin",{})}else if(!this.b.shot&&(this.ht>this.half+4||Math.abs(this.b.x)<LK-7)){this.fin=1;this.die("end",0,0,0,.9,"full",{})}}}
+if(this.phase==="play"&&!this.drill&&this.ht>=this.half&&!this.gold){if(this.T[0].score===this.T[1].score){this.gold=true;super.emit("oltin",{})}else if(!this.b.shot&&(this.ht>this.half+4||Math.abs(this.b.x)<LK-7)){this.fin=1;this.die("end",0,0,0,.9,"full",{})}}}
 }

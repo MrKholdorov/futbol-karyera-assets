@@ -4,14 +4,14 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
 <meta name="theme-color" content="#071040" />
-<meta name="description" content="Futbol Karyera: 16 yoshdan dunyo yulduzigacha. 3D futbol karyera o'yini." />
-<link rel="manifest" href="/manifest.webmanifest" />
+<meta name="description" content="Ko'cha futboli: devorli maydonda 5x5, fintlar va olov. 3D o'yin." />
+<link rel="manifest" href="/manifest.webmanifest?v=2" />
 <link rel="icon" type="image/png" href="/icon-192.png" />
 <link rel="apple-touch-icon" href="/icon-192.png" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<meta name="apple-mobile-web-app-title" content="Karyera" />
+<meta name="apple-mobile-web-app-title" content="Ko'cha futboli" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet" />
@@ -32,7 +32,7 @@ W.__resume=function(){if(!pa)return;off+=pn()-pa;pa=0;m.forEach(function(o,k){ar
 W.__isPaused=function(){return!!pa};
 try{W.__cfg=JSON.parse(localStorage.getItem("fk-cfg"))||{}}catch(e){W.__cfg={}}})();
 </script>
-<title>Futbol Karyera</title>
+<title>Ko'cha futboli</title>
 <style>
 #bt{position:fixed;inset:0;z-index:98;background:#071040;overflow:hidden;color:#fff;font-family:Archivo,system-ui,sans-serif;transition:opacity .45s;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 #bt[hidden]{display:none}#bt.out{opacity:0;pointer-events:none}
@@ -59,18 +59,18 @@ try{W.__cfg=JSON.parse(localStorage.getItem("fk-cfg"))||{}}catch(e){W.__cfg={}}}
 <link rel="stylesheet" href="/src/ui.css" />
 </head>
 <body>
-<div id="bt"><div class="lo">Futbol Karyera</div><div class="ft"><div><span id="btc"></span><span id="btg"></span></div><span class="br"><b></b></span></div></div>
+<div id="bt"><div class="lo">Ko'cha futboli</div><div class="ft"><div><span id="btc"></span><span id="btg"></span></div><span class="br"><b></b></span></div></div>
 <script>
 /* Kirish ekrani: o'yin yuklanguncha uning imkoniyatlari ko'rsatiladi */
 (function(){var W=window,el=document.getElementById("bt"),bar=el.querySelector(".br b"),cap=document.getElementById("btc"),tip=document.getElementById("btg"),raw=W.__raw.st;
-var A=[["run",["16 yoshdan","yulduzgacha"],"O'z futbolchingizni yarating"],["fint",["11 xil","fint"],"Bosib suring va raqibni aldang"],["bike",["Qaychi zarba","bilan gol"],"Voley, burama va oshirma zarbalar"],["gk",["Darvozabon","rejimi"],"Burchakka uchib, to'pni qaytaring"],["duel",["Do'stingizga","qarshi"],"Onlayn o'yin va umumiy reyting"],["cele",["Jahon","chempionati"],"O'zbekistonni kubokka olib boring"]];
+var A=[["run",["Hovlidan","shahargacha"],"Olti maydon, 24 raqib, bitta chempion"],["fint",["11 xil","fint"],"Bosib suring va raqibni aldang"],["bike",["Qaychi zarba","bilan gol"],"Voley, burama va oshirma zarbalar"],["cele",["Sardorni","yenging"],"U sizning jamoangizga o'tadi"]];
 var first=1,go;W.__btp=new Promise(function(r){go=r;raw(r,1500)});var n=0,h=0,on=false,done=null,ok=false;try{n=(+localStorage.getItem("fk-ad")||0)%A.length}catch(e){}
 function img(s,c){var i=new Image();i.className=c;i.alt="";i.src=s;return i}
-function show(id){var a=A[n%A.length],b=img("/promo/"+a[0]+"2_b.webp","b"),f=img("/promo/"+a[0]+"2_f.webp","f");n++;try{localStorage.setItem("fk-ad",n%A.length)}catch(e){}
+function show(id){var a=A[n%A.length],b=img("/promo/"+a[0]+"3_b.webp","b"),f=img("/promo/"+a[0]+"3_f.webp","f");n++;try{localStorage.setItem("fk-ad",n%A.length)}catch(e){}
 var w=function(i){return i.decode?i.decode().catch(function(){}):Promise.resolve()};
-(el.querySelector(".sl")?Promise.all([w(b),w(f)]):Promise.resolve()).then(function(){if(!on||id!==h)return;var o=el.querySelectorAll(".sl");o.forEach(function(x){x.classList.add("go");raw(function(){x.remove()},420)});var s=document.createElement("div");s.className="sl"+(a[0]==="bike"||a[0]==="gk"||a[0]==="cele"?" up":"");var t=document.createElement("div");t.className="t";t.innerHTML="<h2 style='font:900 condensed clamp(34px,14.5vh,132px)/.94 Archivo,system-ui,sans-serif'>"+a[1].map(function(x){return"<span><i>"+x+"</i></span>"}).join("")+"</h2><p>"+a[2]+"</p>";s.append(b,f,t);el.prepend(s);
+(el.querySelector(".sl")?Promise.all([w(b),w(f)]):Promise.resolve()).then(function(){if(!on||id!==h)return;var o=el.querySelectorAll(".sl");o.forEach(function(x){x.classList.add("go");raw(function(){x.remove()},420)});var s=document.createElement("div");s.className="sl"+(a[0]==="bike"||a[0]==="cele"?" up":"");var t=document.createElement("div");t.className="t";t.innerHTML="<h2 style='font:900 condensed clamp(34px,14.5vh,132px)/.94 Archivo,system-ui,sans-serif'>"+a[1].map(function(x){return"<span><i>"+x+"</i></span>"}).join("")+"</h2><p>"+a[2]+"</p>";s.append(b,f,t);el.prepend(s);
 if(first){first=0;Promise.all([w(b),w(f)]).then(function(){W.__raw.raf(function(){W.__raw.raf(function(){raw(go,250)})})})}
-var z=A[n%A.length];img("/promo/"+z[0]+"2_b.webp");img("/promo/"+z[0]+"2_f.webp");raw(function(){if(on&&id===h)show(id)},3300)})}
+var z=A[n%A.length];img("/promo/"+z[0]+"3_b.webp");img("/promo/"+z[0]+"3_f.webp");raw(function(){if(on&&id===h)show(id)},3300)})}
 function open(c,min){on=true;ok=false;h++;el.querySelectorAll(".sl").forEach(function(x){x.remove()});el.hidden=false;el.classList.remove("out");cap.textContent=c||"Yuklanmoqda";tip.textContent="";bar.style.transition="none";bar.style.transform="scaleX(0)";void bar.offsetWidth;bar.style.transition="";bar.style.transform="scaleX(.92)";show(h);
 return new Promise(function(r){done=r;raw(function(){ok=true;r()},min)})}
 function close(){if(!on)return;on=false;var k=h;bar.style.transition="transform .25s";bar.style.transform="scaleX(1)";raw(function(){el.classList.add("out");raw(function(){if(!on&&k===h){el.hidden=true;el.querySelectorAll(".sl").forEach(function(x){x.remove()})}},480)},180)}
@@ -96,7 +96,7 @@ var t0=Date.now(),p=open("Yuklanmoqda",3400);(function chk(){var r=W.__game&&W._
 </div>
 
 <div id="top">
-  <button class="brand" data-act="home" aria-label="Bosh menyu"><span class="logo-ball"></span><b>Futbol</b><i>Karyera</i></button>
+  <button class="brand" data-act="home" aria-label="Bosh menyu"><span class="logo-ball"></span><i>Ko'cha futboli</i></button>
   <nav id="nav" aria-label="Bo'limlar"></nav>
   <div class="top-r">
     <button class="chip gold" data-act="shop" aria-label="Do'kon"><span class="coin-ic"></span><b class="coin-val">0</b><span class="plus">+</span></button>
@@ -111,12 +111,6 @@ var t0=Date.now(),p=open("Yuklanmoqda",3400);(function chk(){var r=W.__game&&W._
 
 <div id="rotate"><div><div class="ph"></div><h2>Telefonni gorizontal buring</h2><p>O'yin yotiq holatda ishlaydi</p></div></div>
 <script type="module" src="/src/main.js"></script>
-<script type="module" src="/src/quick.js"></script>
-<script type="module" src="/src/wc.js"></script>
-<script type="module" src="/src/lvl.js"></script>
-<script type="module" src="/src/x2.js"></script>
-<script type="module" src="/src/play.js"></script>
-<script type="module" src="/src/weather.js"></script>
 <script type="module" src="/src/match3d.js"></script>
 <script type="module" src="/src/kocha.js"></script>
 <script type="module" src="/src/pro.js"></script>
