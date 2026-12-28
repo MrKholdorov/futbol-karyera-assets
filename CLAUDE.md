@@ -156,3 +156,10 @@ Qolgan: kurashda qo'l tegishi yarmidan kam, vaziyatga mos zarba turlari.
 - Yangi o'zbekcha matn qo'shilsa, ikkala lug'atga ham qator qo'shish kerak; fayl nomidagi hash `til.js` dagi `H` bilan bir xil bo'lsin.
 - Kanvas va ulashish matnlari `T()` orqali. Tarjima qilinmaydigan joyga `data-nt`.
 - Til tanlovi `fk-til`; eski o'yinchi va O'zbekistondagi telefon o'zbekcha ochiladi. Sharhlovchi ovozi faqat o'zbekcha, uning yozuvi boshqa tilda ko'rsatilmaydi.
+
+## 0.9.46
+- Zaxira o'yinchilar: `Kocha({bk})`, `ask5/swap5/tired/fresh`, `almash.js` (o'yin ichidagi sariq taklif va pauza oynasi). Onlayn, "gol yeding chiqding"da yo'q.
+- Raqib kuchi formulasi `kocha.js` `str/dif` (maydon 6-8 silliqlandi). Tekshiruv: skillsiz bot bilan ko'p o'yin.
+- Harakat: `sim.js` `fbl()` to'pga qarab yurish chegarasi (yonga 5, orqaga 3 m/s). To'p qo'lidagi darvozabon yurgan tomoniga qaraydi (avval orqasi bilan yurardi), to'xtasa maydonga yuzlanadi; xavf bo'lsa to'pdan ko'z uzmaydi.
+- `gavda.js` `rost()`: gavda engashishi, yonga og'ishi va bosh qarashi yumshoq cheklanadi (feet() dan oldin chaqiriladi).
+- 11x11 qoldiqlari olib tashlandi: 28 modul, klub emblemalari, `snd/n8` (klub futbolchilari ovozi), `comm8` o'rniga `comm9.bin` (jamoa nomlarisiz), promo `*2_*`. Git tarixida 0.9.45 da bor.

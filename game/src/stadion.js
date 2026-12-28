@@ -1,11 +1,11 @@
-import*as T from"three";import{mergeGeometries}from"three/examples/jsm/utils/BufferGeometryUtils.js";import{CLUBS}from"./leagues.js";import{level}from"./clubs.js";
+import*as T from"three";import{mergeGeometries}from"three/examples/jsm/utils/BufferGeometryUtils.js";
 /* Har xil stadionlar: kichik shahar maydoni, o'rta stadion va katta arena. Har klubning o'z stadioni bor: hajmi kuchiga, rangi formasiga qarab. Barchasi kod bilan yasalgan */
 const L=52.5,W=34,PI=Math.PI,cl=(v,a,b)=>Math.max(a,Math.min(b,v));
 const rng=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const hash=n=>{let h=17;for(const c of n||"")h=Math.imul(h,31)+c.charCodeAt(0)|0;return h>>>0};
 export const NM={s:"Kichik",m:"O'rta",l:"Katta"};
 const CAP={s:[1800,6400],m:[14e3,29e3],l:[41e3,82e3],t:[300,300]};
-const RK=new Map;{const by={};for(const c of CLUBS)(by[c.league]=by[c.league]||[]).push(c);const T0={yosh:-1,uz:0};for(const l in by){const a=by[l].slice().sort((x,y)=>(level(y.name)||y.str)-(level(x.name)||x.str));a.forEach((c,i)=>RK.set(c.name,{q:i/(a.length-1||1),t:T0[l]??1}))}}
+const RK=new Map;
 /* q: ligadagi o'rni (0 eng kuchli) */
 export function kindOf(name){const r=RK.get(name);if(!r)return/ termasi$/.test(name)?"l":"m";if(r.t<0)return"s";if(!r.t)return r.q<.12?"l":r.q<.55?"m":"s";return r.q<.55?"l":"m"}
 export function pick(o){const home=o.home===false?o.oppName:o.myName,fin=!!(o.cup&&o.cup.fin),nat=/ termasi$/.test(home||"")||!!(o.cup&&o.cup.nat),h=hash(home);let k=o.stad&&NM[o.stad]?o.stad:fin||nat?"l":kindOf(home);const[a,b]=CAP[k],kit=o.home===false?o.oppKit:o.kit,cap=Math.round((a+(b-a)*((h>>>5)%1000)/999)/100)*100;

@@ -1,4 +1,3 @@
-import { emblem, clubNames } from './emblem.js';
 const P = {
   boot: '<path d="M4 16.5c0-3.4 1-6 2-10h4v6c0 1 .6 1.7 1.6 2.1l6.6 2.4c1 .4 1.8 1.1 1.8 2.2v.8H4z"/><path d="M8 20.5v-3M12 20.5v-2M16 20.5v-1.5"/>',
   bolt: '<path d="M13 2.5L5 13.5h5.5L10 21.5l8-11h-5.5z"/>',
@@ -32,23 +31,3 @@ export function icon(name, cls = '') {
   return `<svg class="ic ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${P[name] || ''}</svg>`;
 }
 
-// Klub nishoni (kod orqali yaratiladi)
-/* davlat bayroqlari: bitta rasmda 13 ustunli katak */
-const CL = ("O'zbekiston termasi|Braziliya|Argentina|Fransiya|Angliya|Ispaniya|Germaniya|Italiya|Portugaliya|Niderlandiya|Xorvatiya|Yaponiya|Janubiy Koreya|Eron|Saudiya Arabistoni|Avstraliya|Marokash|Senegal|Meksika|AQSH|Turkiya|Qozog'iston|Tojikiston|Qirg'iziston|Kolumbiya|Urugvay|Janubiy Afrika|Chexiya|Kanada|Bosniya va Gersegovina|Qatar|Shveytsariya|Gaiti|Shotlandiya|Paragvay|Kyurasao|Kot-d'Ivuar|Ekvador|Shvetsiya|Tunis|Belgiya|Misr|Yangi Zelandiya|Kabo-Verde|Iroq|Norvegiya|Jazoir|Avstriya|Iordaniya|Kongo DR|Gana|Panama").split('|'), CI = new Map(CL.map((n, i) => [n.toUpperCase(), i])), CR = Math.ceil(CL.length / 13);
-CI.set("O'ZBEKISTON", CI.get("O'ZBEKISTON TERMASI"));
-const UP = new Map(clubNames().map((n) => [n.toUpperCase(), n]));
-export const hasCrest = (n) => { n = String(n).toUpperCase(); return CI.has(n) || UP.has(n); };
-export function crest(name, size = 44) {
-  const k = CI.get(String(name).toUpperCase());
-  if (k !== undefined) return `<svg class="crest" role="img" aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 128 128"><svg width="128" height="128" viewBox="${(k % 13) * 128} ${Math.floor(k / 13) * 128} 128 128" overflow="hidden"><image href="/bayroq1.webp" width="1664" height="${CR * 128}"/></svg></svg>`;
-  const c = UP.get(String(name).toUpperCase());
-  return c ? emblem(c, size) : gen(name, size);
-}
-function gen(name, size) {
-  let h = 0;
-  for (const ch of name) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-  const c1 = `hsl(${h % 360} 62% 42%)`, c2 = `hsl(${(h * 7) % 360} 70% 62%)`;
-  const ini = name.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
-  const id = `c${h}`;
-  return `<svg class="crest" width="${size}" height="${size}" viewBox="0 0 48 56"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c2}"/><stop offset="1" stop-color="${c1}"/></linearGradient></defs><path d="M24 2l19 6v18c0 13-8 22-19 28C13 48 5 39 5 26V8z" fill="url(#${id})" stroke="rgba(255,255,255,.75)" stroke-width="2"/><path d="M5 22h38" stroke="rgba(255,255,255,.28)" stroke-width="3"/><text x="24" y="37" text-anchor="middle" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="19" fill="#fff">${ini}</text></svg>`;
-}
