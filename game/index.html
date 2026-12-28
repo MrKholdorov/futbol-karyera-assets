@@ -63,7 +63,7 @@ try{W.__cfg=JSON.parse(localStorage.getItem("fk-cfg"))||{}}catch(e){W.__cfg={}}}
 <script>
 /* Kirish ekrani: o'yin yuklanguncha uning imkoniyatlari ko'rsatiladi */
 (function(){var W=window,el=document.getElementById("bt"),bar=el.querySelector(".br b"),cap=document.getElementById("btc"),tip=document.getElementById("btg"),raw=W.__raw.st;
-var A=[["run",["Hovlidan","shahargacha"],"Olti maydon, 24 raqib, bitta chempion"],["fint",["11 xil","fint"],"Bosib suring va raqibni aldang"],["bike",["Qaychi zarba","bilan gol"],"Voley, burama va oshirma zarbalar"],["cele",["Sardorni","yenging"],"U sizning jamoangizga o'tadi"]];
+var A=[["run",["Hovlidan","shahargacha"],"To'qqiz maydon, 36 raqib, bitta chempion"],["fint",["11 xil","fint"],"Bosib suring va raqibni aldang"],["bike",["Qaychi zarba","bilan gol"],"Voley, burama va oshirma zarbalar"],["cele",["Sardorni","yenging"],"U sizning jamoangizga o'tadi"]];
 var first=1,go;W.__btp=new Promise(function(r){go=r;raw(r,1500)});var n=0,h=0,on=false,done=null,ok=false;try{n=(+localStorage.getItem("fk-ad")||0)%A.length}catch(e){}
 function img(s,c){var i=new Image();i.className=c;i.alt="";i.src=s;return i}
 function show(id){var a=A[n%A.length],b=img("/promo/"+a[0]+"3_b.webp","b"),f=img("/promo/"+a[0]+"3_f.webp","f");n++;try{localStorage.setItem("fk-ad",n%A.length)}catch(e){}

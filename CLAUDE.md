@@ -145,3 +145,8 @@ Qolgan: kurashda qo'l tegishi yarmidan kam, vaziyatga mos zarba turlari.
 - `mavsum.js`: oylik 30 bosqich (`fk-meta-v2.yol`, olingan buyumlar `yolw`), sovg'alar `rewards(oy)`. "Ko'rinish" ekrani: forma, butsa, soch, rang, soqol, sevinch, to'p. Mavsum buyumlarida `m:1`, do'konda ko'rinmaydi. Tanlangan mavsum formasi `fk-kocha.skit`.
 - Yangi sevinchlar (`nishon.js`): burgut, lazgi, nogora, uyqu.
 - Sinov: `window.__chsec` chaqiriq o'yini soniyasi.
+
+## 0.9.44: uch yangi maydon va gol videosi
+- `kochamaydon.js`: `qor` (Qorli hovli, `snowfall` nuqtalar shaderi), `rasta` (Bozor ichi: BackSide quti zal, tashqaridagi kameradan ko'rinmaydi), `metro` (poyezd `train`: matrixWorld onBeforeRender ichida, `userData.live`). Rastalar umumiy: `rastalar()`. Id lar faqat oxiriga qo'shiladi.
+- `kocha.js`: 9 maydon, 36 jamoa, 108 yulduz. Birinchi 6 maydon qiyinligi o'zgarmagan. Yangi uchtasi tez o'yin, do'st va chaqiriqda darhol ochiq (`openQ`), chaqiriqqa 29-dekabrdan kiradi. Turnir hamon 24 jamoa.
+- Gol videosi: `gollar.js` ko'cha o'yinida jamoamiz gollarini IndexedDB ga yozadi (`m.ct` maydon id si), `golvideo.js` uch kadrli takrorni canvas.captureStream + MediaRecorder bilan mp4/webm qiladi, `navigator.share` yoki yuklab olish. Serverga hech narsa ketmaydi. Test: `mc/b7/gv.cjs WxH maydon`.
