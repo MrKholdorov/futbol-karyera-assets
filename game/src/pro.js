@@ -1,4 +1,4 @@
-import{B4}from"./tugma.js";import{Stadium as ST}from"./game3d.js";import{sfx,isMuted,toggleMute,applyVolume}from"./audio.js";
+import{tilBtns,til}from"./til.js";import{B4}from"./tugma.js";import{Stadium as ST}from"./game3d.js";import{sfx,isMuted,toggleMute,applyVolume}from"./audio.js";
 /* Sozlamalar, pauza, tebranish va avtomatik grafika */
 const C0=window.__cfg||{},NEW=!C0.f3&&!C0.gfx,CF=window.__cfg=Object.assign(C0,{gfx:"high",eco:!1,fps:30,vol:1,vib:!0,voc:!0,sub:!0,ctl:"joy",wx:"auto",len:5,kl:3,kd:"normal",cam:"mid",rep:"all",var:!0,trb:"mid",hud:"mini",spd:"mid",sty:"bal",btn:4,...C0});if(!CF.f3){CF.f3=1;if(CF.gfx==="auto")CF.gfx="high"}if(!CF.f2){CF.f2=1;if(CF.fps!==60)CF.fps="auto"}
 const save=()=>{try{localStorage.setItem("fk-cfg",JSON.stringify(CF))}catch{}};
@@ -61,6 +61,7 @@ html.paused *:not(#pz):not(#pz *){animation-play-state:paused!important}
 #pz small{display:block;margin:0 0 14px;color:#56628a;font-size:11.5px;line-height:1.45}
 #pz button:focus-visible,#pzb:focus-visible,#vcb:focus-visible{outline:3px solid #ffc21a;outline-offset:2px}
 #pz .ft [data-g]:not(.p),#pz .ft [data-q]{background:#dfe5f4}#pz .gd{columns:2;column-gap:22px}#pz .gd section{break-inside:avoid;margin-bottom:12px}#pz .gd h4{margin:0 0 3px;font:800 condensed 17px/1.2 Archivo,system-ui,sans-serif}#pz .gd div{display:grid;grid-template-columns:112px 1fr;gap:8px;font-size:13px;line-height:1.35;padding:2px 0}#pz .bx .gdn{color:#3d4870;margin:0 0 10px;font-size:13.500px;line-height:1.4}@media (max-width:560px){#pz .gd{columns:1}}`;document.head.append(css);
+document.addEventListener("til",()=>{!pz.hidden&&!gd&&draw()});
 const mk=(t,p)=>Object.assign(document.createElement(t),p),hud=document.getElementById("hud");
 const pb=mk("button",{id:"pzb",hidden:!0,innerHTML:'<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>'});pb.setAttribute("aria-label","Pauza");
 const sb=mk("button",{id:"stb",className:"iconbtn",innerHTML:'<svg viewBox="0 0 24 24"><path d="M10.3 2h3.4l.5 2.6 1.7.7 2.2-1.5 2.4 2.4-1.5 2.2.7 1.7 2.6.5v3.4l-2.6.5-.7 1.7 1.5 2.2-2.4 2.4-2.2-1.5-1.7.7-.5 2.6h-3.4l-.5-2.6-1.7-.7-2.2 1.5-2.4-2.4 1.5-2.2-.7-1.7-2.6-.5v-3.4l2.6-.5.7-1.7-1.5-2.2 2.4-2.4 2.2 1.5 1.7-.7zM12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z"/></svg>'});sb.setAttribute("aria-label","Sozlamalar");
@@ -74,12 +75,12 @@ const GD4=()=>[GD6[0],GD6[1],["OLDINGA",[["Bosish","himoya orqasidagi eng yaxshi
 const TA=()=>inM&&B4()&&window.__mtact&&window.__mtact.tac.on()?window.__mtact.tac:null;
 const tac=()=>{const t=TA();if(!t)return"";const m=t.ment();return`<div class="rw"><span>Jamoaga buyruq</span><div class="sg">${[["","Oddiy"],["atk","Hujum"],["def","Himoya"],["prs","Bosim"]].map(([k,n])=>`<button data-tk="${k}" aria-pressed="${m===k}">${n}</button>`).join("")}</div></div>${t.sub()?`<div class="rw"><span>Futbolchilar</span><div class="sg"><button data-sb>Almashtirish</button></div></div>`:""}`};
 function draw(){if(gd){const GD=gdl();pz.innerHTML=`<div class="bx"><h3>Boshqaruv qo'llanmasi</h3><p class="gdn">Fint va pas tomoni joystikka qarab ketadi. Joystikni ozroq sursangiz yuradi, to'liq sursangiz yengil yuguradi. To'liq tezlik TEZ tugmasi bilan. Himoyada TEZ shart emas: joystikni to'p tomonga suring yoki OLISH ni bosing, futbolchi o'zi tez yuguradi.</p><div class="gd">${GD.map(([t,r])=>`<section><h4>${t}</h4>${r.map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join("")}</section>`).join("")}</div><div class="ft"><button class="p" data-g>Orqaga</button></div></div>`;return}pz.innerHTML=`<div class="bx"><h3>${inM?"O'yin to'xtatildi":"Sozlamalar"}</h3>
-${tac()}<div class="rw"><span>Grafika</span>${seg("gfx",[["auto","Avto"],["low","Past"],["mid","O'rta"],["high","Full HD"]])}</div>
+${tac()}${inM?"":`<div class="rw"><span>Til</span>${tilBtns()}</div>`}<div class="rw"><span>Grafika</span>${seg("gfx",[["auto","Avto"],["low","Past"],["mid","O'rta"],["high","Full HD"]])}</div>
 ${touch?`<div class="rw"><span>Kadr tezligi</span>${seg("fps",[["auto","Avto"],[30,"30"],[60,"60"]])}</div>
 <div class="rw"><span>Batareyani tejash<em>${phone()}</em></span>${seg("eco",[[!0,"Yoniq"],[!1,"O'chiq"]])}</div>`:""}
 <div class="rw"><label for="pzv">Ovoz</label><input id="pzv" type="range" min="0" max="100" value="${isMuted()?0:Math.round(CF.vol*100)}"></div>
 <div class="rw"><span>Sharhlovchi ovozi</span>${seg("voc",[[!0,"Yoniq"],[!1,"O'chiq"]])}</div>
-<div class="rw"><span>Sharh yozuvi</span>${seg("sub",[[!0,"Yoniq"],[!1,"O'chiq"]])}</div>
+${til()==="uz"?`<div class="rw"><span>Sharh yozuvi</span>${seg("sub",[[!0,"Yoniq"],[!1,"O'chiq"]])}</div>`:""}
 <div class="rw"><span>O'yin vaqti</span>${seg("kl",[[2,"2 daq"],[3,"3 daq"],[5,"5 daq"]])}</div>
 <div class="rw"><span>Raqib kuchi<em>Tez o'yinda</em></span>${seg("kd",[["easy","Oson"],["normal","O'rta"],["hard","Kuchli"],["legend","Afsona"]])}</div>
 <div class="rw"><span>O'yin tezligi</span>${seg("spd",[["slow","Sekin"],["mid","O'rta"],["fast","Tez"]])}</div>

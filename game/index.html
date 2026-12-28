@@ -30,7 +30,9 @@ W.__raw={st:st0,raf:raf0};
 W.__pause=function(){if(pa)return;pa=pn();m.forEach(function(o){ct0(o.h);o.d=Math.max(0,o.d-(pa-o.s))});document.documentElement.classList.add("paused")};
 W.__resume=function(){if(!pa)return;off+=pn()-pa;pa=0;m.forEach(function(o,k){arm(k,o)});var c=Array.from(q.values());q.clear();c.forEach(function(f){W.requestAnimationFrame(f)});document.documentElement.classList.remove("paused")};
 W.__isPaused=function(){return!!pa};
-try{W.__cfg=JSON.parse(localStorage.getItem("fk-cfg"))||{}}catch(e){W.__cfg={}}})();
+try{W.__cfg=JSON.parse(localStorage.getItem("fk-cfg"))||{}}catch(e){W.__cfg={}}
+/* til: tanlangani, eski o'yinchida o'zbekcha, yangi o'yinchida telefon tiliga qarab */
+var t="uz";try{t=localStorage.getItem("fk-til")||"";if(!/^(uz|ru|en)$/.test(t)){var old=localStorage.getItem("fk-kocha")||localStorage.getItem("fk-cfg"),z="",n=(navigator.language||"uz").slice(0,2).toLowerCase();try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}t=old||n==="uz"||/Tashkent|Samarkand/.test(z)?"uz":/^(ru|be|uk|kk|ky|tg|tk)$/.test(n)?"ru":"en"}}catch(e){t="uz"}W.__til=t;document.documentElement.lang=t})();
 </script>
 <title>Ko'cha futboli</title>
 <style>
@@ -64,6 +66,7 @@ try{W.__cfg=JSON.parse(localStorage.getItem("fk-cfg"))||{}}catch(e){W.__cfg={}}}
 /* Kirish ekrani: o'yin yuklanguncha uning imkoniyatlari ko'rsatiladi */
 (function(){var W=window,el=document.getElementById("bt"),bar=el.querySelector(".br b"),cap=document.getElementById("btc"),tip=document.getElementById("btg"),raw=W.__raw.st;
 var A=[["run",["Hovlidan","shahargacha"],"To'qqiz maydon, 36 raqib, bitta chempion"],["fint",["11 xil","fint"],"Bosib suring va raqibni aldang"],["bike",["Qaychi zarba","bilan gol"],"Voley, burama va oshirma zarbalar"],["cele",["Sardorni","yenging"],"U sizning jamoangizga o'tadi"]];
+var TL={ru:[[["Из двора","в чемпионы"],"Девять площадок, 36 соперников, один чемпион"],[["11 разных","финтов"],"Проведите по кнопке и обыграйте соперника"],[["Гол ударом","через себя"],"Удары с лёта, кручёные и парашютом"],[["Победи","капитана"],"И он перейдёт в твою команду"],"Загрузка","Нажмите, чтобы продолжить"],en:[[["From the yard","to the city"],"Nine courts, 36 opponents, one champion"],[["11 skill","moves"],"Swipe and leave your rival behind"],[["Bicycle kick","goals"],"Volleys, curlers and chips"],[["Beat the","captain"],"And he joins your team"],"Loading","Tap to continue"]}[W.__til];if(TL)A.forEach(function(a,i){a[1]=TL[i][0];a[2]=TL[i][1]});var LD=TL?TL[4]:"Yuklanmoqda",TC=TL?TL[5]:"Davom etish uchun bosing";
 var first=1,go;W.__btp=new Promise(function(r){go=r;raw(r,1500)});var n=0,h=0,on=false,done=null,ok=false;try{n=(+localStorage.getItem("fk-ad")||0)%A.length}catch(e){}
 function img(s,c){var i=new Image();i.className=c;i.alt="";i.src=s;return i}
 function show(id){var a=A[n%A.length],b=img("/promo/"+a[0]+"3_b.webp","b"),f=img("/promo/"+a[0]+"3_f.webp","f");n++;try{localStorage.setItem("fk-ad",n%A.length)}catch(e){}
@@ -71,12 +74,12 @@ var w=function(i){return i.decode?i.decode().catch(function(){}):Promise.resolve
 (el.querySelector(".sl")?Promise.all([w(b),w(f)]):Promise.resolve()).then(function(){if(!on||id!==h)return;var o=el.querySelectorAll(".sl");o.forEach(function(x){x.classList.add("go");raw(function(){x.remove()},420)});var s=document.createElement("div");s.className="sl"+(a[0]==="bike"||a[0]==="cele"?" up":"");var t=document.createElement("div");t.className="t";t.innerHTML="<h2 style='font:900 condensed clamp(34px,14.5vh,132px)/.94 Archivo,system-ui,sans-serif'>"+a[1].map(function(x){return"<span><i>"+x+"</i></span>"}).join("")+"</h2><p>"+a[2]+"</p>";s.append(b,f,t);el.prepend(s);
 if(first){first=0;Promise.all([w(b),w(f)]).then(function(){W.__raw.raf(function(){W.__raw.raf(function(){raw(go,250)})})})}
 var z=A[n%A.length];img("/promo/"+z[0]+"3_b.webp");img("/promo/"+z[0]+"3_f.webp");raw(function(){if(on&&id===h)show(id)},3300)})}
-function open(c,min){on=true;ok=false;h++;el.querySelectorAll(".sl").forEach(function(x){x.remove()});el.hidden=false;el.classList.remove("out");cap.textContent=c||"Yuklanmoqda";tip.textContent="";bar.style.transition="none";bar.style.transform="scaleX(0)";void bar.offsetWidth;bar.style.transition="";bar.style.transform="scaleX(.92)";show(h);
+function open(c,min){on=true;ok=false;h++;el.querySelectorAll(".sl").forEach(function(x){x.remove()});el.hidden=false;el.classList.remove("out");cap.textContent=c||LD;tip.textContent="";bar.style.transition="none";bar.style.transform="scaleX(0)";void bar.offsetWidth;bar.style.transition="";bar.style.transform="scaleX(.92)";show(h);
 return new Promise(function(r){done=r;raw(function(){ok=true;r()},min)})}
 function close(){if(!on)return;on=false;var k=h;bar.style.transition="transform .25s";bar.style.transform="scaleX(1)";raw(function(){el.classList.add("out");raw(function(){if(!on&&k===h){el.hidden=true;el.querySelectorAll(".sl").forEach(function(x){x.remove()})}},480)},180)}
 el.addEventListener("pointerdown",function(e){e.stopPropagation();if(on&&done)done()});
 W.__promo={open:open,close:close};
-var t0=Date.now(),p=open("Yuklanmoqda",3400);(function chk(){var r=W.__game&&W.__mt&&document.getElementById("ui").children.length;if(r||Date.now()-t0>20000){tip.textContent=r?"Davom etish uchun bosing":"";p.then(close)}else raw(chk,120)})()})();
+var t0=Date.now(),p=open(LD,3400);(function chk(){var r=W.__game&&W.__mt&&document.getElementById("ui").children.length;if(r||Date.now()-t0>20000){tip.textContent=r?TC:"";p.then(close)}else raw(chk,120)})()})();
 </script>
 <canvas id="c"></canvas>
 

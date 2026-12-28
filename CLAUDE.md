@@ -150,3 +150,9 @@ Qolgan: kurashda qo'l tegishi yarmidan kam, vaziyatga mos zarba turlari.
 - `kochamaydon.js`: `qor` (Qorli hovli, `snowfall` nuqtalar shaderi), `rasta` (Bozor ichi: BackSide quti zal, tashqaridagi kameradan ko'rinmaydi), `metro` (poyezd `train`: matrixWorld onBeforeRender ichida, `userData.live`). Rastalar umumiy: `rastalar()`. Id lar faqat oxiriga qo'shiladi.
 - `kocha.js`: 9 maydon, 36 jamoa, 108 yulduz. Birinchi 6 maydon qiyinligi o'zgarmagan. Yangi uchtasi tez o'yin, do'st va chaqiriqda darhol ochiq (`openQ`), chaqiriqqa 29-dekabrdan kiradi. Turnir hamon 24 jamoa.
 - Gol videosi: `gollar.js` ko'cha o'yinida jamoamiz gollarini IndexedDB ga yozadi (`m.ct` maydon id si), `golvideo.js` uch kadrli takrorni canvas.captureStream + MediaRecorder bilan mp4/webm qiladi, `navigator.share` yoki yuklab olish. Serverga hech narsa ketmaydi. Test: `mc/b7/gv.cjs WxH maydon`.
+
+## 0.9.45 Rus va ingliz tillari
+- `src/til.js`: manba matni o'zbekcha qoladi. MutationObserver sahifaga chiqqan matnni lug'atdan o'giradi (`{}` o'zgaruvchi joy, `[гол/гола/голов]` son shakli). Lug'at: `public/til/{ru,en}-<hash>.json`; `kir1.woff2` kirill harflari (Roboto Flex, OFL).
+- Yangi o'zbekcha matn qo'shilsa, ikkala lug'atga ham qator qo'shish kerak; fayl nomidagi hash `til.js` dagi `H` bilan bir xil bo'lsin.
+- Kanvas va ulashish matnlari `T()` orqali. Tarjima qilinmaydigan joyga `data-nt`.
+- Til tanlovi `fk-til`; eski o'yinchi va O'zbekistondagi telefon o'zbekcha ochiladi. Sharhlovchi ovozi faqat o'zbekcha, uning yozuvi boshqa tilda ko'rsatilmaydi.

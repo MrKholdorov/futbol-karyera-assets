@@ -1,4 +1,4 @@
-import"./life.js";import{Stadium}from"./game3d.js";import*as S from"./store.js";import{sfx,toggleMute,isMuted}from"./audio.js";import{icon}from"./icons.js";
+import"./til.js";import"./life.js";import{Stadium}from"./game3d.js";import*as S from"./store.js";import{sfx,toggleMute,isMuted}from"./audio.js";import{icon}from"./icons.js";
 /* O'yin qobig'i: ekranlar, tanga, do'kon, kunlik sovg'a, to'liq ekran va o'rnatish. O'yinning o'zi: kocha.js */
 const q=s=>document.querySelector(s),ui=q("#ui"),hud=q("#hud"),top=q("#top"),md=q("#modal"),toasts=q("#toasts");
 const esc=a=>String(a??"").replace(/[&<>"']/g,s=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[s]),coin=(a="")=>icon("coin",a);

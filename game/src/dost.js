@@ -1,4 +1,4 @@
-/* Do'st bilan ko'cha futboli: xona, taklif havolasi, o'yin, natija va revansh. Serverda hech narsa saqlanmaydi */
+import{T}from"./til.js";/* Do'st bilan ko'cha futboli: xona, taklif havolasi, o'yin, natija va revansh. Serverda hech narsa saqlanmaydi */
 import{Room,Net,VER}from"./net.js";import*as S from"./store.js";import{sfx}from"./audio.js";import{icon}from"./icons.js";import{normLook}from"./characters.js";import{COURTS,courtOf}from"./kochamaydon.js";
 const X=()=>window.__ctx,cl=(v,a,b)=>Math.max(a,Math.min(b,v)),esc=s=>X().esc(s),st=(f,ms)=>(window.__raw?window.__raw.st:setTimeout)(f,ms);
 let ko=false,K=null,room=null,view="",err="",note="",court=null,tm=0,op=null,cfg=null,ser=[0,0],last=null,mine=false,theirs=false,playing=false,host=false,pend=null,my=null,tn=null;/* tn: turnir o'yini, natijasi dturnir.js ga qaytadi */
@@ -68,7 +68,7 @@ const gone=()=>{const r=room;clearTimeout(tm);room=null;r&&r.close();mine=theirs
 export function match(o){tn=o;err="";cfg=null;court=o.court;o.host?hostRoom():join(o.code)}
 export function init(k){K=k;const A=window.__game.A;Object.assign(A,{dost:()=>{tn=null;sfx.click();stop();open()},"d-back":()=>{sfx.click();if(tn){const t=tn;tn=null;stop();return t.fail("")}const v=view;stop();v?draw():X().home()},"d-ko":v=>{ko=v==="1";sfx.click();draw()},"d-stop":()=>{sfx.click();if(tn){const t=tn;tn=null;stop();return t.fail("")}stop();draw()},"d-ct":v=>{court=v;draw()},"d-host":hostRoom,"d-join":()=>join(document.getElementById("dcode").value),"d-quit":()=>{sfx.click();stop();X().home()},
 "d-again":()=>{if(!room||mine)return;sfx.click();mine=true;room.send({k:"again"});clearTimeout(tm);tm=setTimeout(()=>{if(view==="res"&&mine&&!playing)gone()},45e3);tryGo()},
-"d-share":async()=>{if(!room)return;const u=`${location.origin}/?x=${room.show}`,t=`Ko'cha futboli: menga qarshi o'yna! Xona kodi ${room.show}`;try{if(navigator.share)await navigator.share({title:"Ko'cha futboli",text:t,url:u});else{await navigator.clipboard.writeText(`${t} ${u}`);X().toast("Havola nusxalandi","Do'stingizga yuboring")}}catch{}}});
+"d-share":async()=>{if(!room)return;const u=`${location.origin}/?x=${room.show}`,t=T(`Ko'cha futboli: menga qarshi o'yna! Xona kodi ${room.show}`);try{if(navigator.share)await navigator.share({title:"Ko'cha futboli",text:t,url:u});else{await navigator.clipboard.writeText(`${t} ${u}`);X().toast("Havola nusxalandi","Do'stingizga yuboring")}}catch{}}});
 /* havola yuborgani boshqa ilovaga o'tib qaytganda ulanishni tiklash */document.addEventListener("visibilitychange",()=>{if(!document.hidden&&room&&!playing)room.poke()});
 /* sahifa yopilsa, do'st uzoq kutib qolmasin */addEventListener("pagehide",e=>{if(room&&!e.persisted)room.close()});
 const x=norm(new URLSearchParams(location.search).get("x"));if(x.length===5){pend=x;try{history.replaceState(null,"",location.pathname)}catch{}st(()=>{X().closeModal();open()},300)}}
