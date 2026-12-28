@@ -175,3 +175,8 @@ Qolgan: kurashda qo'l tegishi yarmidan kam, vaziyatga mos zarba turlari.
 - Ligalar: Bronza, Kumush 1060, Oltin 1160, Olmos 1300, Afsona 1500; boshlanish 1000 ball, birinchi marta chiqqanda tanga. O'zlik `fk-on` (chaqiriq.js `reg()`/`me()`).
 - Bosh sahifada "Saqlash" o'rnida "Reyting"; bulutda saqlash sozlamalarda.
 - Navbatda faqat bir xil `VER` (net.js) dagi o'yinchilar juftlanadi.
+
+## 0.9.49
+- Reytingda kompyuter raqib: 30 s da odam topilmasa `fk_bot_new` -> `K.bot` (kocha.js `play` fx:1, qt:1) -> `fk_bot_end`. G'alaba +8, mag'lubiyat -4, 1160 (Oltin) dan yuqorida va kuniga 10 tadan keyin berilmaydi. "Kutaman" bosilsa avtomatik boshlanmaydi.
+- Reyting mavsumlari: `fk.seasons`, `fk.season_res`, `fk.roll()` (birinchi so'rov mavsumni yopadi, ball 1000 ga yarim yo'l qaytadi). `fk_season(id,key,took)`; sovg'a tangasi `SZ`, forma `RKITX` (maxsus.js, mavsum raqami bo'yicha aylanadi), telefonda oxirgi berilgani `fk-on.sn`. 1-mavsum 2027-01-31 oxirigacha, keyin har oy. `KITX` ga forma QO'SHILMAYDI (oylik yo'l modul bo'yicha aylanadi).
+- Jamoa yig'ish `src/karta.js`: 36 karta (9 maydon x 4 o'rin), egalik `fk-kocha` da: `crew` (id `k_<maydon><0-3>`), `cl` (takror darajasi 0-3), `pf` (bepul to'plam olingan), `py` (afsonasiz katta to'plamlar). Uslub (`TR`) `skill()` orqali o'yindagi `at` ga o'tadi, `bond()` bir maydondan bo'lganlarga +1..+3. To'plamlar faqat o'yin tangasiga, ehtimollar ekranda.

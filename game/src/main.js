@@ -31,7 +31,7 @@ install:async()=>{if(inst){inst.prompt();try{await inst.userChoice}catch{}inst=n
 /* ---------- o'rnatish ---------- */
 let inst=null;const ios=/iphone|ipad|ipod/i.test(navigator.userAgent),app=()=>matchMedia("(display-mode: fullscreen), (display-mode: standalone)").matches||navigator.standalone;
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();inst=e;cur==="home"&&home()});addEventListener("appinstalled",()=>{inst=null;cur==="home"&&home();toast("O'rnatildi","Telefon ekranidan oching")});
-window.__ctx={A,s:()=>null,screen:()=>cur,setScreen,esc,toast,refreshCoins,dialog,closeModal,home,hub:home,canInstall:()=>!app()&&(!!inst||ios),gift:()=>{if(S.dailyAvailable()&&cur==="home"&&md.hidden&&!document.querySelector("#pz:not([hidden])"))gift()},award:n=>{S.addCoins(n);refreshCoins()}};
+window.__ctx={A,s:()=>null,screen:()=>cur,setScreen,esc,toast,refreshCoins,dialog,closeModal,home,hub:home,canInstall:()=>!app()&&(!!inst||ios),gift:()=>{if(S.dailyAvailable()&&cur==="home"&&md.hidden&&!(window.__mt&&window.__mt())&&!document.querySelector("#pz:not([hidden])"))gift()},award:n=>{S.addCoins(n);refreshCoins()}};
 window.__game={get s(){return null},A,S,get stadium(){return w}};
 /* ---------- hodisalar ---------- */
 document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b)return;const f=A[b.dataset.act];if(!f)return;if(!["buyitem","claim"].includes(b.dataset.act))sfx.click();try{f(b.dataset.v)}catch(x){console.error(x)}});
