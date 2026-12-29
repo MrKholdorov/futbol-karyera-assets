@@ -211,3 +211,8 @@ Qolgan: kurashda qo'l tegishi yarmidan kam, vaziyatga mos zarba turlari.
 - Yangi o'yinchi: ism -> `learn.js` `tez()` (4 bosqich, `QK`, `o.qk`) -> birinchi o'yin (`nw`: aql ikki baravar past) -> `murabbiy.js` vaziyatga qarab maslahat.
 - Onlayn: `net.js` `soat()` mezbon soatini oxirgi 6 s dagi eng tez xabarlardan topadi, `yur/top_` egri chiziqli oraliq, `tek` taxmin xatosini 0.09 s da yutadi. Server orqali har xabarda ikkita holat (`c` maydoni), VER 7 o'zgarmadi, eski versiya bilan mos. Tezlik sakrashi 25.7 -> 5.3 /1000 (mezbonda 4.1), kechikish 333 -> 311 ms.
 - Mashqda `g.mi` yo'q edi, `radar/edge` har kadr xato berardi: tuzatildi.
+
+## 0.9.55: soya va ko'rinmas futbolchilar
+- Belgi (Mali-G76, telefon sinovi): O'rta/Full HD da futbolchi, chiziq, devor yo'q, faqat soyalar. Sabab: `game3d.js` da `PCFSoftShadowMap` (r0.187 da olib tashlangan), three birinchi soya kadrida turni PCF ga almashtiradi, eski material `sampler2D` da qoladi va GL 1282 bilan chizilmaydi. Soyasiz (Past) ochilib keyin soyali sifatga o'tganda chiqadi.
+- Yechim `pro.js` `soya(r)`: tur birinchi kadrdan oldin 1 (PCF), `render/compile` o'rami soya yoqilib-o'chganda har sahnaning materialini yangilaydi (`scene.userData.sy`).
+- Sinash: har chizishdan keyin `getError` sanash, ketma-ketlik `1,3,4` ni `gfx:"low"` dan boshlash. Telefon sinovi endi "chizish xatosi" ni o'zi yozadi.

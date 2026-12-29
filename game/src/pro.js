@@ -34,7 +34,10 @@ let tch=performance.now();for(const e of["pointerdown","pointermove","keydown"])
 if(touch)setInterval(()=>{const busy=inG()||window.__game&&window.__game.playing;window.__fpi=busy?0:performance.now()-tch>15e3?95:0;if(!busy&&window.__calm){try{window.__ctx.toast(...window.__calm)}catch{}window.__calm=null}},1e3);
 window.__gfx={apply,gpu:()=>{let s=gpu;if(!s&&st)try{const g=st.renderer.getContext(),e=g.getExtension("WEBGL_debug_renderer_info");s=String(g.getParameter(e?e.UNMASKED_RENDERER_WEBGL:g.RENDERER)||"")}catch{}return s},dpr:raw,set(o){Object.assign(CF,o);hd=MX;drops=good=acc=n=0;if(!o.eco)cool=window.__cool=0;window.__m60=0;apply();save()}};
 let rz=0;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(apply,250)});
-const F=ST.prototype.frame;ST.prototype.frame=function(){if(st!==this){st=this;apply()}if(cool&&cool<Date.now()){cool=window.__cool=0;apply()}shade();const t0=performance.now(),r=F.apply(this,arguments);{const q=performance.now()-t0;if(window.__bn){window.__bn.f(q);return r}warm(q)}
+/* Soya turi birinchi kadrdan oldin qo'yiladi (1 = PCFShadowMap): three uni o'yin ichida almashtirsa, eski materiallar umuman chizilmay qoladi.
+   Soya yoqilib-o'chganda har sahna (maydon, menyu, keshdagi maydon) navbatdagi chizishda o'z materiallarini yangilaydi */
+function soya(r){if(r._sy)return;r._sy=1;const m=r.shadowMap;m.type=1;for(const k of["render","compile"]){const o=r[k];r[k]=function(s,...a){if(s&&s.isScene){const e=m.enabled;if(s.userData.sy!==undefined&&s.userData.sy!==e)s.traverse(q=>{if(q.material)for(const v of[].concat(q.material))v.needsUpdate=true});s.userData.sy=e}return o.call(this,s,...a)}}}
+const F=ST.prototype.frame;ST.prototype.frame=function(){if(st!==this){st=this;soya(this.renderer);apply()}if(cool&&cool<Date.now()){cool=window.__cool=0;apply()}shade();const t0=performance.now(),r=F.apply(this,arguments);{const q=performance.now()-t0;if(window.__bn){window.__bn.f(q);return r}warm(q)}
 if((CF.gfx==="auto"||CF.gfx==="high")&&!window.__fpi){const H=CF.gfx==="high",t=performance.now(),d=t-last;last=t;if(d>0&&d<400){acc+=d;if(++n===90){const m=acc/90,tg=touch&&(H||CF.eco||CF.fps!==60&&!window.__m60)?33.4:16.7;acc=n=0;
 /* Full HD tanlangan bo'lsa, faqat o'yin rostdan qotayotganda pasayadi */
 if(H){if(m>tg*1.6&&hd>2){if(++good>=2){hd--;good=0;apply()}}else good=0}
