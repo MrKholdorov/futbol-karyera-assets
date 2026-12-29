@@ -216,3 +216,9 @@ Qolgan: kurashda qo'l tegishi yarmidan kam, vaziyatga mos zarba turlari.
 - Belgi (Mali-G76, telefon sinovi): O'rta/Full HD da futbolchi, chiziq, devor yo'q, faqat soyalar. Sabab: `game3d.js` da `PCFSoftShadowMap` (r0.187 da olib tashlangan), three birinchi soya kadrida turni PCF ga almashtiradi, eski material `sampler2D` da qoladi va GL 1282 bilan chizilmaydi. Soyasiz (Past) ochilib keyin soyali sifatga o'tganda chiqadi.
 - Yechim `pro.js` `soya(r)`: tur birinchi kadrdan oldin 1 (PCF), `render/compile` o'rami soya yoqilib-o'chganda har sahnaning materialini yangilaydi (`scene.userData.sy`).
 - Sinash: har chizishdan keyin `getError` sanash, ketma-ketlik `1,3,4` ni `gfx:"low"` dan boshlash. Telefon sinovi endi "chizish xatosi" ni o'zi yozadi.
+
+## 0.9.56: tezlik (telefon sinovi natijasi bo'yicha)
+- `pro.js` `dyn()`: o'lcham moslashuvi. 60 kadr rejimida o'rtacha kadr >17.9 ms bo'lsa, faqat rasm nuqtalari kamayadi (`dr` 1 dan 0.74 gacha), foyda bermasa asliga qaytadi (sekinlik protsessorda). Tuval faqat kadr boshida almashadi (`want`), aks holda qora kadr chiqadi. Sinash: `dyn()` ni videochip modeli bilan node da yurgizish.
+- Kirish: `match3d.js` da kirish ekrani 0.42 s dan keyin maydon qurila boshlaydi, birinchi chizish ham ekran ortida (oldin 2.3 s bekor kutilardi). Sinov kirish vaqtini `S._mt` bo'yicha o'lchaydi.
+- `sw.js`: saqlangan sahifa darhol ochiladi, yangisi orqada to'liq yuklanadi, `yangi.js` menyuda "Yangi versiya tayyor" taklifini chiqaradi. Demak yangi versiya chiqqach, birinchi ochilishda eskisi ko'rinadi.
+- `sw.js` ro'yxati endi `yangi.js` da: modullar `load` dan keyin ishga tushadi, `main.js` dagi tinglovchi hech qachon chaqirilmasdi. Mahalliy sinash: `http://fk.localhost:PORT` (xavfsiz kontekst, lekin localhost istisnosiga tushmaydi).

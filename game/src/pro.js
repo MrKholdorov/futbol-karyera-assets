@@ -18,8 +18,15 @@ top=[2,3,4,4][tier];auto=Math.min(top,CF.al??[1,2,3,4][tier]);if(!CF.f4){CF.f4=1
 const eco=()=>CF.eco||cool>Date.now();let cool=0;
 const level=()=>{if(window.__bn)return window.__bn.lv;const l=CF.gfx==="auto"?auto:{low:1,mid:3,high:hd}[CF.gfx]??MX;return eco()&&touch?Math.min(l,2):l};
 const keepA=()=>{if(CF.gfx==="auto"&&touch){CF.al=auto;save()}};
-const raw=()=>{const d=Object.getOwnPropertyDescriptor(Window.prototype,"devicePixelRatio")||{};try{return d.get?d.get.call(window):window.devicePixelRatio}catch{return window.devicePixelRatio||1}};
-function apply(){if(!st||!st.renderer)return;detect();st.fpsChecked=!0;const[px,sh,sz]=LV[level()],c=Math.max(.6,px/Math.min(innerWidth,innerHeight));window.__dprCap=c;window.__hd=level()>1?1:0;window.__lite=touch&&level()<2;b0=0;bw=[];const r=st.renderer;r.setPixelRatio(Math.min(raw(),c));r.setSize(innerWidth,innerHeight,!1);
+/* haqiqiy ekran zichligi: audio.js qo'ygan chegara vaqtincha olib turiladi */const raw=()=>{const k=window.__dprCap;window.__dprCap=99;try{return window.devicePixelRatio||1}finally{window.__dprCap=k}};
+/* O'lcham moslashuvi: 60 kadrda videochip ulgurmasa, rasm nuqtalari ozgina kamayadi (Full HD 1080 dan 800 gacha), soya va bezaklar qoladi.
+   Kamaytirish foyda bermasa (sekinlik protsessorda), qaytariladi. Tuval kadr boshida almashadi, aks holda bir kadr qora bo'lib ketadi */
+let want=0,dr=1,dl=-1,dq=null,dt_=0,dn=0,ds=0,dg=0,dup=0,dcap=1,dlk=null;
+function dyn(){const t=performance.now(),d=t-dt_;dt_=t;if(!touch||!window.__m60||!inG()||level()<2||d<=0||d>120)return;ds+=d;if(++dn<45)return;const m=ds/dn;dn=ds=0;if(dlk===st._mt)return;
+if(m>17.9&&dr<=.74){if(dq&&m>dq.m*.9){dr=dq.dr;dlk=st._mt;want=1}dq=null;dg=0}
+else if(m>17.9){dq=dq||{m,dr};if(dup){dup=0;dcap=Math.max(.74,dr-.06);dq=null}dg=0;dr=Math.max(.74,Math.round(dr*Math.min(.94,Math.max(.8,Math.sqrt(16/m)))*50)/50);want=1}
+else if(m<17.1){dup=0;dq=null;if(dr<dcap&&++dg>=36){dg=0;dup=1;dr=Math.min(dcap,dr+.06);want=1}}else dg=0}
+function apply(){if(!st||!st.renderer)return;want=0;detect();st.fpsChecked=!0;const lv=level();if(lv!==dl){dl=lv;dr=1;dq=null}const[px,sh,sz]=LV[lv],c=Math.max(.6,Math.min(px/Math.min(innerWidth,innerHeight),raw())*dr);window.__dprCap=c;window.__hd=level()>1?1:0;window.__lite=touch&&level()<2;b0=0;bw=[];const r=st.renderer;r.setPixelRatio(Math.min(raw(),c));r.setSize(innerWidth,innerHeight,!1);
 if(r.shadowMap.enabled!==!!sh){r.shadowMap.enabled=!!sh;st.scene.traverse(o=>{if(o.material)[].concat(o.material).forEach(m=>{m.needsUpdate=!0})})}
 st.scene.traverse(o=>{if(o.isDirectionalLight&&o.castShadow&&o.shadow.mapSize.x!==sz){o.shadow.mapSize.set(sz,sz);o.shadow.map&&(o.shadow.map.dispose(),o.shadow.map=null)}})}
 /* soya har ikkinchi kadrda yangilanadi: ko'zga bilinmaydi, telefon esa kamroq qiziydi */
@@ -32,16 +39,16 @@ if(touch&&navigator.getBattery)navigator.getBattery().then(b=>{const c=()=>{if(!
 /* menyuda tegilmayotganda kadrlar kamayadi */
 let tch=performance.now();for(const e of["pointerdown","pointermove","keydown"])addEventListener(e,()=>{tch=performance.now();if(window.__fpi&&!inG())window.__fpi=0},{capture:!0,passive:!0});
 if(touch)setInterval(()=>{const busy=inG()||window.__game&&window.__game.playing;window.__fpi=busy?0:performance.now()-tch>15e3?95:0;if(!busy&&window.__calm){try{window.__ctx.toast(...window.__calm)}catch{}window.__calm=null}},1e3);
-window.__gfx={apply,gpu:()=>{let s=gpu;if(!s&&st)try{const g=st.renderer.getContext(),e=g.getExtension("WEBGL_debug_renderer_info");s=String(g.getParameter(e?e.UNMASKED_RENDERER_WEBGL:g.RENDERER)||"")}catch{}return s},dpr:raw,set(o){Object.assign(CF,o);hd=MX;drops=good=acc=n=0;if(!o.eco)cool=window.__cool=0;window.__m60=0;apply();save()}};
+window.__gfx={apply,px:()=>Math.round(Math.min(innerWidth,innerHeight)*Math.min(raw(),window.__dprCap||1)),gpu:()=>{let s=gpu;if(!s&&st)try{const g=st.renderer.getContext(),e=g.getExtension("WEBGL_debug_renderer_info");s=String(g.getParameter(e?e.UNMASKED_RENDERER_WEBGL:g.RENDERER)||"")}catch{}return s},dpr:raw,set(o){Object.assign(CF,o);dl=-1;dcap=1;dlk=null;hd=MX;drops=good=acc=n=0;if(!o.eco)cool=window.__cool=0;window.__m60=0;apply();save()}};
 let rz=0;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(apply,250)});
 /* Soya turi birinchi kadrdan oldin qo'yiladi (1 = PCFShadowMap): three uni o'yin ichida almashtirsa, eski materiallar umuman chizilmay qoladi.
    Soya yoqilib-o'chganda har sahna (maydon, menyu, keshdagi maydon) navbatdagi chizishda o'z materiallarini yangilaydi */
 function soya(r){if(r._sy)return;r._sy=1;const m=r.shadowMap;m.type=1;for(const k of["render","compile"]){const o=r[k];r[k]=function(s,...a){if(s&&s.isScene){const e=m.enabled;if(s.userData.sy!==undefined&&s.userData.sy!==e)s.traverse(q=>{if(q.material)for(const v of[].concat(q.material))v.needsUpdate=true});s.userData.sy=e}return o.call(this,s,...a)}}}
-const F=ST.prototype.frame;ST.prototype.frame=function(){if(st!==this){st=this;soya(this.renderer);apply()}if(cool&&cool<Date.now()){cool=window.__cool=0;apply()}shade();const t0=performance.now(),r=F.apply(this,arguments);{const q=performance.now()-t0;if(window.__bn){window.__bn.f(q);return r}warm(q)}
+const F=ST.prototype.frame;ST.prototype.frame=function(){if(st!==this){st=this;soya(this.renderer);apply()}if(cool&&cool<Date.now()){cool=window.__cool=0;apply()}if(want)apply();shade();const t0=performance.now(),r=F.apply(this,arguments);{const q=performance.now()-t0;dyn();if(window.__bn){window.__bn.f(q);return r}warm(q)}
 if((CF.gfx==="auto"||CF.gfx==="high")&&!window.__fpi){const H=CF.gfx==="high",t=performance.now(),d=t-last;last=t;if(d>0&&d<400){acc+=d;if(++n===90){const m=acc/90,tg=touch&&(H||CF.eco||CF.fps!==60&&!window.__m60)?33.4:16.7;acc=n=0;
 /* Full HD tanlangan bo'lsa, faqat o'yin rostdan qotayotganda pasayadi */
-if(H){if(m>tg*1.6&&hd>2){if(++good>=2){hd--;good=0;apply()}}else good=0}
-else if(m>tg*1.45&&auto>0){auto--;top=Math.min(top,++drops>1?auto:top);good=0;apply();keepA()}else if(m<tg*1.12&&!eco()){if(++good>=14&&auto<top){auto++;good=0;apply();keepA()}}else good=0}}}return r};
+if(H){if(m>tg*1.6&&hd>2){if(++good>=2){hd--;good=0;want=1}}else good=0}
+else if(m>tg*1.45&&auto>0){auto--;top=Math.min(top,++drops>1?auto:top);good=0;want=1;keepA()}else if(m<tg*1.12&&!eco()){if(++good>=14&&auto<top){auto++;good=0;want=1;keepA()}}else good=0}}}return r};
 const buzz=p=>{if(CF.vib&&navigator.vibrate)try{navigator.vibrate(p)}catch{}};
 for(const[k,p]of[["goal",[40,50,40,50,120]],["error",25]]){const f=sfx[k];if(f)sfx[k]=function(){buzz(p);return f.apply(this,arguments)}}
 const css=document.createElement("style");css.textContent=`
