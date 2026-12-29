@@ -1,5 +1,5 @@
 /* Til: o'zbekcha matn sahifaga chiqishi bilan rus yoki ingliz tiliga o'giriladi. Lug'at public/til/*.json, manbasi o'zbekcha matnning o'zi */
-const H={ru:"7877df06",en:"bba3476b"},W=window;let L=W.__til||"uz",D=null,X=[],C=new Map(),U={};
+const H={ru:"d20a96e4",en:"58896141"},W=window;let L=W.__til||"uz",D=null,X=[],C=new Map(),U={};
 export const LG=[["uz","O'zbekcha"],["ru","Русский"],["en","English"]];
 const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
 /* son shakli: [гол/гола/голов] o'zidan oldingi, bo'lmasa keyingi songa qaraydi */

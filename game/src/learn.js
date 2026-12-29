@@ -18,11 +18,13 @@ export const STEPS=[
 {t:"TEZ ni ushlab turib, FINT ni istalgan tomonga suring",k:"Shift bilan Space va istalgan strelka",b:"sk",b2:"sp",a:"x",f:{t:"TEZ ni bosib yuguring, keyin barmoqni istalgan tomonga suring",b:"sp"},go(d){d.show(d.o);d.give(d.me,-8,1,0);d.place(d.o,0,1,PI)},ev(d,e){d.fint(e,["knock","cut","croq","body"],B4()?"Avval yuguring, keyin suring":"TEZ ni qo'yib yubormang")},tick(d){d.fok()}},
 {t:"TEZ ni ketma-ket ikki marta bosing: to'pni keskin itarib, qochib ketasiz",k:"Shift ni ketma-ket ikki marta bosing: keskin tegish",b:"sp",go(d){d.show(d.o);d.give(d.me,-6,1,0);d.place(d.o,-2.4,1,PI)},ev(d,e){d.fint(e,["sharp"],"TEZ ni ikki marta tez bosing")},tick(d){d.fok()}},
 {t:"OLDINGA ni bosib pastga suring: sherik bo'sh joyga yuguradi",k:"L ni ushlab, Alt + pastki strelka: sherik bo'sh joyga yuguradi",b:"th",a:"d",go(d){d.show(d.m1);d.give(d.me,-10,3,0);d.place(d.m1,0,-5,0);d.mark(d.m1)},ev(d,e){if(e.k==="kick"&&e.p===d.me)d.end(0,"OLDINGA ni bosib, pastga suring",0);else if(e.k==="call")d.cl=d.t},tick(d){if(d.cl){d.m1.tx=d.m1.x+8;d.m1.ty=d.m1.y;d.m1.sp=1;if(d.t-d.cl>1){d.cl=0;d.end(1,"Sherik yugurdi!",1)}}}},
-{t:"Himoya: KUTISH ni bosib turing, raqib yo'lini yopasiz",k:"Himoya: Space ni bosib turing, raqib yo'lini yopasiz",b:"sk",f:{t:"Himoya: joystikni qo'yib yuboring. Futbolchi o'zi raqib yo'lini yopadi",b:undefined,jw:2.8},go(d){d.show(d.o);d.give(d.o,6,-1,PI);d.place(d.me,0,1,0);d.mark(d.o);d.jw=0},tick(d,dt){if(d.g.sim.inp.jk)d.jw+=dt;if(d.jw>(V(STEPS[d.i]).jw||1.3))d.end(1,"Yo'l yopildi!",1)}},
+{t:"Himoya: KUTISH ni bosib turing, raqib yo'lini yopasiz",k:"Himoya: Space ni bosib turing, raqib yo'lini yopasiz",b:"sk",f:{t:"Himoya: joystikni qo'yib yuboring. Futbolchi o'zi raqib yo'lini yopadi",b:undefined,jw:2.8},go(d){d.show(d.o);d.give(d.o,6,-1,PI);d.place(d.me,0,1,0);d.mark(d.o);d.jw=0},tick(d,dt){if(d.g.sim.inp.jk)d.jw+=dt;if(d.jw>(V(d.L[d.i]).jw||1.3))d.end(1,"Yo'l yopildi!",1)}},
 {t:"Himoya: OLISH ni bosib turing, futbolchi o'zi to'pga boradi",k:"Himoya: J ni bosib turing, futbolchi o'zi to'pga boradi",b:"pa",go(d){d.show(d.o);d.give(d.o,4,-1,PI);d.place(d.me,-5,2,0);d.mark(d.o)},tick(d){if(d.own(d.me))d.end(1,"To'p sizda!",1)}}];
+/* birinchi kirish: eng kerakli to'rtta harakat, keyin darhol birinchi o'yin */
+export const QK=[STEPS[0],STEPS[2],STEPS[7],{t:"FINT ni bosing: raqibni aldab o'ting",k:"Space ni bosing: raqibni aldab o'ting",b:"sk",f:{t:"TEZ ni bosib, yonga suring: raqibni aldab o'tasiz",b:"sp",a:"r"},go(d){d.show(d.o);d.give(d.me,-6,0,0);d.place(d.o,-2.6,0,PI)},ev(d,e){d.fint(e,Object.keys(NM),"")},tick(d){d.fok()}}];
 /* Drill sinfiga qo'shiladigan usullar */
 export const mix={
-init_learn(){const s=this.g.sim,a=s.act;this.max=STEPS.length;this.m1=s.T[0].p[10];this.o=s.T[1].p[5];this.gk=s.T[1].p[0];this.la={};s.act=(k,pw,bf,mod)=>{if(!bf)this.la={k,pw:pw||0,mod};return a.call(s,k,pw,bf,mod)};this.fr=1},
+init_learn(){const s=this.g.sim,a=s.act;this.L=this.g.o.qk?QK:STEPS;this.max=this.L.length;this.m1=s.T[0].p[10];this.o=s.T[1].p[5];this.gk=s.T[1].p[0];this.la={};s.act=(k,pw,bf,mod)=>{if(!bf)this.la={k,pw:pw||0,mod};return a.call(s,k,pw,bf,mod)};this.fr=1},
 go_learn(){this.fr=1},
 show(...a){const s=this.g.sim;for(const p of s.all)if(p!==this.me)p.off=!a.includes(p)},
 goal(x,y){this.gl=[x,y];this.mk.visible=true;this.mk.position.set(x,1,y);this.rg.visible=true;this.rg.position.set(x,.05,y)},
@@ -31,14 +33,16 @@ at(){return this.gl&&hy(this.me.x-this.gl[0],this.me.y-this.gl[1])<1.5},
 own(p){return this.g.sim.b.own===p},
 fint(e,ks,t){if(e.k!=="feint"||e.p!==this.me||this.fo)return;ks.includes(e.kind)?(this.fo=this.t,this.fk=e.kind):this.end(0,`Bu ${NM[e.kind]||"boshqa fint"}. ${t}`,0)},
 fok(){if(this.fo&&this.t-this.fo>.95)this.end(1,(n=>n[0].toUpperCase()+n.slice(1)+"!")(NM[this.fk]),1)},
-tick_learn(dt){const q=V(STEPS[this.i]),s=this.g.sim,b=s.b;if(this.fr){this.fr=0;this.cl=0;this.gl=this.mp=this.sh=this.fo=this.ret=this.kt=null;this.la={};s.q2=s.buf=null;this.mk.visible=this.rg.visible=false;q.go(this);this.ui&&this.ui(q,TC?q.t:q.k,this.i)}
+tick_learn(dt){const q=V(this.L[this.i]),s=this.g.sim,b=s.b;if(this.fr){this.fr=0;this.cl=0;this.gl=this.mp=this.sh=this.fo=this.ret=this.kt=null;this.la={};s.q2=s.buf=null;this.mk.visible=this.rg.visible=false;q.go(this);this.ui&&this.ui(q,TC?q.t:q.k,this.i)}
 for(const p of[this.o])if(!p.off)p.stun=.5;if(this.mp){const p=this.mp;this.mk.position.set(p.x,2.75+Math.sin(this.t*5)*.08,p.y)}else if(this.gl)this.mk.position.y=1+Math.sin(this.t*5)*.12;
 q.tick(this,dt);if(this.st!=="go")return;if(this.kt&&this.t-this.kt>6||Math.abs(b.y)>33||Math.abs(b.x)>L+2&&!this.sh)this.end(0,"Yana bir marta",0)},
-ev_learn(e){if(this.st!=="go"||this.fr)return;const q=V(STEPS[this.i]);if(e.k==="kick"&&e.p===this.me)this.kt=this.t;q.ev&&q.ev(this,e);if(this.st==="go"&&e.k==="dout"&&!this.sh)this.end(0,"Yana bir marta",0)}};
+ev_learn(e){if(this.st!=="go"||this.fr)return;const q=V(this.L[this.i]);if(e.k==="kick"&&e.p===this.me)this.kt=this.t;q.ev&&q.ev(this,e);if(this.st==="go"&&e.k==="dout"&&!this.sh)this.end(0,"Yana bir marta",0)}};
 /* ---------- kirish ---------- */
 const X=()=>window.__ctx,KEY="fk-learn",get=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch{return{}}},put=o=>{try{localStorage.setItem(KEY,JSON.stringify(o))}catch{}};
 export const ask=()=>{const g=get();return!g.ask&&!g.done&&(!navigator.webdriver||!!window.__learnAsk)};
 let busy=false,next=null;
+/* yangi o'yinchi: 4 bosqichli qisqa dars, so'ng f (birinchi o'yin) */
+export async function tez(f){const c=X(),w=window.__game&&window.__game.stadium;if(busy||!ask()||!w||!w.playDrill)return f();busy=true;c.closeModal();put({...get(),ask:1});const p=window.__kp();try{await w.playDrill({kind:"learn",qk:1,name:p.name,look:p.look,kit:p.kit,oppKit:p.opp,court:p.court,lv:45,meAt:{sho:.8,pace:.6,pas:.85,dri:.8,sta:.95},reward:(_,d)=>{const n=d.ok*COIN;if(n){S.addCoins(n);c.refreshCoins()}return`Endi birinchi o'yin.${n?` +${n} tanga`:""}`}})}catch(e){console.error(e)}busy=false;f()}
 export async function start(){const c=X(),w=window.__game&&window.__game.stadium,A=window.__game.A;if(busy||!w||!w.playDrill)return;busy=true;c.closeModal();put({...get(),ask:1});const p=window.__kp();try{try{w.setBall(S.itemOf("ball",S.getMeta().sel.ball))}catch{}
 await w.playDrill({kind:"learn",name:p.name,look:p.look,kit:p.kit,oppKit:p.opp,court:p.court,lv:45,meAt:{sho:.7,pace:.6,pas:.85,dri:.7,sta:.95},reward:(_,d)=>{const g=get(),n=Math.max(0,d.ok-(g.n||0));put({...g,n:Math.max(g.n||0,d.ok),done:g.done||d.ok>=STEPS.length});if(n){S.addCoins(n*COIN);c.refreshCoins()}return`${d.ok}/${STEPS.length} bosqich bajarildi.${n?` +${n*COIN} tanga`:""}`}})}catch(e){console.error(e)}busy=false;const f=next;next=null;f?A.kocha():A.maydon()}
 /* birinchi o'yindan oldin (f: darsni rad etsa, nima bo'ladi) va bosh sahifada bir marta so'raladi */

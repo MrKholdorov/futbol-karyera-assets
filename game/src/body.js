@@ -6,6 +6,7 @@ const ea=new T.Euler,qa=new T.Quaternion,qb=new T.Quaternion,e=(x,y=0,z=0)=>qa.s
 const set=(o,k,w,x,y=0,z=0)=>o.q[k].slerp(e(x,y,z),cl(w)),add=(o,k,x,y=0,z=0)=>o.q[k].premultiply(e(x,y,z)),bend=(o,k,x)=>o.q[k].multiply(e(x));
 const bell=(t,a,b)=>t<=a||t>=b?0:Math.sin(PI*(t-a)/(b-a));
 /* aylanish farqi vektor ko'rinishida */
+const QX=new T.Quaternion;
 function rv(a,b,out){qb.copy(b).invert().premultiply(a);if(qb.w<0){qb.x=-qb.x;qb.y=-qb.y;qb.z=-qb.z;qb.w=-qb.w}const n=Math.hypot(qb.x,qb.y,qb.z);if(n<1e-6)return out.set(0,0,0);const k=2*Math.atan2(n,qb.w)/n;return out.set(qb.x*k,qb.y*k,qb.z*k)}
 const cap=(v,m)=>{const l=v.length();return l>m?v.multiplyScalar(m/l):v};
 /* Inersiya bilan ulash: eski harakatning holati va tezligi yangisiga silliq so'nib o'tadi, hech narsa muzlamaydi */
@@ -15,10 +16,10 @@ if(cut||dt<=0&&!I.n){I.on=false;I.k=key;I.n=0}
 /* zarba tugadi: oyoq shoshmasdan yerga tushadi */if(I.kk&&!s.kick)lam=Math.min(lam,12);I.kk=!!s.kick;
 /* kalit o'zgarmasa ham poza bir kadrda keskin sakrasa, shu yerdan silliq ulanadi */
 let hop=0;if(I.n>1&&key===I.k&&dt>0&&!nohop){const c=Math.cos(Math.max(.4,dt*22)/2);for(let i=0;i<N;i++)if(Math.abs(o.q[i].dot(I.T0[i]))<c){hop=1;break}}
-if(I.n>1&&(hop||key!==I.k)&&dt>0){if(hop)lam=Math.max(lam,18);I.on=true;I.t=0;I.l=lam;I.nv=1;for(let i=0;i<N;i++){cap(rv(I.L0[i],I.L1[i],I.w[i]).divideScalar(I.dt||dt),11);rv(I.L0[i],o.q[i],I.x[i])}
+if(I.n>1&&(hop||key!==I.k)&&dt>0){if(hop)lam=Math.max(lam,18);I.on=true;I.t=0;I.l=lam;I.nv=1;for(let i=0;i<N;i++){cap(rv(I.L0[i],I.L1[i],I.w[i]).divideScalar(I.dt||dt),11);/* almashish kadrida ham harakat davom etadi: tana bir kadr qotib qolmaydi */const wl=I.w[i].length();QX.copy(I.L0[i]);if(wl>1e-4)QX.premultiply(qa.setFromAxisAngle(v1.copy(I.w[i]).divideScalar(wl),wl*dt));rv(QX,o.q[i],I.x[i])}
 /* tos dunyodagi joyida qoladi (darvozabon turganda ildiz siljiydi) */
 v1.copy(I.p0);const dx=I.r.x-R.position.x,dz=I.r.z-R.position.z;if(Math.hypot(dx,dz)>.35&&Math.hypot(dx,dz)<3){v2.copy(I.p0).applyAxisAngle(Y,I.y).multiplyScalar(R.scale.x);v2.x+=dx;v2.z+=dz;v2.divideScalar(R.scale.x).applyAxisAngle(Y,-s.yaw);v1.copy(v2);I.l=Math.min(lam,9)}
-I.px.copy(v1).sub(o.p);cap(I.pw.copy(I.p0).sub(I.p1).divideScalar(I.dt||dt),2.5)}
+I.px.copy(v1).sub(o.p);cap(I.pw.copy(I.p0).sub(I.p1).divideScalar(I.dt||dt),2.5);I.px.addScaledVector(I.pw,dt)}
 else if(I.on&&dt>0){I.t+=dt;if(I.nv){I.nv=0;for(let i=0;i<N;i++){rv(o.q[i],I.T0[i],v1).divideScalar(dt);cap(I.v[i].copy(I.w[i]).sub(v1),11)}cap(I.pv.copy(I.pw).sub(v1.copy(o.p).sub(I.t0).divideScalar(dt)),2.5)}}
 I.k=key;for(let i=0;i<N;i++)I.T0[i].copy(o.q[i]);I.t0.copy(o.p);
 if(I.on){const l=I.l,E=Math.exp(-l*I.t),t=I.t;if(l*t>7)I.on=false;else{for(let i=0;i<N;i++){v1.copy(I.x[i]);if(!I.nv)v2.copy(I.v[i]).addScaledVector(I.x[i],l),v1.addScaledVector(v2,t);v1.multiplyScalar(E);const a=v1.length();if(a>1e-5)o.q[i].premultiply(qa.setFromAxisAngle(v1.divideScalar(a),a))}

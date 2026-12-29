@@ -1,5 +1,5 @@
 // Motion capture player animation. Clips: mocap.cs.cmu.edu (NSF EIA-0196217).
-import*as T from"three";import{cad}from"./sim.js";import{mirror,feet,yotma}from"./feet.js";import{blend,drive,recv,trip,tumble,keep,kvar}from"./body.js";import{plan,strafe,resid,body,fallDir}from"./moves.js";import{leap,kicks,setp}from"./aksh.js";import{fpose,phase}from"./fint.js";import{nishon,hug,rung,KINDS}from"./nishon.js";import{hands}from"./qol.js";import{rost}from"./gavda.js";import{O as OL,egil}from"./suyak.js";import{gait as manner,rest,pose2}from"./uslub.js";
+import*as T from"three";import{cad}from"./sim.js";import{mirror,feet,yotma}from"./feet.js";import{blend,drive,recv,trip,tumble,keep,kvar}from"./body.js";import{plan,strafe,resid,body,fallDir}from"./moves.js";import{leap,kicks,setp}from"./aksh.js";import{fpose,phase}from"./fint.js";import{nishon,hug,rung,KINDS}from"./nishon.js";import{hands}from"./qol.js";import{rost}from"./gavda.js";import{silliq}from"./silliq.js";import{O as OL,egil}from"./suyak.js";import{gait as manner,rest,pose2}from"./uslub.js";
 const NB=13,B=["hips","torso","head","armL","foreL","armR","foreR","legL","shinL","legR","shinR","footL","footR"];
 const PI=Math.PI,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=x=>{x=cl(x);return x*x*(3-2*x)},lerp=(a,b,t)=>a+(b-a)*t;
 const Y=new T.Vector3(0,1,0),DN=new T.Vector3(0,-1,0);
@@ -9,8 +9,12 @@ class Pose{constructor(){this.q=[];for(let i=0;i<NB;i++)this.q.push(new T.Quater
 copy(o){for(let i=0;i<NB;i++)this.q[i].copy(o.q[i]);this.p.copy(o.p);return this}
 mix(o,t){if(t<=0)return this;for(let i=0;i<NB;i++)this.q[i].slerp(o.q[i],t);this.p.lerp(o.p,t);return this}}
 /* yozuvdagi nuqsonlar: tez yugurish oxirida tos 19 sm sakraydi (ikkinchi yarim qadam birinchisiga teng), tik turishda bosh orqasigacha buriladi */
+/* yozuvdagi titrash: davriy yurish kliplari vaqt bo'yicha tekislanadi. Ikki bosqichli (2S-S*S), shuning uchun qadam kengligi yo'qolmaydi */
+function tekis(n,sg,J){const c=C[n],N=c.n,R=Math.ceil(sg*3),g=[];let W=0;for(let i=-R;i<=R;i++){const w=Math.exp(-i*i/(2*sg*sg));g.push(w);W+=w}
+for(const j of J){const o=j<13?j*4:52+j-13,w=j<13?4:1,A=[];for(let i=0;i<N;i++){const x=c.o+i*S55+o,v=[];for(let k=0;k<w;k++)v.push(D[x+k]);if(w===4){const m=Math.hypot(...v)||1,p=A[i-1],s=p&&v.reduce((a,e,k)=>a+e*p[k],0)<0?-1:1;for(let k=0;k<4;k++)v[k]*=s*16384/m}A.push(v)}
+const S=X=>X.map((v,i)=>v.map((_,k)=>{let a=0;for(let z=-R;z<=R;z++){const q=X[((i+z)%N+N)%N];const s=w===4&&q.reduce((e,t,y)=>e+t*v[y],0)<0?-1:1;a+=g[z+R]*q[k]*s}return a/W})),S1=S(A),S2=S(S1);for(let i=0;i<N;i++){const x=c.o+i*S55+o;for(let k=0;k<w;k++)D[x+k]=Math.round(cl(2*S1[i][k]-S2[i][k],-32767,32767))}}}
 function mend(){const c=C.sprint,h=c.n/2;for(let i=Math.floor(c.n*.8);i<c.n;i++){const x=c.o+i*S55+53,y=c.o+(i-h)*S55+53;if(Math.abs(D[x]-D[y])>240)D[x]=D[y]}
-for(const k of["idle2","joy"]){const c=C[k];if(!c)continue;for(let i=0;i<c.n;i++){const x=c.o+i*S55+8;qa.set(D[x],D[x+1],D[x+2],D[x+3]);const m=qa.length()||1;qa.normalize();if(qa.w<0)qa.set(-qa.x,-qa.y,-qa.z,-qa.w);const a=2*Math.acos(Math.min(1,qa.w));if(a>.8){qb.identity().slerp(qa,(.8+(a-.8)*.12)/a);D[x]=qb.x*m;D[x+1]=qb.y*m;D[x+2]=qb.z*m;D[x+3]=qb.w*m}}}}
+tekis("sprint",1.7,[1,2,3,4,5,6,7,8,9,10,11,12]);tekis("sprint",1.2,[0,13,14,15]);for(const k of["run","jog"])tekis(k,1.3,[1,2,3,4,5,6,7,8,9,10,11,12]);tekis("walk",.9,[3,4,5,6,7,8,9,10,11,12]);for(const k of["idle2","joy"]){const c=C[k];if(!c)continue;for(let i=0;i<c.n;i++){const x=c.o+i*S55+8;qa.set(D[x],D[x+1],D[x+2],D[x+3]);const m=qa.length()||1;qa.normalize();if(qa.w<0)qa.set(-qa.x,-qa.y,-qa.z,-qa.w);const a=2*Math.acos(Math.min(1,qa.w));if(a>.8){qb.identity().slerp(qa,(.8+(a-.8)*.12)/a);D[x]=qb.x*m;D[x+1]=qb.y*m;D[x+2]=qb.z*m;D[x+3]=qb.w*m}}}}
 const qa=new T.Quaternion,qb=new T.Quaternion,qc=new T.Quaternion,ea=new T.Euler,va=new T.Vector3,vb=new T.Vector3,vc=new T.Vector3;
 const S55=55,HP=new T.Vector3(0,-.165,-.015);
 function samp(name,t,out,ph){const c=C[name];let f=ph!==undefined?((ph%1)+1)%1*c.n:t*c.fps;let i,j,a;
@@ -195,5 +199,5 @@ if(k!=="dive"&&(s.lp_||s.lr_)){o.q[1].premultiply(e(qa,0,0,-s.lr_*.3));o.q[2].pr
 const spin=(fk==="roul"?q.fx*PI*2*ss(fu):0)+(s.tw||0);R.rotation.order="YXZ";R.rotation.set(k==="dive"?0:s.lp_,s.yaw+spin,k==="dive"?0:s.lr_);{const kk_=s.kick?s.kick.id:0,key=s.k+m+kk_+(k||"")+(k?q.aid:"")+(k?"":q.cue||"")+(q.hold?1:0)+(k?"":(s.mv?s.mv.id:"")+(s.loc||"")+(s.loc==="s"?s.lg:""));blend(s,o,key,kk?cl(4/Math.max(.08,q.w),16,34):k==="dive"||k==="fall"||k==="slide"?20:k==="feint"||k==="tackle"||q.cue?19:11,dt,R,q.cut||s.jmp,!!kk);if(k!=="dive"&&k!=="bike"&&k!=="dhead"&&k!=="slide"||dv&&s.ld&&(s.ld.vr!=="dive"&&s.ld.vr!=="one"||s.ld.af>.55)){if(k==="fall"&&!fv){const u=ss(q.at/.25)*(1-ss((q.at-q.ad+.7)/.35));o.q[11].slerp(e(qa,1.15,0,0),u);o.q[12].slerp(e(qa,1.15,0,0),u)}const lo=k==="fall"?0:foot(a,o);if(lo<-.015)o.p.y-=lo+.015}}
 if(!still&&i<22)rost(o,s,q,k,dt,i,ball&&ball.position,R);if(k!=="cele"&&k!=="sad")feet(a,s,q,dt,ball&&ball.position);
 /* yiqilgan, sakrab tushgan va turayotgan tana yer ustida qoladi */{const y=k==="fall"||k==="slide"||(k==="bike"||k==="dhead")&&q.at>.3||dv&&s.ld&&s.ld.af>0;s.yt=q.cut?0:y?.45:Math.max(0,(s.yt||0)-dt);if(s.yt>0)yotma(o,dv&&s.ld&&s.ld.hug?0:1)}
-hands(a,s,q,dt,k,ball&&ball.position);write(a,s)}
+hands(a,s,q,dt,k,ball&&ball.position);if(!window.__nosil)silliq(s,k,dt,q.cut||s.jmp);write(a,s)}
 export const hasClips=()=>!!D;

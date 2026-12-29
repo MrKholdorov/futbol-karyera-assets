@@ -202,3 +202,12 @@ Qolgan: kurashda qo'l tegishi yarmidan kam, vaziyatga mos zarba turlari.
 ## 0.9.53: telefon
 - `pro.js`: telefon tik burilsa yakka o'yin pauzaga tushadi (onlaynda emas, faqat burilish yozuvi chiqadi). O'yin payti va xona ochiq turganda `navigator.wakeLock` ekranni yoqiq ushlaydi, pauza va menyuda qo'yib yuboradi. Xonalar `window.__rm` ga "ochiqmi" funksiyasini qo'shadi (`dost.js`, `guruh.js`).
 - Barmoq sinovi CDP bilan: `touchEnd` ichida ko'tarilgan barmoq yuboriladi, qolgani emas. Surishlar kutmasdan yuboriladi, aks holda sekin sinov brauzerida fint chiqmaydi. Sinov brauzeri wakeLock ga ruxsat bermaydi, soxtasi qo'yiladi.
+
+## 0.9.54: silliqlik, sheriklar aqli, darvozabon, qiyinlik, onlayn, birinchi o'yin
+- `silliq.js`: har bo'g'imning burchak tezligi o'sishini cheklaydi (`mocap.js` `live()` oxirida, yozishdan oldin); `tekis()` yugurish kliplarini silliqlaydi; `body.js` `blend()` poza tezligini davom ettiradi. Har 10 000 kadr-bo'g'imda siltanish 388/287/226 -> 146-172.
+- `aql.js`: `ochil` (bo'sh joyga ochilish, pasdan keyin yugurish), `qayt` (hujumdan keyin himoyaga qaytish). `kochasim.js` `support/defend` chaqiradi.
+- Darvozabon (`sim.js` `keeper/parry`, faqat katak maydon): yakkama-yakka tanlov `p.oo`, zarbadan oldingi moyillik `p.ln`, chetga qaytarish `dv.mg`.
+- Qiyinlik: `kocha.js` `QS/QD` jadvali (maydon bo'yicha kuch va aql). Bot g'alabasi 92 % dan 56 % gacha, oxirgi sardor 27 %. `Z.ls` ketma-ket mag'lubiyatlar: 3 tadan keyin (birinchi g'alabagacha 1 tadan) raqib yumshaydi va bu ekranda aytiladi.
+- Yangi o'yinchi: ism -> `learn.js` `tez()` (4 bosqich, `QK`, `o.qk`) -> birinchi o'yin (`nw`: aql ikki baravar past) -> `murabbiy.js` vaziyatga qarab maslahat.
+- Onlayn: `net.js` `soat()` mezbon soatini oxirgi 6 s dagi eng tez xabarlardan topadi, `yur/top_` egri chiziqli oraliq, `tek` taxmin xatosini 0.09 s da yutadi. Server orqali har xabarda ikkita holat (`c` maydoni), VER 7 o'zgarmadi, eski versiya bilan mos. Tezlik sakrashi 25.7 -> 5.3 /1000 (mezbonda 4.1), kechikish 333 -> 311 ms.
+- Mashqda `g.mi` yo'q edi, `radar/edge` har kadr xato berardi: tuzatildi.
