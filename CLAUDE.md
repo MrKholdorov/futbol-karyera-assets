@@ -230,3 +230,10 @@ Qolgan: kurashda qo'l tegishi yarmidan kam, vaziyatga mos zarba turlari.
 - O'lchov (AI-AI, 60 o'yin eski / 24-30 yangi): hech kim ochiq emas 41 -> 33 %, uchburchak bor 15 -> 19.5 %, devorcha 5.5 -> 8.1, uchburchak pas 2.5 -> 4.1, gol 3.2 -> 3.3.
 - Darvozabon `darv.js`: `past` (xavfga qarab turish, `snapP` `gd`), `kuchq` (kuch qadami), `otishT/otishQ` (roll <10 m, jav <15.5 m, over uzoq). `net.js` SK ro'yxati OXIRIGA `roll,jav,over` qo'shildi, VER 7. Yaqin baland to'pga (ad<.95, ky>.7) yotmaydi.
 - Sharh: `phrases.js`, `comm.js` qayta yozildi, `/snd/comm10.bin` (545 bo'lak).
+
+## 0.9.58: penalti, shtraf va darvozabonning oyog'i
+- `standart.js` (yangi, faqat poza): `tepish` (to'xtagan to'pga zarba, kalit pozalar `ZR` + tur bo'yicha power/fin/chip/low), `voley` (darvozabon yon voleyi `gvol`), `tayyor` (tepuvchi nafas olib, to'p va darvozaga qaraydi), `chiziq` (penaltida chiziqda tebranadi, yugurganda past o'tiradi), `qoyish` (to'pni yerga qo'yish). `match3d.js` `stdOf` snapga `std` beradi, `mocap.js` chaqiradi.
+- `zarba.js`: `ogish` (og'ish, halqa kattaligi ham shundan), `PZ` .57-.71 eng aniq oraliq, yugurish 3.3 m .78 s (penalti) / 2.7 m .62 s, siltash .24 s (`S.sw` tanani to'pga olib keladi). `plan(...,ns)`: burama devorni aylanib o'tadigan aylanishni izlaydi, chip devorda 2.24 m dan o'tadigan yo'lni. `svs`: jarimada ehtimol tepilgan paytda BIR marta hisoblanadi (`R.pv`, `S.ky`, `S.ft`); aks holda darvozabon yurib kelib, burchak zarbasi ham olinardi. Devor to'p o'tguncha joyida turadi (oldin yurib kelib yuqoridan o'tgan to'pni to'sardi).
+- Standart zarba kutilayotganda himoyachi tugmalari ishlamaydi (darvozabon sirpanib yiqilardi). Penaltida chetga ketgan to'pga ham sakraydi (`mis`).
+- Darvozabon: `sim.js` `doFoot(p,m,"put"|"vol"|"drop")`, `kochasim.js` `gkout` tanlaydi. `net.js` SK oxiriga `put,gvol`. Qo'lda to'p: FINT = yerga qo'yish, uzoq PAS = voley.
+- O'lchov: penalti burchak 74 -> 78 % past, 80 -> 87 % tepa; jarima ochiq burchak 24-33 -> ~45-60 %; burama devor chetidan 3-18 -> ~55 %; AI jarima 19-25 -> 21-35 %. Darvozabon oyoqda ~2 / qo'lda ~1.9 (oldin 0.04 / hammasi qo'lda). O'yinda gol 3.0-3.2 (o'zgarmadi).
