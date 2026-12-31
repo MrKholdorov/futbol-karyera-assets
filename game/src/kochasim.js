@@ -66,9 +66,11 @@ defend(T){super.defend(T);qayt(this,T,LK,WK)}
 box(at){if(this.phase!=="play"||this.drill)return;const b=this.b,O=this.T[1-at],d=this.T[at].dir,gx=d*LK,K=O.p[0];if(hy(gx-b.x,b.y)<10&&(hy(K.x-gx,K.y)>3||K.act==="dive")){let m=null,e=8;for(const p of O.p){if(p.off||p.gk||p.act||p.prs===1||this.hm(p))continue;const q=hy(p.x-gx,p.y-b.y*.3);if(q<e){e=q;m=p}}if(m){m.tx=gx-d*.7;m.ty=cl(b.y*.35,-1.1,1.1);m.sp=1}}}
 xg(x,y,d){const D=hy(d*LK-x,y),a=Math.abs(Math.atan2(GK_-y,d*LK-x)-Math.atan2(-GK_-y,d*LK-x)),an=Math.min(a,PI*2-a);return cl(an*1.25*Math.exp(-D/13))}
 /* darvozabon to'pni qanday oshiradi: tinch bo'lsa yerga qo'yib oyoqda, uzoqqa oyoq bilan, qolganini qo'lda */
-gkout(p,m){const O=this.T[1-p.t],D=hy(m.x-p.x,m.y-p.y),pr=this.near(O,p.x,p.y)[1],r=this.lane(p.x,p.y,m.x,m.y,1-p.t),z=this.rnd(),F=p.kp===0?.62:p.kp===2?.35:.48;if(pr>3.6&&D<17&&r<.4&&z<F*1.15)return this.doFoot(p,m,"put");
-/* oldinda yolg'iz sherik bo'lsa, tez hujum: uzoq oyoq pasi */let q=null,bv=.35;for(const n of this.T[p.t].p){if(n.off||n.gk||n===p)continue;const e=hy(n.x-p.x,n.y-p.y),o=this.near(O,n.x+n.vx*.8,n.y+n.vy*.8)[1];if(e<10.5||e>32||o<1.5)continue;const v=o*.3+e*.02-(1-F)*.4+this.rnd()*.6;if(v>bv){bv=v;q=n}}
-if(q&&this.rnd()<.3+.5*F)m=q;const d=hy(m.x-p.x,m.y-p.y);if(d>10.5&&(m===q||r>.35||this.rnd()<F))return this.doFoot(p,m,d>21?"drop":"vol");return this.doHand(p,m)}
+gkout(p,m){const O=this.T[1-p.t],D=hy(m.x-p.x,m.y-p.y),pr=this.near(O,p.x,p.y)[1],r=this.lane(p.x,p.y,m.x,m.y,1-p.t),z=this.rnd(),F=p.kp===0?.62:p.kp===2?.35:.48;
+/* tez hujum: oldinga chopgan sherik bo'shagan bo'lsa, uzoq voley. U yetib borguncha ozgina kutadi */if(p.kv===undefined||p.kvt!==this.kb){p.kv=this.rnd()<.3+.6*F;p.kvt=this.kb}
+if(p.kv){let q=null,bv=-9;for(const n of this.T[p.t].p){if(n.off||n.gk||n===p)continue;/* to'p tushadigan joyga kim birinchi yetadi */const e0=hy(n.x-p.x,n.y-p.y),t=cl(.36+e0*.04,.75,2.7)*.8,nx=n.x+n.vx*t,ny=n.y+n.vy*t,e=hy(nx-p.x,ny-p.y);if(e<11||e>21)continue;const tm=this.rt(n,nx,ny);let to=9;for(const q of O.p)if(!q.off)to=Math.min(to,this.rt(q,nx,ny));if(to-Math.min(tm,t)<.12)continue;const v=Math.min(to-tm,1.2)+e*.04;if(v>bv){bv=v;q=n}}
+if(q){p.kv=false;return this.doFoot(p,q,hy(q.x-p.x,q.y-p.y)>21?"drop":"vol")}if(p.hold<2.1&&pr>1.6){p.think=.12;return}p.kv=false}
+if(pr>3.6&&D<17&&r<.4&&z<F*1.15)return this.doFoot(p,m,"put");if(D>10.5&&(r>.35||this.rnd()<F))return this.doFoot(p,m,D>21?"drop":"vol");return this.doHand(p,m)}
 /* ---------- sun'iy aql ---------- */
 brain(p){const T=this.T[p.t],O=this.T[1-p.t],d=T.dir,b=this.b,sk=this.hu(p.t)?.6:lerp(.3,1.25,this.diff),[on,pr]=this.near(O,p.x,p.y,null,true),set=this.phase==="set"?this.set.type:null,mates=T.p.filter(m=>m!==p&&!m.off);if(!mates.length&&p.gk)return;
 if(set&&this.set.aim&&this.aimd(this.set)){if(this.set.ru)return;const D=hy(d*LK-p.x,p.y);if(set==="pen"||this.rnd()<cl(1.32-D*.045,.4,.92))return this.aimAI(p);return this.run(p,.24,this.set.a0,()=>{this.set.pas=1;this.brain(p)})}
@@ -90,6 +92,7 @@ doWall(p,dx,dy){const b=this.b;if(p.act||b.held||this.phase!=="play")return fals
 p.pa=Math.atan2(s*B[1],g*B[0]);p.sk="outs";p.f0=p.f;return this.kick(p,"pass",.08,z=>{z.vx=g*B[0];z.vy=s*B[1];z.tgt=p;this.dw={p,t:this.t};p.bst=1.1;p.cool=.2})}
 /* ---------- foydalanuvchi ---------- */
 act(k,pw=0,buffered,mod,tm=this.human){const T=this.tu(tm),p=this.cp(tm),b=this.b;if(!p||this.phase==="dead"||this.over)return;if(this.aimAct(k,pw,mod,tm))return;
+/* darvozabon qo'lidan UZUN: kuch masofani beradi. O'rtachaga yon voley, undan uzoqqa tushirib tepish */if(k==="long"&&mod!=="drv"&&b.own===p&&b.held&&p.gk&&!p.act&&this.phase==="play"){const[x,y]=this.stickDir(p),R=11+19*cl(pw),q=this.longPlan(p,x,y,R),m=q&&Math.abs(hy(q.x-p.x,q.y-p.y)-R)<7?q:null,X=cl(p.x+x*R,-LK+2.5,LK-2.5),Y=cl(p.y+y*R,-WK+2,WK-2),D=m?hy(m.x-p.x,m.y-p.y):hy(X-p.x,Y-p.y);p.f=Math.atan2((m?m.y:Y)-p.y,(m?m.x:X)-p.x);return this.doLong(p,X,Y,m,{gk:D>21?"drop":"vol",k:mod==="hi"?1.3:D>21?1.05:.8})}
 if(b.own===p&&this.phase==="play"&&!b.held&&!p.act){if(k==="pass"&&mod==="wall"){const[x,y]=this.stickDir(p);if(this.doWall(p,x,y))return;mod=undefined}
 if(k==="long"){const[x,y]=this.stickDir(p),R=8+14*pw,m=this.longPlan(p,x,y,R);if(mod==="drv")return super.act("pass",Math.max(.5,pw),buffered,undefined,tm);const X=cl(p.x+x*R,-LK+2.5,LK-2.5),Y=cl(p.y+y*R,-WK+2,WK-2);return this.doLong(p,X,Y,m,{hi:mod==="hi"})}
 if(k==="skill"&&mod==="wall"){const[x,y]=this.stickDir(p);return this.doWall(p,x,y)}}

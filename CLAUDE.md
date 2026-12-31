@@ -237,3 +237,9 @@ Qolgan: kurashda qo'l tegishi yarmidan kam, vaziyatga mos zarba turlari.
 - Standart zarba kutilayotganda himoyachi tugmalari ishlamaydi (darvozabon sirpanib yiqilardi). Penaltida chetga ketgan to'pga ham sakraydi (`mis`).
 - Darvozabon: `sim.js` `doFoot(p,m,"put"|"vol"|"drop")`, `kochasim.js` `gkout` tanlaydi. `net.js` SK oxiriga `put,gvol`. Qo'lda to'p: FINT = yerga qo'yish, uzoq PAS = voley.
 - O'lchov: penalti burchak 74 -> 78 % past, 80 -> 87 % tepa; jarima ochiq burchak 24-33 -> ~45-60 %; burama devor chetidan 3-18 -> ~55 %; AI jarima 19-25 -> 21-35 %. Darvozabon oyoqda ~2 / qo'lda ~1.9 (oldin 0.04 / hammasi qo'lda). O'yinda gol 3.0-3.2 (o'zgarmadi).
+
+## 0.9.59: devor ustidan zarba va darvozabonning uzoq voleyi
+- `zarba.js` `plan` chip: burchak pastdan balandga ko'tariladi, har burchakka tezlik topiladi, devorda (WD-.85 va WD+.45) 2.2 m dan o'tadigan eng TEZ yo'l olinadi. Sekin va juda baland yo'l yaramaydi: himoyachi chiziqqa yetib qaytaradi. Oldin tezlikdan burchak qidirilib, yaqin nuqtalarda devordan past yo'l qolardi (devor 23-47 %), endi 9 nuqtada 0 %.
+- Darvozabon to'pni ushlasa, `aql.js` `ochil` bitta sherikni (`s.kb`) darhol oldinga, bo'sh qanotga chopdiradi. `kochasim.js` `gkout`: `p.kv` (kutish, eng ko'pi 2.1 s), to'p tushadigan joyga raqibdan oldin yetadigan sherikka voley.
+- Odam UZUN (qo'lda to'p): `Kocha.act` boshida, kuch = masofa (11-30 m), 21 m gacha voley, undan uzoq drop. Oldin bu holat `sim.js` ga tushib, kuch hisobga olinmasdi.
+- O'lchov: voley 0.23 -> 1.37 ta/o'yin, UZUN sherikka yetishi 58 -> 93-100 %, gol 2.7-3.3 (o'zgarmadi), 7-maydon AI g'alabasi 54 -> 68 % (N=96, farq chegarada).
