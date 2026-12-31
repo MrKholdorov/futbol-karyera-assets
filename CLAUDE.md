@@ -257,3 +257,9 @@ Qolgan: kurashda qo'l tegishi yarmidan kam, vaziyatga mos zarba turlari.
 - `emblema.js`: kod `shakl-naqsh-belgi-r1-r2-r3[-HARF]`, `auto(nom)` raqiblarga. O'yinchi: Jamoam > Ko'rinish > Nom va emblema (`mavsum.js`), `fk-kocha.em`, `tn` erkin matn (14 belgi). Forma ko'kragida, tabloda, jadvalda, natijada; do'stga `kit.em` orqali boradi.
 - Hayqiriq: `/snd/hq/<nom>.mp3` (41 nom + `_biz`, `_olga`, `_gol`), `tribuna.js` `hstep`: boshida, bizning goldan keyin, hujumda (`xavf`) kuchayadi. Oldin ko'cha o'yinida `TB.start` umuman chaqirilmasdi. Yozilmagan nomga `_biz`, sharhda "Bizning yigitlar".
 - `/snd/comm12.bin` (743 bo'lak) = comm11 + 36 nom x 2 ohang + 3 gap.
+
+## 0.9.62: sardorlar uslubi, penalti dueli, hikoya, yangilanish
+- `src/sardor.js`: `USL` har maydonning uslubi (nomi, nima qiladi, qanday yengiladi, son qiymatlari); sardor to'liq (1), qolganlar .45. Qarorlar `kochasim.js` da. Metro uslubini har 34 s da almashtiradi (`uslub` hodisasi).
+- Penalti dueli: `Kocha({pen:true})`, tez o'yin 3-tur, do'st xonasida 4-qoida (`cfg.pen`), net VER 8. Natija doiralari `src/penalti.js`. Duelda `fk-kocha` g'alaba statistikasi yozilmaydi.
+- Hikoya: `src/hikoya.js`, `BOB[maydon]` {a,p,w,l}; ko'rilgani `Z.hk` da. `fk-cfg.hk===0` sahnalarni o'chiradi (faqat sinovlar uchun). Matn qo'shilsa `node mc/til/hk.mjs` tarjimasi borligini tekshiradi.
+- Yangilanish: `sw.js` endi avval tarmoqdan ochadi (2,5 s kutadi), keyin saqlanganidan. Sozlamalarda versiya va "Tekshirish". Sinov: `mc/b15/sw/t.cjs eski yangi` (fk.localhost orqali).

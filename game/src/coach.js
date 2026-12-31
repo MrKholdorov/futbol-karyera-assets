@@ -18,7 +18,7 @@ const css=document.createElement("style");css.textContent=`
 #mc.pls .cm{opacity:0!important}#mc.pls .hp{top:calc(env(safe-area-inset-top,0px) + 108px)}#mc.pls .bn{top:calc(env(safe-area-inset-top,0px) + 112px)!important}
 #mc .so{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 62px);transform:translateX(-50%);display:grid;grid-template-columns:auto auto auto;gap:5px 12px;align-items:center;background:rgba(21,22,24,.86);padding:8px 14px;border-radius:0;font:700 13.500px/1 KF,KB,sans-serif;pointer-events:none}
 #mc .so i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:4px;border:2px solid rgba(255,255,255,.45)}#mc .so i.y{background:#5fe08a;border-color:#5fe08a}#mc .so i.n{background:#ff6b7c;border-color:#ff6b7c}#mc .so b{font-size:17px}
-#mc.sot .cm{display:none}
+#mc.sot .cm{display:none}#mc.duel .so{left:auto;right:calc(env(safe-area-inset-right,0px) + 12px);transform:none;top:calc(env(safe-area-inset-top,0px) + 10px);padding:6px 11px;gap:5px 10px;font-size:13px}#mc.duel.cut .so{visibility:hidden}#mc.duel .so b{display:none}#mc.duel .so{grid-template-columns:auto auto}
 #mc .sb{width:min(680px,calc(100% - 136px))!important}
 #mc .sb .cols{display:grid;grid-template-columns:1.25fr 1fr;gap:14px}
 #mc .sb h4{margin:6px 0 4px;font:700 13px/1.2 KF,KB,sans-serif;color:#5c5a53}
