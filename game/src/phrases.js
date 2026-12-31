@@ -11,6 +11,8 @@ long:["{p}, uzun pas!","{p}, butun maydon bo'ylab uzatdi!"],
 clear:["{p}, xavfdan uzoqlashtirdi!"],
 chest:["{p}, ko'kragi bilan oldi! Yumshoq, paxtadek!"],
 claim:["Darvozabon to'pni oldi.","Darvozabon o'yinni tinchlantirdi."],
+/* raqib odatingizni payqadi */
+orgg:["Darvozabon bu burchakni yodlab oldi! Boshqa tomonga tepish kerak!"],orgf:["Bu fintni o'rganib olishdi! Endi boshqasi kerak!"],orgq:["Raqib shu qanotni yopib qo'ydi! O'yinni boshqa tomonga burish kerak!"],
 /* {b} biz, {r} raqib: ba'zan nomi, ba'zan "Bizning yigitlar" / "Raqib". {B} {R}: har doim nomi. Ular ham ism kabi gap boshida turadi */
 ball:["{b}, to'pni aylantiryapti.","{b}, shoshilmay o'ynayapti.","{b}, to'pni boshqaryapti."],
 ballo:["{r}, to'pni nazorat qilyapti.","{r}, hujum tayyorlayapti."],
@@ -121,7 +123,7 @@ GOL31:"GO-O-O-O-OL! Oxirgi soniyalarda!|GOOOOOOOOOOOOL! Oxirgi soniyalarda! Oxir
 GOL32:"OLTIN GO-O-O-O-OL! G'alaba bizniki!|GOOOOOOOOOOOOL! Oltin gol! Oltin gol! Tamom! G'alaba! G'alaba bizniki! G'alaba!",
 GOL33:"GO-O-O-O-OL! Olovli gol, ikkita!|GOOOOOOOOOOOL! Olovli gol! Ikkita hisoblanadi! Ikkita! Yondirdi! Yondirib yubordi!"}).map(([k,v])=>[k,v.split("|")]));
 /* ohang guruhlari: ovoz shu bo'yicha yoziladi va ijro tezligi, balandligi shundan olinadi. 0 suhbat, 1 ko'tarilish, 2 hayqiriq, 3 gol, 4 dard */
-export const STL={};for(const[n,s]of[[1,"thr cross combo counter attack defend wing run inter tack slide duel bump tackme step roul drag cut sharp knock rain elast croq body fake block defl foul fk pen start last lastl lastw sec replay eq lead more less lesso ast g2 so teams midw fko open"],[2,"saveo box one shot close far fin power chip volley bike head dhead save savem hold post near over panna dwall olov olovo oltin gpen gfk ghead gfar gbike gvol gchip g3 g4 sogoal sowin win og penmiss"],[3,"goal goalme glate ggold gfire"],[4,"goalop eqo leado moreo lose solose wide pentk openo"]])for(const k of s.split(" "))STL[k]=n;
+export const STL={};for(const[n,s]of[[1,"thr cross combo counter attack defend wing run inter tack slide duel bump tackme step roul drag cut sharp knock rain elast croq body fake block defl foul fk pen start last lastl lastw sec replay eq lead more less lesso ast g2 so teams midw fko open orgg orgf orgq"],[2,"saveo box one shot close far fin power chip volley bike head dhead save savem hold post near over panna dwall olov olovo oltin gpen gfk ghead gfar gbike gvol gchip g3 g4 sogoal sowin win og penmiss"],[3,"goal goalme glate ggold gfire"],[4,"goalop eqo leado moreo lose solose wide pentk openo"]])for(const k of s.split(" "))STL[k]=n;
 /* ismi hayqirib aytiladigan holatlar */
 export const HOT={test:k=>STL[k]===1||STL[k]===2||STL[k]===3};
 /* ovoz qismlari: ["x",matn], ["g",GOLnn] yoki ["p"|"a"] */
@@ -131,3 +133,5 @@ export const pid=t=>{let h=5381;for(let i=0;i<t.length;i++)h=(h*33^t.charCodeAt(
 export const lines=()=>{const o={};for(const k in GOL)o[k]=[GOL[k][1],"goal"];for(const k in PH)for(const s of PH[k])for(const[c,t]of parts(s))if(c==="x")o[pid(t)]=o[pid(t)]||[t,k];for(const k in SC)o[k]=[SC[k],"score"];return o};
 /* jamoa nomlari: ovozda c_j:nom (xotirjam) va h_j:nom (hayajonli) */
 export const BIZ=["Mahalla","Burgutlar","Yo'lbarslar","Chaqmoq","Lochinlar"],BG=["Bizning yigitlar","Biznikilar"],RG="Raqib";
+/* o'yinchi jamoasiga qo'ya oladigan, sharhlovchi ham ayta oladigan boshqa nomlar */
+export const NOM=["Sherlar","Arslonlar","Bo'rilar","Qoplonlar","Shunqorlar","Botirlar","Bahodirlar","Alpomish","Chavandozlar","Bo'ron","Dovul","Olov","Quyosh","Yulduzlar","Do'stlar","Birlik","G'alaba","Umid","Vatan","Registon","Chorsu","Chilonzor","Yunusobod","Toshkent","Samarqand","Buxoro","Xorazm","Farg'ona","Andijon","Namangan","Qarshi","Navoiy","Termiz","Nukus","Jizzax","Guliston"];

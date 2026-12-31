@@ -2,7 +2,7 @@
    Shakl: MakeHuman (CC0) anatomik tanasi o'yin skeletiga moslangan; futbolka va shortik haqiqiy mato hisobi bilan "kiydirilgan".
    Burmalar uch holat uchun (tik / qo'l ko'tarilgan / engashgan) teksturada; suyaklarning burilishiga qarab shader ularni jonli aralashtiradi.
    Bitta futbolchi = bitta to'r, bitta chizish. Raqam matoga bosilgan: burma bilan birga egiladi. */
-import{bootx}from"./maxsus.js";import*as T from"three";import{soft,teri}from"./yuz.js";import{O,ulash,nisbat,HW,FK}from"./suyak.js";
+import*as EM from"./emblema.js";import{bootx}from"./maxsus.js";import*as T from"three";import{soft,teri}from"./yuz.js";import{O,ulash,nisbat,HW,FK}from"./suyak.js";
 const LOW=(()=>{try{return JSON.parse(localStorage.getItem("fk-cfg")||"{}").gfx==="low"}catch{return!1}})();
 const lim=(p,ms=9e3)=>Promise.race([p,new Promise((a,b)=>setTimeout(b,ms))]);
 let D=null,TA=null,TB=null;
@@ -73,7 +73,11 @@ const VP=`#include <project_vertex>
 {float y=mk.x>.5&&mk.x<1.5?0.:position.y,o=0.;if(mk.x<.5)o=vB>.5?.08*smoothstep(1.09,1.13,y):(y<.8?.095*smoothstep(.54,.62,y):.004+.075*smoothstep(1.2,1.26,y));else if(mk.x>1.5&&mk.x<2.5)o=.075*smoothstep(.79,.87,y);else if(mk.x>.5&&mk.x<1.5&&position.z<.0&&abs(position.x)<.1&&dot(transformedNormal,mvPosition.xyz)<0.)o=-.05*smoothstep(1.35,1.38,position.y);
 if(o!=0.){vec4 q=projectionMatrix*vec4(mvPosition.xyz*(1.+o/max(.1,length(mvPosition.xyz))),1.);gl_Position.z=q.z/q.w*gl_Position.w;}}
 `;
-const FH=`varying vec2 vT;varying vec4 vM;varying vec3 vF;varying float vB;uniform sampler2D tA,tB,tN;uniform vec3 uC[9],uD[5];uniform float uPt,uNy;uniform vec3 uNc;uniform vec4 uKr;float tRg,tSw;vec4 tA0;
+const FH=`varying vec2 vT;varying vec4 vM;varying vec3 vF;varying float vB;uniform sampler2D tA,tB,tN;uniform vec3 uC[9],uD[5];uniform float uPt,uNy;uniform vec3 uNc;
+#ifdef EMB
+uniform sampler2D tE;
+#endif
+uniform vec4 uKr;float tRg,tSw;vec4 tA0;
 float kh(vec2 p){p=fract(p*vec2(127.1,311.7));p+=dot(p,p+19.19);return fract(p.x*p.y);}
 float kn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(kh(i),kh(i+vec2(1,0)),f.x),mix(kh(i+vec2(0,1)),kh(i+vec2(1,1)),f.x),f.y);}
 `,FC=`#include <color_fragment>
@@ -86,6 +90,9 @@ if(uPt<.5){}else if(uPt<1.5)m=ST(abs(fract(q.x/.088)-.5)*2.);else if(uPt<2.5)m=S
 if(bk>.5&&uPt<9.5)m*=max(smoothstep(.100,.102,abs(x)),max(smoothstep(uNy+.137,uNy+.139,y),1.-smoothstep(uNy-.125,uNy-.123,y)));c=mix(uC[1],uD[1],m);vec3 tr=uD[1];if(length(tr-uC[1])<.05)tr=uC[1]*.6+.02;if(bk<.5&&s<.5&&y<1.345&&length(tr-c)<.08)tr=uC[1];c=mix(c,tr,d);
 #ifdef NUM
 if(bk>.5){vec2 n=vec2(.5-x/.27,.5+(y-uNy)/.27);if(n.x>0.&&n.x<1.&&n.y>0.&&n.y<1.){c=mix(c,uNc,smoothstep(.12,.88,texture2D(tN,n).a));}}
+#endif
+#ifdef EMB
+/* jamoa emblemasi: yurak ustida */if(bk<.5&&s<.5){vec2 n=vec2(.5+(x-EMX)/EMZ,.5+(y-EMY)/EMZ);if(n.x>0.&&n.x<1.&&n.y>0.&&n.y<1.){vec4 e=texture2D(tE,n);c=c*(1.-e.a)+e.rgb*1.02;}}
 #endif
 float f=1.-smoothstep(.0004,.0012,aw);c*=1.-.07*f*(sin(q.x*2800.)*sin(q.y*2800.)*.5+.5);}
 else if(rg<2.5)c=mix(uC[2],uD[2],d);else if(rg<3.5){c=mix(uC[3],uD[3],d);
@@ -108,9 +115,10 @@ if(tRg>.5&&tRg<2.5&&vF.x+vF.y>.01){vec4 g=texture2D(tB,vT)*2.-1.0039;n=n*(1.-.65
 #endif
 n*=tRg<.5?.8:1.5;float l=dot(n,n);n*=l>.8?sqrt(.8/l):1.;normal=normalize(Tt*sc*n.x*faceDirection+Bt*sc*n.y*faceDirection+normal*sqrt(1.-min(.8,l)));}`;
 const col=(c,k=1)=>new T.Color(c).multiplyScalar(k),lum=c=>c.r*.3+c.g*.6+c.b*.1;
+const EMT=new Map,emt=c=>{let t=EMT.get(c);if(!t){t=new T.CanvasTexture(EM.canvas(c,128));t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;t.premultiplyAlpha=true;EMT.set(c,t);if(EMT.size>12){const[k,o]=EMT.entries().next().value;EMT.delete(k);o.dispose()}}return t};
 export function mat(look,kit,boot,num){const bt=boot||"#14161a",bx=bootx(bt),tr=kit.trim||"#eeeeee",m=new T.MeshStandardMaterial({roughness:.72,metalness:0,side:T.DoubleSide});const none=new T.Color(-1,-1,-1);
 const U={uW:{value:new T.Vector4()},uKr:{value:new T.Vector4(0,0,0,Math.random()*50)},tA:{value:TA},tB:{value:TB},tN:{value:num||null},uNy:{value:D.h.num},uNc:{value:(t=>Math.abs(lum(t)-lum(col(kit.shirt)))<.05?col(lum(col(kit.shirt))>.35?"#14161c":"#ffffff"):t)(col(tr))},uPt:{value:PAT[kit.pat]||0},uC:{value:[col(teri(look.skin)),col(kit.shirt),col(kit.shorts),col(kit.socks||kit.shirt),col(bt),kit.glove?col(kit.glove):none,col("#1b1d22"),none,bx?col(bx.s):lum(col(bt))>.4?col("#1b1d22"):col("#d9dadd")]},uD:{value:[none,col(tr),col(kit.trim&&kit.trim!==kit.shorts?kit.trim:kit.shirt),col(tr),bx?col(bx.d):lum(col(bt))>.4?col("#1b1d22"):col("#f2f2f2")]}};
-if(num)m.defines={...m.defines,NUM:1};if(TB)m.defines={...m.defines,FOLD:1};if(kit.st)m.defines={...m.defines,KST:1};
+if(num)m.defines={...m.defines,NUM:1};if(kit.em){U.tE={value:emt(kit.em)};m.defines={...m.defines,EMB:1,EMX:".082",EMY:"1.345",EMZ:".1"}}if(TB)m.defines={...m.defines,FOLD:1};if(kit.st)m.defines={...m.defines,KST:1};
 m.onBeforeCompile=a=>{Object.assign(a.uniforms,U);a.vertexShader=a.vertexShader.replace("#include <common>","#include <common>\n"+VH).replace("#include <skinbase_vertex>",VS).replace("#include <begin_vertex>",VB).replace("#include <project_vertex>",VP);a.fragmentShader=a.fragmentShader.replace("#include <common>","#include <common>\n"+FH).replace("#include <color_fragment>",FC).replace("#include <roughnessmap_fragment>",FR).replace("#include <normal_fragment_maps>",FN)};
-m.customProgramCacheKey=()=>"tana13"+(kit.st?"s":"");soft(m,.22);m.userData.own=1;m.userData.nm=num;m.userData.kr=U.uKr;m.userData.uW=U.uW;return m}
+m.customProgramCacheKey=()=>"tana14"+(kit.st?"s":"");soft(m,.22);m.userData.own=1;m.userData.nm=num;m.userData.kr=U.uKr;m.userData.uW=U.uW;return m}
 export const lods=()=>D.t.length;

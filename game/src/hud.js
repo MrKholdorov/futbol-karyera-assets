@@ -4,7 +4,7 @@ const N="html.hc body.mcp ",A="html.hc #mc",css=document.createElement("style");
 ${N}#sb{left:calc(env(safe-area-inset-left,0px) + 50px);top:calc(env(safe-area-inset-top,0px) + 9px);height:26px;border-radius:0}
 ${N}.sb-team{padding:0 7px;border-width:0 0 0 3px;max-width:none}${N}.sb-team.r{border-width:0 3px 0 0}
 ${N}.sb-team>span{font-size:0}${N}.sb-team>span::after{content:attr(data-ab);font:700 semi-condensed 13px/1 KF,KB,sans-serif}
-${N}.sbc{margin-right:5px}${N}.sb-team.r .sbc{margin:0 0 0 5px}${N}.sbc .crest{width:16px;height:16px}
+${N}.sb-team .emb{width:21px;height:21px;margin:0 6px 0 0;flex:none}${N}.sb-team.r .emb{margin:0 0 0 6px}${N}.sbc{margin-right:5px}${N}.sb-team.r .sbc{margin:0 0 0 5px}${N}.sbc .crest{width:16px;height:16px}
 ${N}.sb-score{font-size:16px;padding:0 8px;gap:4px}${N}.sb-min{font-size:12px;min-width:42px;padding:0 6px}
 ${N}#vcb{display:none}
 ${N}#pzb{left:calc(env(safe-area-inset-left,0px) + 3px);top:env(safe-area-inset-top,0px);background:none}

@@ -1,10 +1,10 @@
-import{PH,HOT,STL,GOL,BIZ,BG,RG,parts}from"./phrases.js";
+import{PH,HOT,STL,GOL,BIZ,NOM,BG,RG,parts}from"./phrases.js";
 /* Jonli sharhlovchi: o'yin hodisalarini kuzatadi, muhimligiga qarab gapiradi.
    Muhimlik: 1 oddiy o'yin, 2 qiziqarli, 3 xavfli, 4 hal qiluvchi, 5 gol.
    H: zo'riqish (0..1). Hujum darvozaga yaqinlashgani sari o'sadi: gaplar orasidagi jimlik qisqaradi, ovoz tezlashadi va balandlashadi, sokin gaplar aytilmaydi */
 const cl=(v,a=0,b=1)=>v<a?a:v>b?b:v;export const sur=n=>String(n||"").replace(/^(\S{1,4}\.\s*)+/,"").trim();
 export class Comm{
-constructor(o){Object.assign(this,o);/* sim, my, opp, me, out(line) */this.t=0;this.end=0;this.pr=0;this.q=[];this.gap=1;this.bag={};this.cool={};this.own=null;this.chain=0;this.m=new Set;this.lt=-9;this.sh=null;this.first=true;this.H=0;this.L=o.sim.cage?21:52.5;this.W=o.sim.cage?12.5:34;/* nomi yozib olinmagan jamoalar (do'stlar xonasi) umumiy so'z bilan aytiladi */const k=n=>typeof window!=="undefined"&&window.__kop?window.__kop(n):n!=="Biz"&&n!==RG;this.nmd=[BIZ.includes(this.my),k(this.opp)];if(!this.nmd[0])this.my=BG[0];if(!this.nmd[1])this.opp=RG}
+constructor(o){Object.assign(this,o);/* sim, my, opp, me, out(line) */this.t=0;this.end=0;this.pr=0;this.q=[];this.gap=1;this.bag={};this.cool={};this.own=null;this.chain=0;this.m=new Set;this.lt=-9;this.sh=null;this.first=true;this.H=0;this.L=o.sim.cage?21:52.5;this.W=o.sim.cage?12.5:34;/* nomi yozib olinmagan jamoalar (do'stlar xonasi) umumiy so'z bilan aytiladi */const k=n=>typeof window!=="undefined"&&window.__kop?window.__kop(n):n!=="Biz"&&n!==RG;this.nmd=[BIZ.includes(this.my)||NOM.includes(this.my),k(this.opp)];if(!this.nmd[0])this.my=BG[0];if(!this.nmd[1])this.opp=RG}
 nm(p){return p?p.me?this.me:sur(p.n):""}
 /* jamoa nomi: B, R doim nomi. b: ko'proq "Bizning yigitlar", r: ko'proq nomi, ba'zan "Raqib" */
 tn(c){const q=Math.random();return c==="B"||c==="b"&&q>.7?this.my:c==="b"?BG[q<.45?0:1]:c==="r"&&q<.25?RG:this.opp}
@@ -42,7 +42,7 @@ if(s.half>=120)once("last",left<60&&left>35,()=>this.say(A===B?"last":A>B?"lastw
 if(this.t>this.end+2.2){const me=s.T[0].p.find(p=>p.me&&!p.off),c=[];if(s.ht>35&&!A&&!B)c.push(["nil",{},45]);if(A+B>4)c.push(["many",{},90]);if(A>B&&s.ht>30)c.push(["midw",{},70]);if(B>A&&s.ht>30)c.push(["midl",{},70]);if(me&&me.st<.3)c.push(["tired",{p:me},60]);c.push(["mid",{},20]);const z=c.filter(x=>!(this.t<(this.cool[x[0]]||0)))[0];z&&this.say(z[0],z[1],1,{cd:z[2]})}}
 walk(){this.first=2;this.say("intro",{},4);this.nmd[0]&&this.nmd[1]&&this.q.push({k:"teams",v:{},pr:4,x:this.t+12})}
 /* ko'cha hodisalari: match3d buni ev dan oldin chaqiradi */
-sev(e){switch(e.k){case"panna":this.say("panna",{p:e.p},4,{cd:5});break;case"dwall":this.say("dwall",{p:e.p},3,{cd:12});break;case"olov":this.say(e.t?"olovo":"olov",{},4,{q:2.5});break;case"oltin":this.q.length=0;this.say("oltin",{},5,{q:3});break}}
+sev(e){switch(e.k){case"organ":this.say({g:"orgg",f:"orgf",q:"orgq"}[e.w],{},3,{q:6});break;case"panna":this.say("panna",{p:e.p},4,{cd:5});break;case"dwall":this.say("dwall",{p:e.p},3,{cd:12});break;case"olov":this.say(e.t?"olovo":"olov",{},4,{q:2.5});break;case"oltin":this.q.length=0;this.say("oltin",{},5,{q:3});break}}
 ev(e){const s=this.sim,b=s.b,p=e.p,L=this.L;switch(e.k){
 case"so":if(e.ok){this.pn=0;this.say("sogoal",{},5,{q:1})}else if(this.pn){this.pn=0;this.say("penmiss",{},5,{q:1})}if(e.w)this.q.push({k:e.w===1?"sowin":"solose",v:{},pr:5,x:this.t+9});break;
 case"cut":this.lo=this.own=null;this.chain=0;if(e.type==="kickoff"){if(this.first===2){this.first=false;this.q=this.q.filter(x=>x.k==="teams");this.say("start",{},4,{q:4})}else if(this.first){this.first=false;this.say("intro",{},4);this.nmd[0]&&this.nmd[1]&&this.q.push({k:"teams",v:{},pr:4,x:this.t+10})}else this.say("restart",{},2,{q:2.5,cd:20})}

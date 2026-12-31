@@ -1,6 +1,6 @@
 import{sfx,isMuted}from"./audio.js";import{pid}from"./phrases.js";
 /* Sharh ovozi. Bitta to'plam: gaplar va foydalanuvchi ismlari, ikki ohangda: c_ xotirjam, h_ hayajonli. Gap bo'laklari jimliksiz, tabiiy pauza bilan ulanadi. */
-const FILE="/snd/comm11";let base=null,st=0,seq=0;const buf=new Map;
+const FILE="/snd/comm12";let base=null,st=0,seq=0;const buf=new Map;
 export const key=n=>String(n||"").trim().split(/\s+/)[0].toLowerCase().replace(/[‘’ʻʼ`´]/g,"'");
 const nid=n=>String(n||"").toLowerCase().replace(/[‘’ʻ`]/g,"'").trim();
 /* fayl: 4 bayt sarlavha uzunligi, JSON {id:[o,n,s]}, keyin mp3lar */

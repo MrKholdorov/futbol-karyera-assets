@@ -250,3 +250,10 @@ Qolgan: kurashda qo'l tegishi yarmidan kam, vaziyatga mos zarba turlari.
 - `/snd/comm11.bin` (668 bo'lak) = comm10 + 44 nom x 2 ohang + 34 gap. Yangi raqib nomi qo'shilsa, ikkala ohangda yozib, paketga qo'shish kerak.
 - Tablo: ekran 700 px dan keng bo'lsa nom to'liq, aks holda qisqartma (`hud.js`).
 - O'lchov (8 o'yin): har o'yinda nomlar ~9 marta, gapirish 83 -> 86 %, ovozsiz gap 0.
+
+## 0.9.61: raqib o'rganadi, tomoshabin nom aytadi, o'z emblemasi
+- `organish.js` (`Organ`, `esla`, `yangi`): raqib shu o'yindagi va oldingi o'yinlardagi (`fk-kocha.hb`; oddiy raqib 35 %, sardor 80 % eslaydi) burchak, fint va qanot odatini yig'adi. Faqat yakka o'yinda, kunlik chaqiriq va onlaynda yo'q. Sim hodisasi `organ` -> ekranda maslahat (`match3d.js` `kev`), sharhda `orgg/orgf/orgq`, natija ekranida `.odt`.
+- O'lchov (diff .5, 300 zarba): bilmasa 15 %, o'rgangan burchak 7-8 %, kutilmagan burchak 22-24 %. Bir xil fint 65 -> 36 %, yangisi 74 %. Gol 2.63/o'yin.
+- `emblema.js`: kod `shakl-naqsh-belgi-r1-r2-r3[-HARF]`, `auto(nom)` raqiblarga. O'yinchi: Jamoam > Ko'rinish > Nom va emblema (`mavsum.js`), `fk-kocha.em`, `tn` erkin matn (14 belgi). Forma ko'kragida, tabloda, jadvalda, natijada; do'stga `kit.em` orqali boradi.
+- Hayqiriq: `/snd/hq/<nom>.mp3` (41 nom + `_biz`, `_olga`, `_gol`), `tribuna.js` `hstep`: boshida, bizning goldan keyin, hujumda (`xavf`) kuchayadi. Oldin ko'cha o'yinida `TB.start` umuman chaqirilmasdi. Yozilmagan nomga `_biz`, sharhda "Bizning yigitlar".
+- `/snd/comm12.bin` (743 bo'lak) = comm11 + 36 nom x 2 ohang + 3 gap.
