@@ -263,3 +263,10 @@ Qolgan: kurashda qo'l tegishi yarmidan kam, vaziyatga mos zarba turlari.
 - Penalti dueli: `Kocha({pen:true})`, tez o'yin 3-tur, do'st xonasida 4-qoida (`cfg.pen`), net VER 8. Natija doiralari `src/penalti.js`. Duelda `fk-kocha` g'alaba statistikasi yozilmaydi.
 - Hikoya: `src/hikoya.js`, `BOB[maydon]` {a,p,w,l}; ko'rilgani `Z.hk` da. `fk-cfg.hk===0` sahnalarni o'chiradi (faqat sinovlar uchun). Matn qo'shilsa `node mc/til/hk.mjs` tarjimasi borligini tekshiradi.
 - Yangilanish: `sw.js` endi avval tarmoqdan ochadi (2,5 s kutadi), keyin saqlanganidan. Sozlamalarda versiya va "Tekshirish". Sinov: `mc/b15/sw/t.cjs eski yangi` (fk.localhost orqali).
+
+## 0.9.63: o'z formasi va Play Market to'plami
+- `src/forma.js`: forma kodi "naqsh-futbolka-naqsh rangi-shortik-paypoq" (RANG raqamlari), `fk-kocha.fo`; orqa yozuv `bk` (`'` o'rniga `_`, onlayn validator uchun), raqam `num`, kiyilgani `skit="oz"`. Bo'lim: Jamoam, Ko'rinish, O'z formam (`forma`, `fo-t`, `fo-o "0:7"`, `fo-n`, `fo-r`).
+- `clubs.js farq(a,b)`: yirik naqshda (stripes, hoops, half, check) ikkala rang ham solishtiriladi. `kocha.js rival` va `dost.js` shu bilan boshqa forma beradi (140 dan kam farq bo'lsa).
+- "OLOV!" yozuvi ismni bosib qolardi: `#mc.olv .nm` ko'tariladi.
+- Yangi belgi: `icon2.svg`, `icon-k192/k512/m512.png`, `ilova.webmanifest` (eski nomlar kesh uchun qoldi). `maxfiylik.html` uz/ru/en, `?l=ru`, `#ochirish`.
+- `play/`: do'kon rasmlari, matnlar, `YORIQNOMA.md`, `twa-manifest.json` (Bubblewrap 1.28.1, API 36). Kutilmoqda: foydalanuvchidan ochiq aloqa emaili va App signing SHA-256; keyin `public/.well-known/assetlinks.json` qo'shiladi (paket `uz.kochafutboli.app`).

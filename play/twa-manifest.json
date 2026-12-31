@@ -1,0 +1,39 @@
+{
+  "packageId": "uz.kochafutboli.app",
+  "host": "futbol-karyera.vercel.app",
+  "name": "Ko'cha futboli 5x5",
+  "launcherName": "Ko'cha futboli",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "themeColor": "#151618",
+  "themeColorDark": "#151618",
+  "navigationColor": "#151618",
+  "navigationColorDark": "#151618",
+  "navigationDividerColor": "#151618",
+  "navigationDividerColorDark": "#151618",
+  "backgroundColor": "#151618",
+  "enableNotifications": false,
+  "startUrl": "/?pwa=1",
+  "iconUrl": "https://futbol-karyera.vercel.app/icon-k512.png",
+  "maskableIconUrl": "https://futbol-karyera.vercel.app/icon-m512.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "./kalit.keystore",
+    "alias": "kocha"
+  },
+  "appVersionName": "1.0.0",
+  "appVersionCode": 1,
+  "shortcuts": [],
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://futbol-karyera.vercel.app/ilova.webmanifest",
+  "fallbackType": "customtabs",
+  "features": {},
+  "alphaDependencies": {
+    "enabled": false
+  },
+  "enableSiteSettingsShortcut": false,
+  "isChromeOSOnly": false,
+  "fullScopeUrl": "https://futbol-karyera.vercel.app/",
+  "minSdkVersion": 24,
+  "fingerprints": []
+}

@@ -199,6 +199,9 @@ export const clash=(a,b)=>rgbd(a.shirt,b.shirt)<135||rgbd(mix(a),mix(b))<115;
 /* mezbon o'z formasida, mehmon to'qnashmaydigan formada chiqadi */
 export function against(host,name,first){const c=[...(first?[first]:[]),...kits(name),WHITE,BLACK,GREEN];return c.find(k=>!clash(host,k))||c.reduce((a,b)=>rgbd(mix(host),mix(b))>rgbd(mix(host),mix(a))?b:a)}
 export const farthest=(list,...ks)=>list.reduce((a,b)=>{const f=k=>Math.min(...ks.map(q=>rgbd(k.shirt,mix(q))));return f(b)>f(a)?b:a});
+/* yirik naqshda ikkala rang ham ko'rinadi: ikki formaning eng yaqin ranglari orasidagi farq */
+const cols=k=>/^(stripes|hoops|half|check)$/.test(k.pat||"")?[k.shirt,k.trim]:[k.shirt];
+export const farq=(a,b)=>Math.min(...cols(a).flatMap(x=>cols(b).map(y=>rgbd(x,y))));
 export const level=n=>LV[n]||0;
 /* forma rasmi (menyu uchun) */
 let uid=0;const SH="M13 2 L4 7 L1 16 L8 19 L10 15 L10 34 L30 34 L30 15 L32 19 L39 16 L36 7 L27 2 Q20 8 13 2Z";

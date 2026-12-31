@@ -1,5 +1,5 @@
 /* Kesh nomi o'zgarmaydi: aks holda har yangilanishda o'nlab megabayt qayta yuklanadi. Fayl o'zgarsa, nomi ham o'zgaradi */
-const V="fk-v4",CORE=["/manifest.webmanifest","/icon-192.png","/icon.svg"];
+const V="fk-v4",CORE=["/ilova.webmanifest","/icon-k192.png"];
 /* bitta fayl bir vaqtda ikki marta yuklanmaydi */
 const fly=new Map(),get=u=>{let p=fly.get(u);if(!p){p=fetch(u);fly.set(u,p);const d=()=>setTimeout(()=>fly.delete(u),4000);p.then(d,()=>fly.delete(u))}return p.then(r=>r.clone())};
 const refs=h=>[...h.matchAll(/["'](\/assets\/[^"']+)["']/g)].map(m=>m[1]);

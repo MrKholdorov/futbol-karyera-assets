@@ -1,0 +1,15 @@
+/* O'z formasi: naqsh, ranglar, raqam va orqadagi yozuv. Saqlanishi fk-kocha.fo = "naqsh-futbolka-naqsh rangi-shortik-paypoq" (RANG tartib raqamlari) */
+import{RANG}from"./emblema.js";import{patSvg}from"./clubs.js";
+export const NQ=[["","Sidirg'a"],["stripes","Tik yo'l"],["hoops","Yotiq yo'l"],["pin","Ingichka yo'l"],["band","Kamar"],["half","Yarim"],["chevron","O'q uchi"],["sash","Lenta"],["check","Katak"],["slv","Yengi boshqa"],["mid","O'rta yo'l"]];
+export const parse=c=>{const v=String(c||"").split("-").map(Number);return v.length===5&&v.every(n=>Number.isInteger(n)&&n>=0)&&v[0]<NQ.length&&v.slice(1).every(n=>n<RANG.length)?v:null};
+export const kit=c=>{const v=parse(c);if(!v)return null;const r=i=>RANG[v[i]][0],p=NQ[v[0]][0];return{id:"oz"+v.join("x"),shirt:r(1),trim:r(2),shorts:r(3),socks:r(4),...(p?{pat:p}:{})}};
+const near=h=>{const f=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16)),a=f(/^#[0-9a-f]{6}$/i.test(h)?h:"#ffffff");let b=0,m=1e9;RANG.forEach(([x],i)=>{const d=f(x).reduce((s,v,j)=>s+(v-a[j])**2,0);if(d<m){m=d;b=i}});return b};
+/* hozirgi formadan boshlanadi */
+export const of=k=>[Math.max(0,NQ.findIndex(x=>x[0]===(k.pat||""))),near(k.shirt),near(k.trim),near(k.shorts),near(k.socks||"#f4f4f1")].join("-");
+export const random=()=>{const r=n=>Math.random()*n|0,a=r(RANG.length);let b=r(RANG.length);while(b===a||[a,b].sort((x,y)=>x-y).join()==="1,12")b=r(RANG.length);const c=Math.random()<.6?a:b;return[r(NQ.length),a,b,c,Math.random()<.5?a:b].join("-")};
+/* orqadagi yozuv: harf, raqam, tire, tutuq belgisi. Onlayn ham o'tishi uchun ' o'rniga _ saqlanadi */
+export const yoz=s=>String(s||"").replace(/[\u02bb\u02bc\u2018\u2019`']/g,"_").replace(/[^A-Za-z0-9_ -]/g,"").replace(/\s+/g," ").trimStart().slice(0,10),oq=s=>String(s||"").replace(/_/g,"'");
+const lum=h=>[1,3,5].reduce((s,i,j)=>s+parseInt(h.slice(i,i+2),16)/255*[.3,.59,.11][j],0),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+const SH="M13 2L4 7L1 16L8 19L10 15V35H30V15L32 19L39 16L36 7L27 2Q20 6 13 2Z";
+/* orqa tomoni: naqsh ustida raqam uchun toza joy bor, o'yindagi kabi */
+export const orqa=(k,num,txt)=>{const ink=Math.abs(lum(k.trim)-lum(k.shirt))<.12?lum(k.shirt)>.5?"#14161c":"#ffffff":k.trim;return`<svg viewBox="0 0 40 37" class="fok" aria-hidden="true"><defs><clipPath id="fokc"><path d="${SH}"/></clipPath></defs><path d="${SH}" fill="${k.shirt}"/><g clip-path="url(#fokc)">${patSvg(k)}<rect x="11" y="7" width="18" height="21" fill="${k.pat==="mid"||k.pat==="slv"||!k.pat?"none":k.shirt}"/></g><path d="M13 2Q20 6 27 2" fill="none" stroke="${k.trim}" stroke-width="1.800"/><g fill="${k.pat==="mid"?k.shirt===ink?"#14161c":ink===k.trim?k.shirt:ink:ink}" text-anchor="middle" font-family="KF,KB,sans-serif"><text x="20" y="11.600" font-size="${txt.length>7?3.1:3.9}" font-weight="700" data-nt>${esc(txt)}</text><text x="20" y="26" font-size="16" font-weight="900">${num}</text></g><path d="${SH}" fill="none" stroke="#0005" stroke-width=".6"/></svg>`};
