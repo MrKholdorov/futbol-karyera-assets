@@ -36,7 +36,7 @@ body.mcp:has(#mc .st:not([hidden])) #pzb{visibility:hidden}
 const SP={"atletiko madrid":"ATM","atletico madrid":"ATM"};
 export function abbr(n){n=String(n||"").trim();if(window.__netg)return n.slice(0,9);const s=SP[n.toLowerCase()];if(s)return s;if(!/\s/.test(n)&&n.length<5)return n.toUpperCase();let w=n.replace(/[()."]/g,"").split(/[\s-]+/).filter(Boolean);if(w.length>1){const l=w.filter(x=>x.replace(/['’ʻ`]/g,"").length>2);if(l.length)w=l}
 const three=x=>{let r="",c=0;for(const h of x){r+=h;if(!/['’ʻ`]/.test(h)&&++c===3)break}return r};return(w.length>2?w.slice(0,3).map(x=>x[0]).join(""):w.length===2?w[0][0]+w[1].slice(0,2):three(w[0]||"")).toUpperCase()}
-for(const id of["sbA","sbB"]){const e=document.getElementById(id);if(!e)continue;const u=()=>{const a=abbr(e.textContent);if(e.dataset.ab!==a)e.dataset.ab=a;e.title=e.textContent};new MutationObserver(u).observe(e,{childList:true,characterData:true,subtree:true});u()}
+for(const id of["sbA","sbB"]){const e=document.getElementById(id);if(!e)continue;const u=()=>{const a=/* sharhlovchi nomni aytadi: joy yetsa, tabloda ham to'liq turadi */Math.max(innerWidth,innerHeight)>=700&&!window.__netg&&e.textContent.trim().length<17?e.textContent.trim():abbr(e.textContent);if(e.dataset.ab!==a)e.dataset.ab=a;e.title=e.textContent};new MutationObserver(u).observe(e,{childList:true,characterData:true,subtree:true});u()}
 /* tugma yozuvi yashirilganda ham nomi o'qiladi */
 for(const b of document.querySelectorAll("#mc .od button"))if(!b.getAttribute("aria-label"))b.setAttribute("aria-label",b.textContent.trim());
 const ap=()=>document.documentElement.classList.toggle("hc",C().hud!=="full");window.__hudc=ap;ap();

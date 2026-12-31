@@ -2,6 +2,7 @@
    GOLnn: bir nafasda yozilgan gol monologi, bo'laklab ulanmaydi. Har kalit bitta ohangda yoziladi (STL) */
 export const PH={
 intro:["Assalomu alaykum, futbol ishqibozlari! Bugun ko'chada haqiqiy jang bo'ladi!","Xush kelibsiz, do'stlar! Devorlar baland, maydon tor, yuraklar otashda!","Mana shu maydon, mana shu yigitlar! Bugun bu yerda futbol emas, bayram bo'ladi!"],
+teams:["Bugun maydonda, {B}! Ularga qarshi, {R}!"],
 start:["Ketdik! O'yin boshlandi!","Hushtak chalindi! Qani, yigitlar, ko'rsatinglar!","Boshladik! Nafasni ichga yuting!"],
 restart:["To'p yana markazda! Davom etamiz!","O'yin yana jonlandi! Ketdik!"],
 onball:["{p}.","{p}, oldinga qarayapti.","{p}, shoshilmayapti, o'ylayapti.","{p}, endi nima qilarkin?"],
@@ -10,6 +11,10 @@ long:["{p}, uzun pas!","{p}, butun maydon bo'ylab uzatdi!"],
 clear:["{p}, xavfdan uzoqlashtirdi!"],
 chest:["{p}, ko'kragi bilan oldi! Yumshoq, paxtadek!"],
 claim:["Darvozabon to'pni oldi.","Darvozabon o'yinni tinchlantirdi."],
+/* {b} biz, {r} raqib: ba'zan nomi, ba'zan "Bizning yigitlar" / "Raqib". {B} {R}: har doim nomi. Ular ham ism kabi gap boshida turadi */
+ball:["{b}, to'pni aylantiryapti.","{b}, shoshilmay o'ynayapti.","{b}, to'pni boshqaryapti."],
+ballo:["{r}, to'pni nazorat qilyapti.","{r}, hujum tayyorlayapti."],
+midw:["{b}, bugun boshqacha o'ynayapti!"],midl:["{r}, hozircha oldinda. Lekin hali hammasi o'zgaradi."],
 mid:["Qanday o'yin! Qanday o'yin-a, do'stlar!","Ko'cha futboli shunaqa: kechirim yo'q!","Muxlislar devor ortida! Hamma shu yerda!"],
 nil:["Hali gol yo'q, lekin hidi kelyapti, gol hidi kelyapti!","Birinchi golni kim uradi? Kim?"],
 many:["Gol ustiga gol! Bu o'yinni nabiralarga aytib beramiz!"],
@@ -18,9 +23,9 @@ sub:["Almashtirish! Maydonga yangi kuch tushdi!"],
 thr:["{p}! Voy, bu qanday pas!","{p}! Himoyani ikkiga bo'lib tashladi!","{p}! Orqasida ham ko'zi bormi buning?!","{p}! Igna teshigidan o'tkazdi!","{p}! Qarang, qarang, qarang!"],
 cross:["{p}! Darvoza oldiga oshirdi!","{p}! To'p havoda! Kim yetadi?!"],
 combo:["Pas, yana pas, yana pas! Raqibning boshi aylanib qoldi!","Mana buni jamoa deydi! Mana buni futbol deydi!","To'p oyoqdan oyoqqa raqsga tushyapti!"],
-counter:["Qarshi hujum! Ketdi, ketdi, ketdi!","Himoya ochiq! Yugur, yugur, yugur!","Tezlikni qarang! Tezlikni qarang!"],
-attack:["Oldinga! Oldinga!","Bosim kuchayyapti! Nimadir bo'ladi, nimadir bo'ladi!","Yaqinlashyapti! Yaqinlashyapti!","Hujum! Hujum! To'xtamang!"],
-defend:["Himoya! Himoya! Ehtiyot bo'ling!","Raqib bostirib kelyapti! Xavfli!","Yopinglar! Yo'lini yopinglar!"],
+counter:["Qarshi hujum! Ketdi, ketdi, ketdi!","Himoya ochiq! Yugur, yugur, yugur!","Tezlikni qarang! Tezlikni qarang!","{b}! Uchib ketdi! Mana qarshi hujum!"],
+attack:["Oldinga! Oldinga!","Bosim kuchayyapti! Nimadir bo'ladi, nimadir bo'ladi!","Yaqinlashyapti! Yaqinlashyapti!","Hujum! Hujum! To'xtamang!","{b}! Hujumda! Hujumda!","{b}! Bosyapti! Bosyapti!","{b}! Darvozaga qarab ketdi!"],
+defend:["Himoya! Himoya! Ehtiyot bo'ling!","Raqib bostirib kelyapti! Xavfli!","Yopinglar! Yo'lini yopinglar!","{r}! Hujumga o'tdi! Ehtiyot bo'ling!","{r}! Bostirib kelyapti!"],
 wing:["{p}! Devor yonidan yorib ketyapti!","{p}! Chetdan, chetdan ketdi!"],
 run:["{p}! Uchib ketyapti!","{p}! Kim to'xtatadi buni?!","{p}! Shamol! Shamol bu!","{p}! Yugurdi, yugurdi, yugurdi!"],
 box:["{p}! Xavf! Xavf! Katta xavf!","{p}! Darvoza shundoq oldida!","{p}! Tep! Tep endi!","{p}! Nafasim to'xtadi!"],
@@ -36,6 +41,7 @@ bike:["{p}! Qaychi zarba! Voy-voy-voy-voy!"],
 head:["{p}! Bosh bilan urdi!","{p}! Hammadan baland sakradi!"],dhead:["{p}! O'zini to'pga otdi!"],
 save:["Yo'q! Yo'q! Darvozabon! Darvozabon qutqardi!","Aql bovar qilmaydi! Buni qanday oldi?!","Voy, qo'lini qarang! Qanday qaytardi!","Yo'q, yo'q, yo'q! Bu darvozabon emas, devor!"],
 savem:["Ofarin! Ofarin, darvozabon!","Qutqardi! Bizni qutqarib qoldi!","Arslon! Darvozamizda arslon turibdi!"],
+saveo:["{r}! Darvozaboni qutqardi! Buni qanday oldi?!"],
 hold:["Ushlab qoldi! Mahkam ushladi!","To'p uning qo'lida! Darvozabon ishonchli!"],
 post:["Ustun! Ustu-u-un! Voy, ustun!","Ustunga tegdi! Ishonmayman! Ishonmayman!","Voy-voy-voy! Bir qarich! Atigi bir qarich!"],
 block:["To'sdi! Jonini berib to'sdi!","{p}! O'zini to'p ostiga tashladi!"],
@@ -62,11 +68,12 @@ body:["{p}! Tanasi bilan aldadi! Qoyil!","{p}! Voy-bo'y! Voy-bo'y!"],
 fake:["Yolg'on zarba! Ishondi! Hamma ishondi!"],
 panna:["{p}! Oyoq orasidan! Oyoq orasidan! Voy, nima qilib qo'ydi!","{p}! Oyoq orasidan o'tkazdi! Endi buni bir yil eslashadi!"],
 dwall:["{p}! Devor bilan o'ynadi! Devor ham bizning jamoada!","{p}! Devorga berib, o'zi oldi! Dahshat!"],
-olov:["Olov! Olov yondi! Endi gol ikkita hisoblanadi!","Yonyapti! Jamoamiz yonyapti! Olo-o-ov!"],
-olovo:["Ehtiyot bo'ling! Raqibda olov! Himoya, himoya!"],
+olov:["Olov! Olov yondi! Endi gol ikkita hisoblanadi!","Yonyapti! Jamoamiz yonyapti! Olo-o-ov!","{b}! Yonyapti! Olov! Olov!"],
+olovo:["Ehtiyot bo'ling! Raqibda olov! Himoya, himoya!","{r}! Olov yoqdi! Hushyor bo'ling!"],
 oltin:["Oltin gol! Kim birinchi ursa, o'sha g'olib! Yurak chidasin!"],
 foul:["Hakam hushtak chaldi! Qoida buzildi!","{p}! Qo'pol o'ynadi!"],
-fk:["Jarima zarbasi! Diqqat, diqqat!","Devor turdi. Hamma jim. Nima bo'larkin?"],
+fk:["Jarima zarbasi! Diqqat, diqqat!","Devor turdi. Hamma jim. Nima bo'larkin?","{b}! Jarimadan tepadi! Nafasni ichga yuting!"],
+fko:["{r}! Jarimadan tepadi! Devorga, yigitlar, devorga!"],
 pen:["Penalti! Penalti! Hakam nuqtani ko'rsatdi!"],
 pentk:["{p}! Butun ko'cha jim. Faqat yurak urishi eshitiladi."],
 penmiss:["Kirmadi! Penalti kirmadi! Ishonib bo'lmaydi!"],
@@ -76,22 +83,24 @@ sowin:["Penaltilarda yutdik! Yutdik! Yutdik! Qanday kecha!"],solose:["Penaltilar
 goal:["GOL11 {p}!","GOL12 {p}!","GOL13 {p}!","GOL14 {p}!","GOL15 {p}!","GOL16 {p}!"],
 goalme:["GOL21 {p}!","GOL22 {p}!","GOL23 {p}!","GOL24 {p}!"],
 glate:["GOL31 {p}!"],ggold:["GOL32 {p}!"],gfire:["GOL33 {p}!"],
-goalop:["Gol. Yo'q. Yo'q, yo'q, yo'q. O'tkazib yubordik.","Eh, attang! Attang! Raqib gol urdi.","To'p darvozamizda. Boshni ko'taring, yigitlar! Hali hammasi oldinda!","Voy, yurak og'rib ketdi. Raqib urdi."],
+goalop:["Gol. Yo'q. Yo'q, yo'q, yo'q. O'tkazib yubordik.","Eh, attang! Attang! Raqib gol urdi.","To'p darvozamizda. Boshni ko'taring, yigitlar! Hali hammasi oldinda!","Voy, yurak og'rib ketdi. Raqib urdi.","{r}. Gol urdi. Attang, attang."],
 og:["Avtogol! O'z darvozasiga! Voy, sho'rlik!"],
 gpen:["Penaltidan! Sovuqqon! Muzdek!"],gfk:["To'g'ridan-to'g'ri jarimadan! Bu shedevr!"],ghead:["Boshi bilan! Oltin bosh!"],
 gfar:["Qayerdan urdi?! Qayerdan?! Uzoqdan!"],gbike:["Qaychi zarbadan! Bunday gol umrda bir marta bo'ladi!"],
 gvol:["Yerga tushirmay urdi! Havodan!"],gchip:["Darvozabon ustidan oshirdi! Sovuqqonlik bilan!"],
 ast:["{a}! Pasga qarang! Bu yarim gol!","{a}! Uzatma ham san'at asari!"],
 g2:["Ikkinchi goli! Bugun uning kuni!"],g3:["Uchinchi! Uchinchi! Xet-trik! Xet-trik!"],g4:["Yana u! Yana u! Yana u!"],
-eq:["Tenglashdik! Hammasi boshidan boshlanadi!","Durang! Biz qaytdik! Biz qaytdik!"],eqo:["Raqib hisobni tenglashtirdi. Hammasi yana boshidan."],
-lead:["Oldindamiz! Oldinga chiqdik!"],leado:["Raqib oldinga chiqib oldi. Lekin hali vaqt bor!"],
-more:["Farq oshyapti! To'xtatib bo'lmaydi bizni!","Yana! Yana! To'ymaymiz biz golga!"],moreo:["Farq oshib ketdi. Qiyin, juda qiyin."],
-less:["Farq qisqardi! Umid bor! Umid bor!"],lesso:["Raqib yaqinlashyapti! Hushyor bo'ling!"],
-last:["Oxirgi daqiqa! Oxirgi daqiqa! Hammasi shu yerda hal bo'ladi!"],lastl:["Bir daqiqa qoldi! Gol kerak! Hozir kerak!"],lastw:["Bir daqiqa! Chidang, yigitlar! G'alaba yaqin!"],
+ahead:["{B}! Oldinda!"],
+open:["{B}! Hisobni ochdi! Birinchi bo'lib urdi!"],openo:["{R}. Hisobni ochdi. Hali hammasi oldinda."],
+eq:["Tenglashdik! Hammasi boshidan boshlanadi!","Durang! Biz qaytdik! Biz qaytdik!","{B}! Hisobni tenglashtirdi! Mana xarakter!"],eqo:["Raqib hisobni tenglashtirdi. Hammasi yana boshidan.","{R}. Hisobni tenglashtirdi."],
+lead:["Oldindamiz! Oldinga chiqdik!","{B}! Oldinga chiqdi! Oldinda!"],leado:["Raqib oldinga chiqib oldi. Lekin hali vaqt bor!","{R}. Oldinga chiqib oldi."],
+more:["Farq oshyapti! To'xtatib bo'lmaydi bizni!","Yana! Yana! To'ymaymiz biz golga!","{B}! Farqni oshirdi! To'xtatib bo'lmaydi!"],moreo:["Farq oshib ketdi. Qiyin, juda qiyin.","{R}. Farqni oshirdi. Qiyin bo'ladi endi."],
+less:["Farq qisqardi! Umid bor! Umid bor!"],lesso:["Raqib yaqinlashyapti! Hushyor bo'ling!","{R}! Farqni qisqartirdi! Hushyor bo'ling!"],
+last:["Oxirgi daqiqa! Oxirgi daqiqa! Hammasi shu yerda hal bo'ladi!"],lastl:["Bir daqiqa qoldi! Gol kerak! Hozir kerak!","{R}! Oldinda! Bir daqiqa qoldi, gol kerak!"],lastw:["Bir daqiqa! Chidang, yigitlar! G'alaba yaqin!","{B}! Oldinda! Oxirgi daqiqa, chidang!"],
 sec:["Oxirgi soniyalar! Yurak, chida, yurak!"],
 replay:["Yana bir ko'ring! Yana bir ko'ring!","Takrorini qarang! Ko'zingizni uzmang!"],
-win:["Tamom! Tamom! G'alaba! G'alaba! G'alaba! Ko'cha bizniki!","Yutdik! Yutdik! Yutdik! Yig'lab yuboraman hozir!","Hushtak! G'alaba! Bugun bu ko'chada hech kim uxlamaydi!"],
-lose:["Tamom. Bugun bo'lmadi. Lekin boshni ko'taring, yigitlar.","Hushtak. Raqib kuchliroq chiqdi. Ertaga albatta qaytamiz."],
+win:["Tamom! Tamom! G'alaba! G'alaba! G'alaba! Ko'cha bizniki!","Yutdik! Yutdik! Yutdik! Yig'lab yuboraman hozir!","Hushtak! G'alaba! Bugun bu ko'chada hech kim uxlamaydi!","{B}! Yutdi! Yutdi! G'alaba! Qanday jamoa bu!"],
+lose:["Tamom. Bugun bo'lmadi. Lekin boshni ko'taring, yigitlar.","Hushtak. Raqib kuchliroq chiqdi. Ertaga albatta qaytamiz.","{R}. Bugun kuchliroq chiqdi. Mayli, hali uchrashamiz."],
 draw:["Tamom! Durang! Ikkalasi ham taslim bo'lmadi!"],
 };
 const N=["nol","bir","ikki","uch","to'rt","besh","olti","yetti"];
@@ -112,11 +121,13 @@ GOL31:"GO-O-O-O-OL! Oxirgi soniyalarda!|GOOOOOOOOOOOOL! Oxirgi soniyalarda! Oxir
 GOL32:"OLTIN GO-O-O-O-OL! G'alaba bizniki!|GOOOOOOOOOOOOL! Oltin gol! Oltin gol! Tamom! G'alaba! G'alaba bizniki! G'alaba!",
 GOL33:"GO-O-O-O-OL! Olovli gol, ikkita!|GOOOOOOOOOOOL! Olovli gol! Ikkita hisoblanadi! Ikkita! Yondirdi! Yondirib yubordi!"}).map(([k,v])=>[k,v.split("|")]));
 /* ohang guruhlari: ovoz shu bo'yicha yoziladi va ijro tezligi, balandligi shundan olinadi. 0 suhbat, 1 ko'tarilish, 2 hayqiriq, 3 gol, 4 dard */
-export const STL={};for(const[n,s]of[[1,"thr cross combo counter attack defend wing run inter tack slide duel bump tackme step roul drag cut sharp knock rain elast croq body fake block defl foul fk pen start last lastl lastw sec replay eq lead more less lesso ast g2 so"],[2,"box one shot close far fin power chip volley bike head dhead save savem hold post near over panna dwall olov olovo oltin gpen gfk ghead gfar gbike gvol gchip g3 g4 sogoal sowin win og penmiss"],[3,"goal goalme glate ggold gfire"],[4,"goalop eqo leado moreo lose solose wide pentk"]])for(const k of s.split(" "))STL[k]=n;
+export const STL={};for(const[n,s]of[[1,"thr cross combo counter attack defend wing run inter tack slide duel bump tackme step roul drag cut sharp knock rain elast croq body fake block defl foul fk pen start last lastl lastw sec replay eq lead more less lesso ast g2 so teams midw fko open"],[2,"saveo box one shot close far fin power chip volley bike head dhead save savem hold post near over panna dwall olov olovo oltin gpen gfk ghead gfar gbike gvol gchip g3 g4 sogoal sowin win og penmiss"],[3,"goal goalme glate ggold gfire"],[4,"goalop eqo leado moreo lose solose wide pentk openo"]])for(const k of s.split(" "))STL[k]=n;
 /* ismi hayqirib aytiladigan holatlar */
 export const HOT={test:k=>STL[k]===1||STL[k]===2||STL[k]===3};
 /* ovoz qismlari: ["x",matn], ["g",GOLnn] yoki ["p"|"a"] */
-export const parts=s=>{const r=[];for(const c of s.split(/(\{[pa]\}|GOL\d+)/)){if(/^\{/.test(c))r.push([c[1]]);else if(/^GOL\d+$/.test(c))r.push(["g",c]);else{const y=c.replace(/^[\s,.!:]+/,"").trim();if(y)r.push(["x",y])}}return r};
+export const parts=s=>{const r=[];for(const c of s.split(/(\{[pabrBR]\}|GOL\d+)/)){if(/^\{/.test(c))r.push([c[1]]);else if(/^GOL\d+$/.test(c))r.push(["g",c]);else{const y=c.replace(/^[\s,.!:]+/,"").trim();if(y)r.push(["x",y])}}return r};
 export const pid=t=>{let h=5381;for(let i=0;i<t.length;i++)h=(h*33^t.charCodeAt(i))>>>0;return"x"+h.toString(36)};
 /* barcha yoziladigan bo'laklar: id -> [matn, kalit] */
 export const lines=()=>{const o={};for(const k in GOL)o[k]=[GOL[k][1],"goal"];for(const k in PH)for(const s of PH[k])for(const[c,t]of parts(s))if(c==="x")o[pid(t)]=o[pid(t)]||[t,k];for(const k in SC)o[k]=[SC[k],"score"];return o};
+/* jamoa nomlari: ovozda c_j:nom (xotirjam) va h_j:nom (hayajonli) */
+export const BIZ=["Mahalla","Burgutlar","Yo'lbarslar","Chaqmoq","Lochinlar"],BG=["Bizning yigitlar","Biznikilar"],RG="Raqib";

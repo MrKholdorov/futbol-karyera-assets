@@ -243,3 +243,10 @@ Qolgan: kurashda qo'l tegishi yarmidan kam, vaziyatga mos zarba turlari.
 - Darvozabon to'pni ushlasa, `aql.js` `ochil` bitta sherikni (`s.kb`) darhol oldinga, bo'sh qanotga chopdiradi. `kochasim.js` `gkout`: `p.kv` (kutish, eng ko'pi 2.1 s), to'p tushadigan joyga raqibdan oldin yetadigan sherikka voley.
 - Odam UZUN (qo'lda to'p): `Kocha.act` boshida, kuch = masofa (11-30 m), 21 m gacha voley, undan uzoq drop. Oldin bu holat `sim.js` ga tushib, kuch hisobga olinmasdi.
 - O'lchov: voley 0.23 -> 1.37 ta/o'yin, UZUN sherikka yetishi 58 -> 93-100 %, gol 2.7-3.3 (o'zgarmadi), 7-maydon AI g'alabasi 54 -> 68 % (N=96, farq chegarada).
+
+## 0.9.60: sharhda jamoa nomlari
+- Jamoamiz nomi: `fk-kocha.tn`, beshta tanlov `phrases.js` `BIZ` (Mahalla standart). Tanlash: yangi o'yinchi ekrani va Jamoam > Ko'rinish > Jamoa nomi. `window.__ktn()` nomni, `window.__kop(n)` raqib nomi yozilganini aytadi.
+- Gaplarda `{B} {R}` doim nom, `{b}` ko'proq "Bizning yigitlar"/"Biznikilar", `{r}` nom yoki 25 % "Raqib". Faqat gap boshida. Ovozda `c_j:nom` (xotirjam), `h_j:nom` (hayajonli). Nomi yozilmagan jamoa (do'stlar) umumiy so'z bilan aytiladi (`comm.js` `nmd`).
+- `/snd/comm11.bin` (668 bo'lak) = comm10 + 44 nom x 2 ohang + 34 gap. Yangi raqib nomi qo'shilsa, ikkala ohangda yozib, paketga qo'shish kerak.
+- Tablo: ekran 700 px dan keng bo'lsa nom to'liq, aks holda qisqartma (`hud.js`).
+- O'lchov (8 o'yin): har o'yinda nomlar ~9 marta, gapirish 83 -> 86 %, ovozsiz gap 0.
