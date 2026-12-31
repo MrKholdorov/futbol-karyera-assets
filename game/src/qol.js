@@ -1,5 +1,5 @@
 /* Qo'l aniqligi: ikki bo'g'inli IK. Kurashda kaft raqib yelkasiga yoki beliga tegadi, darvozabonning qo'li to'pga aniq yetadi va ushlagan to'pi qo'lida turadi. */
-import*as T from"three";import{O as OL}from"./suyak.js";import{yer}from"./aksh.js";
+import*as T from"three";import{O as OL}from"./suyak.js";import{yer}from"./aksh.js";import{otishQ}from"./darv.js";
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=x=>{x=cl(x);return x*x*(3-2*x)},V=()=>new T.Vector3,Q=()=>new T.Quaternion;
 /* U yelka-tirsak, F tirsak-kaft o'rtasi: haqiqiy suyak uzunligi */const U=.27,F=.285,GR=.138,sh=V(),el=V(),hd=V(),d=V(),pv=V(),t1=V(),t2=V(),g0=Q(),g1=Q(),g2=Q(),r=Q(),a1=Q(),a2=Q(),hq=Q(),iq=Q(),A=V(),B=V(),C=V(),W=V(),X=V();
 function chain(o,m){const k=m<0?3:5;g0.copy(o.q[0]).multiply(o.q[1]);sh.set(m*.215,OL.sh,0).applyQuaternion(g0).add(o.p);g1.copy(g0).multiply(o.q[k]);el.set(0,-U,0).applyQuaternion(g1).add(sh);g2.copy(g1).multiply(o.q[k+1]);hd.set(0,-F,0).applyQuaternion(g2).add(el);return k}
@@ -24,7 +24,8 @@ else s.gx_=null;
 if(D){const P_=s.aq||(s.aq=[Q(),Q(),Q(),Q()]);if(s.aqt!==undefined&&s.t-s.aqt<.1&&dt>0)for(let i=0;i<4;i++){const g=P_[i].angleTo(o.q[3+i]),m=dt*(held?40:27);if(g>m)o.q[3+i].copy(r.copy(P_[i]).slerp(o.q[3+i],m/g))}for(let i=0;i<4;i++)P_[i].copy(o.q[3+i]);s.aqt=s.t;if(held)held=mid(o)}
 /* qo'lda ushlab turish */
 s.hd_=(s.hd_||0)+((q.hold&&k!=="dive"&&k!=="gthrow"?1:0)-(s.hd_||0))*Math.min(1,dt*14);if(s.hd_>.02&&k!=="gthrow"){g0.copy(o.q[0]).multiply(o.q[1]);A.set(0,.2+Math.sin(s.t*2)*.004,.29).applyQuaternion(g0).add(o.p);const dr=k==="long"?cl((q.at/Math.max(.05,q.w)-.25)/.3):0;/* oyoq bilan uzoqqa: to'p qo'ldan tashlanadi */grip(o,A,s.hd_*(1-dr));if(q.hold&&dr<=0)held=mid(o)}
-if(k==="gthrow"){/* qo'l bilan uloqtirish: to'p quloq ortiga olinadi, tirsak oldinda keladi, kaft to'pni tepadan yuboradi, keyin qo'l pastga ergashadi */
+if(k==="gthrow"&&(q.sk==="roll"||q.sk==="jav"||q.sk==="over")){const t=q.at,w0=Math.max(.1,q.w),f=Math.max(0,t-w0),[a,b]=otishQ(q.sk,t/w0,f),w=ss(t/.1)*(1-ss((f-.12)/.24)),j=q.hold?1-ss((t-.03)/.09):0;/* avval ikki qo'lda, keyin bir kaftga o'tadi */g0.copy(o.q[0]).multiply(o.q[1]);A.set(0,.2,.29).applyQuaternion(g0).add(o.p);for(let i=0;i<4;i++)T4[i].copy(o.q[3+i]);if(j>0)grip(o,A,1);const H0=TH.copy(j>0?mid(o):A),S=(i,v,x,y,z)=>o.q[i].slerp(r.setFromEuler(eu.set(x,y,z)),v),z=Math.min(1,w*(1-j));if(w>.001){for(let i=0;i<4;i++)if(!j)o.q[3+i].copy(T4[i]);S(3,z,a[0],a[1],a[2]);S(4,z,a[3],0,0);S(5,z,b[0],b[1],b[2]);S(6,z,b[3],0,0)}if(q.hold){chain(o,-1);A.set(q.sk==="roll"?.02:GR*.75,-F-.05,q.sk==="roll"?.1:.012).applyQuaternion(g2).add(el);held=A.lerp(H0,j)}}
+else if(k==="gthrow"){/* qo'l bilan uloqtirish: to'p quloq ortiga olinadi, tirsak oldinda keladi, kaft to'pni tepadan yuboradi, keyin qo'l pastga ergashadi */
 const t=q.at,a=ss(t/.13),b=ss((t-.12)/.14),c=ss((t-.26)/.17),w=1-ss((t-.36)/.14),mx=(x,y,z,v)=>{let n=x+(y-x)*a;n=n+(z-n)*b;return n+(v-n)*c};
 for(let i=0;i<4;i++)T4[i].copy(o.q[3+i]);g0.copy(o.q[0]).multiply(o.q[1]);A.set(0,.2,.29).applyQuaternion(g0).add(o.p);grip(o,A,1);const H0=TH.copy(mid(o));
 const S=(i,u,x,y,z)=>o.q[i].slerp(r.setFromEuler(eu.set(x,y,z)),u);S(3,a,mx(-2.3,-2.75,-3,-1.05),0,mx(-.5,-.62,-.3,.12));S(4,a,mx(-1.2,-1.75,-.22,-.35),0,0);S(5,ss(t/.16),mx(-1.25,-1.35,.1,.35),0,mx(.2,.25,.3,.25));S(6,ss(t/.16),mx(-.5,-.35,-1.1,-.7),0,0);

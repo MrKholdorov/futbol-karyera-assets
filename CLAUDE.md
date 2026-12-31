@@ -222,3 +222,11 @@ Qolgan: kurashda qo'l tegishi yarmidan kam, vaziyatga mos zarba turlari.
 - Kirish: `match3d.js` da kirish ekrani 0.42 s dan keyin maydon qurila boshlaydi, birinchi chizish ham ekran ortida (oldin 2.3 s bekor kutilardi). Sinov kirish vaqtini `S._mt` bo'yicha o'lchaydi.
 - `sw.js`: saqlangan sahifa darhol ochiladi, yangisi orqada to'liq yuklanadi, `yangi.js` menyuda "Yangi versiya tayyor" taklifini chiqaradi. Demak yangi versiya chiqqach, birinchi ochilishda eskisi ko'rinadi.
 - `sw.js` ro'yxati endi `yangi.js` da: modullar `load` dan keyin ishga tushadi, `main.js` dagi tinglovchi hech qachon chaqirilmasdi. Mahalliy sinash: `http://fk.localhost:PORT` (xavfsiz kontekst, lekin localhost istisnosiga tushmaydi).
+
+## 0.9.57: individual futbolchilar, darvozabon, hissiyotli sharh
+- `shaxs.js` `dna(p,r)`: ko'rsatkich va ismdan doimiy shaxs (e portlovchi/uzun qadam, cd chastota, h bo'y, tg to'pni oldinga tashlash, v/bt tezlik, u to'psiz uslub, tr gavda). `sim.js` da `p.dn`, `p.tr[6]`=cd. `hero.js` bo'y/gavda: `look.hb/bb`.
+- To'p bilan: `drb` 1/2/3 qadamga tashlaydi (`bosh()` oldindagi bo'sh joy, eng ko'pi ~1.2 m), `yon()` to'pni raqibdan uzoq oyoqqa oladi. `yelka()` yonma-yon kurash 0.75-1.3 s.
+- Ochilish `aql.js`: `burch()` eng ochiq burchak, pas yo'ldaligida qabul qiluvchiga qarab ochilish (`fl`), aldab chiqish `p.ck/ckT` (qo'riqchi `lag`). `kochasim.js` brain: devorcha, uchinchi sherik, aldab chiqqan sherik uchun qo'shimcha ball.
+- O'lchov (AI-AI, 60 o'yin eski / 24-30 yangi): hech kim ochiq emas 41 -> 33 %, uchburchak bor 15 -> 19.5 %, devorcha 5.5 -> 8.1, uchburchak pas 2.5 -> 4.1, gol 3.2 -> 3.3.
+- Darvozabon `darv.js`: `past` (xavfga qarab turish, `snapP` `gd`), `kuchq` (kuch qadami), `otishT/otishQ` (roll <10 m, jav <15.5 m, over uzoq). `net.js` SK ro'yxati OXIRIGA `roll,jav,over` qo'shildi, VER 7. Yaqin baland to'pga (ad<.95, ky>.7) yotmaydi.
+- Sharh: `phrases.js`, `comm.js` qayta yozildi, `/snd/comm10.bin` (545 bo'lak).
