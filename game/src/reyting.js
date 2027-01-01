@@ -42,7 +42,7 @@ let bad=0;async function poll(n){if(find!==n)return;if(!vis())return off();if(bt
 const out=()=>rpc("fk_q_out",id()).catch(()=>{});function off(){find=0;cnt=0;out()}
 function take(r){if(!r)return false;if(r.full){find=0;err="Bugun 40 ta reyting o'yini o'ynadingiz. Ertaga davom eting.";draw();return true}cnt=r.n|0;if(r.pts)put({pts:r.pts|0});if(!r.m)return false;find=0;cnt=0;sfx.click();
 const c=cur={m:r.m,host:!!r.host,name:String(r.name||"Raqib").slice(0,16),opp:r.opp|0,p0:r.pts|0,live:true};beat(c);
-DO.match({title:"Reyting o'yini",name:c.name,code:String(r.code),court:COURTS[(r.court|0)%COURTS.length].id,host:c.host,done:R=>{c.live=false;end(c,R)},fail:m=>{c.live=false;cur=null;out();err=m?"Raqib bilan ulanib bo'lmadi, ball o'zgarmadi. Qayta qidiring.":"";draw();load()}});return true}
+DO.match({tg:"reyt",title:"Reyting o'yini",name:c.name,code:String(r.code),court:COURTS[(r.court|0)%COURTS.length].id,host:c.host,done:R=>{c.live=false;end(c,R)},fail:m=>{c.live=false;cur=null;out();err=m?"Raqib bilan ulanib bo'lmadi, ball o'zgarmadi. Qayta qidiring.":"";draw();load()}});return true}
 /* telefon tirikligi: ilova yopilsa yoki uzoq pauzada qolsa, signal to'xtaydi */
 async function beat(c){if(!c.live)return;const z=document.getElementById("pz");if(!document.hidden&&(!z||z.hidden))rpc("fk_r_live",{...id(),p_match:c.m}).catch(()=>{});st(()=>beat(c),8000)}
 /* ---------- natija ---------- */

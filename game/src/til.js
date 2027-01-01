@@ -1,12 +1,12 @@
 /* Til: o'zbekcha matn sahifaga chiqishi bilan rus yoki ingliz tiliga o'giriladi. Lug'at public/til/*.json, manbasi o'zbekcha matnning o'zi */
-const H={ru:"64426b73",en:"1dd317a8"},W=window;let L=W.__til||"uz",D=null,X=[],C=new Map(),U={};
+const H={ru:"65d7643f",en:"c1720733"},W=window;let L=W.__til||"uz",D=null,X=[],C=new Map(),U={};
 export const LG=[["uz","O'zbekcha"],["ru","Русский"],["en","English"]];
 const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
 /* son shakli: [гол/гола/голов] o'zidan oldingi, bo'lmasa keyingi songa qaraydi */
 const pl=s=>s.includes("[")?s.replace(/\[([^\]/]+(?:\/[^\]/]+)+)\]/g,(m,b,i)=>{const f=b.split("/"),p=s.slice(0,i).match(/(\d+)(?!.*\d)/)||s.slice(i).match(/(\d+)/),n=p?+p[1]:0;if(f.length<3)return f[n===1?0:1];const a=n%100,c=n%10;return f[a>10&&a<15?2:c===1?0:c>1&&c<5?1:2]}):s;
 const build=()=>{X=[];U={};C.clear();for(const k in D)U[k.toUpperCase()]=D[k];for(const k in D)if(k.includes("{}")){const p=k.split("{}"),n=p.length-1;/* oxirgi joy bo'sh bo'lishi ham mumkin */X.push([new RegExp("^"+p.map(esc).join("(.*?)").replace(/\(\.\*\?\)$/,"(.*)")+"$","s"),D[k],k.replace(/\{\}/g,"").length-n*.1,p.filter(x=>x.length>2).sort((a,b)=>b.length-a.length)[0]||""])}X.sort((a,b)=>b[2]-a[2])};
-const one=(s,d)=>{if(s in D)return pl(D[s]);if(d>3)return null;for(const[r,t,,h]of X){if(h&&!s.includes(h))continue;const m=r.exec(s);if(!m)continue;let i=0;return pl(t.replace(/\{(\d?)\}/g,(z,k)=>{const v=m[k?+k:++i]??"";return tr(v,d+1)}))}
-/* tablo yozuvlari bosh harfda */if(s.length>2&&s===s.toUpperCase()&&U[s])return pl(U[s]).toUpperCase();const e=/^(.*?)([:.,!?…]+)$/s.exec(s);if(e&&e[1]in D)return pl(D[e[1]])+e[2];return null};
+const one=(s,d)=>{if(s in D)return pl(D[s]);/* oxiridagi tinish belgisisiz bor bo'lsa, qoliplardan oldin */const e=/^(.*?)([:.,!?…]+)$/s.exec(s);if(e&&e[1]in D)return pl(D[e[1]])+e[2];if(d>3)return null;for(const[r,t,w,h]of X){if(h&&!s.includes(h))continue;const m=r.exec(s);if(!m)continue;/* "A va B" kabi qisqa qolip faqat nomlar uchun, gap uchun emas */if(w<5&&m.slice(1).some(v=>v&&(v.length>26||/[.!?]\s/.test(v))))continue;let i=0;return pl(t.replace(/\{(\d?)\}/g,(z,k)=>{const v=m[k?+k:++i]??"";return tr(v,d+1)}))}
+/* tablo yozuvlari bosh harfda */if(s.length>2&&s===s.toUpperCase()&&U[s])return pl(U[s]).toUpperCase();return null};
 /* aniq topilmasa gap va bo'laklarga ajratib ko'riladi */
 const cut=(s,d)=>{for(const r of[/([.!?]\s+)/,/(: |, | · )/]){const p=s.split(r);if(p.length<3)continue;let ok=0;const o=p.map((x,i)=>{if(i%2||!x)return x;const v=i+1<p.length&&/^[.!?]/.test(p[i+1])?one(x+p[i+1][0],d+1):null;if(v!=null){ok=1;return v.replace(/[.!?]$/,"")}const u=one(x,d+1);if(u!=null)ok=1;return u??x});if(ok)return o.join("")}return null};
 function tr(s,d=0){if(!D||!/[A-Za-z]{2}/.test(s))return s;let v=C.get(s);if(v!==undefined)return v;const m=/^(\s*)(.*?)(\s*)$/s.exec(s),b=m[2].replace(/\s+/g," ").replace(/[ʻʼ’‘`]/g,"'");const o=one(b,d)??cut(b,d);if(o==null&&!d&&W.__tilm)W.__tilm.add(b);v=o==null?s:m[1]+o+m[3];if(C.size>3000)C.clear();C.set(s,v);return v}

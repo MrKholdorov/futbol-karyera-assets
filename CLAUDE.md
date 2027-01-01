@@ -314,3 +314,11 @@ Qolgan: kurashda qo'l tegishi yarmidan kam, vaziyatga mos zarba turlari.
 - **Coin narxi yoki coinli buyum o'zgarsa, `fk.coin_item` ni ham o'zgartirish shart** (`pos` - KITD/BOOTD/STARS ichidagi o'rni, haftalik chegirma shundan hisoblanadi). Moslik: `server/narx.mjs`.
 - Xarid: Edge Function `xarid` (`server/xarid.ts`, verify_jwt o'chiq, o'zi tekshiradi). Chekni Google'dan so'raydi, `fk_w_credit` (faqat service_role) bir marta yozadi, keyin consume. 6 soatda bir voided ro'yxati: qaytarilgan pulning coini ayriladi. Sir: `GOOGLE_SA` (Supabase > Edge Functions > Secrets, egasi o'zi kiritadi). Sir bo'lmasa GET `{ok:false}` va sotuv "Tez kunda" turadi.
 - Sinov: `server/pg.sh` (lokal Postgres) + `srv.mjs` (soxta Google) + `t.mjs`. Haqiqiy Google cheki bilan hali sinalmagan.
+
+## 0.9.71: natijalarni himoyalash, egasi hisoboti, do'st taklifi
+- `server/himoya.sql` (jonli bazada). Kunlik chaqiriq: `fk_dc_go` chipta beradi (kuniga 3 ta), `fk_dc_end` xom ko'rsatkichlarni oladi, vaqtga moslikni `fk.st_ok` tekshiradi, ballni `fk.dc_score` hisoblaydi. `fk.dc_task` JS dagi `make()` bilan bir xil natija berishi shart: vazifa tartibi yoki `T` ro'yxati o'zgarsa, ikkalasi birga o'zgaradi (`server/t1.mjs` solishtiradi). Eski `fk_dc_put` yangi sayt chiqqach yopiladi.
+- Reyting: `fk_result`, `fk_bot_end` vaqtga to'g'ri kelmagan hisobni olmaydi, shubha `fk.susp` ga yoziladi. Ko'p xil raqib bilan nizolashgan o'yinchining so'zi hisobga olinmaydi.
+- `src/hisob.js`: kunlik umumiy sanoq (`fk_st`), shaxsiy ma'lumotsiz. Yangi o'yin turi qo'shilsa `tag` berib, `hisobot.html` dagi `TUR` ga nomi yoziladi.
+- `public/hisobot.html` qo'lda tahrirlanmaydi: manbasi `tools/his.src.html`, `node tools/nom.mjs` buyum nomlarini qo'yadi. Ochish uchun sahifadagi kod `fk.own` da tasdiqlanadi.
+- `src/taklif.js`: `/?t=KOD` havolasi, uch o'yindan keyin ikkalasiga 200 token, uch do'stga `t1` formasi (`KITM`).
+- `til.js`: qisqa qoliplar ("{} va {}") endi gaplarga tegmaydi.
