@@ -270,3 +270,9 @@ Qolgan: kurashda qo'l tegishi yarmidan kam, vaziyatga mos zarba turlari.
 - "OLOV!" yozuvi ismni bosib qolardi: `#mc.olv .nm` ko'tariladi.
 - Yangi belgi: `icon2.svg`, `icon-k192/k512/m512.png`, `ilova.webmanifest` (eski nomlar kesh uchun qoldi). `maxfiylik.html` uz/ru/en, `?l=ru`, `#ochirish`.
 - `play/`: do'kon rasmlari, matnlar, `YORIQNOMA.md`, `twa-manifest.json` (Bubblewrap 1.28.1, API 36). Kutilmoqda: foydalanuvchidan ochiq aloqa emaili va App signing SHA-256; keyin `public/.well-known/assetlinks.json` qo'shiladi (paket `uz.kochafutboli.app`).
+
+## 0.9.64: penalti dueli qora ekrani
+- Sabab: to'p qaytarilganda `penOn` 2.2 s dan keyin o'chib, kamera `camTV` ga o'tardi. `camPen` g.fx ni o'zi qo'yadi, lekin `v_fx` tezligi yo'q edi, `KM.follow` NaN berardi, lerp esa NaN dan chiqmaydi: duel oxirigacha qora ekran.
+- Tuzatish: `follow` tezlik yo'q bo'lsa 0 dan boshlaydi; `KM.sog` har kadrda kamerani tekshirib, buzilsa qaytadan qo'yadi; duelda `penOn` keyingi zarbagacha yoqiq.
+- `Z.look` bo'sh bo'lsa `lookH` zaxirasi (oldin qo'l-oyoq oq chiqardi).
+- Sinov saboqi: yangi rejimda har zarba natijasi (gol, qaytarish, xato) ortidan kamera sonlari `Number.isFinite` bilan tekshirilsin; faqat "xato yo'q" yetarli emas.
