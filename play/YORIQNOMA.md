@@ -118,7 +118,13 @@ ID dagi `tanga` so'zi o'yinchiga ko'rinmaydi. Mahsulot nomini "500 coin" kabi yo
 `boshlangich` har o'yinchiga bir marta ko'rinadi, olingandan keyin do'kondan yo'qoladi.
 
 3. `twa-manifest.json` da `"features": {"playBilling": {"enabled": true}}` deb yozing, keyin `bubblewrap update` va `bubblewrap build` qiling, yangi `.aab` ni yuklang.
-4. License testing ro'yxatiga o'z akkauntingizni qo'shib, avval pulsiz sinab ko'ring.
-5. 5-bo'limdagi javobni yangilang: **Ilova ichida xarid: ha**. Tasodifiy karta to'plamlari faqat tokenga ochiladi, token esa sotilmaydi, shuning uchun pulga tasodifiy buyum sotilmaydi.
+4. Xaridni server tekshirishi uchun Google kalitini ulang. Kalit kiritilmaguncha sotuv ochilmaydi, tugmalar "Tez kunda" bo'lib turadi:
+   - console.cloud.google.com da loyiha oching va **Google Play Android Developer API** ni yoqing.
+   - IAM & Admin > Service Accounts da xizmat akkaunti yarating. Keys > Add key > JSON ni bosing, fayl kompyuterga tushadi.
+   - Play Console > Users and permissions > Invite new users: xizmat akkauntining emailini yozing va shu ilova uchun ikki ruxsat bering: **View financial data, orders, and cancellation survey responses** hamda **Manage orders and subscriptions**. Ruxsat ishlashi uchun bir kungacha vaqt ketishi mumkin.
+   - Supabase > futbol-karyera > Edge Functions > Secrets: nomi `GOOGLE_SA`, qiymati JSON faylning butun matni.
+   - Bu fayl parol bilan teng. Uni hech kimga yubormang, chatga ham, GitHub'ga ham qo'ymang.
+5. License testing ro'yxatiga o'z akkauntingizni qo'shib, avval pulsiz sinab ko'ring.
+6. 5-bo'limdagi javobni yangilang: **Ilova ichida xarid: ha**. Tasodifiy karta to'plamlari faqat tokenga ochiladi, token esa sotilmaydi, shuning uchun pulga tasodifiy buyum sotilmaydi.
 
-Token va coin telefonda saqlanadi. O'yinchi hisobga kirgan bo'lsa, bulutda ham saqlanadi. Onlayn o'yin va kunlik chaqiriqda hammaning kuchi bir xil, sotib olingan kuch u yerda ustunlik bermaydi.
+Token telefonda, coin esa serverda saqlanadi. Telefon almashganda ikkalasi ham bulutdagi nusxa bilan ko'chadi. Onlayn o'yin va kunlik chaqiriqda hammaning kuchi bir xil, sotib olingan kuch u yerda ustunlik bermaydi.

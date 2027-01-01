@@ -307,3 +307,10 @@ Qolgan: kurashda qo'l tegishi yarmidan kam, vaziyatga mos zarba turlari.
 - Narx buyumning o'zida: `p` - token, `co` - coin (`KITD`, `BOOTD`, `STARS`). Coinga: 8 qahramon (600-800), d7-d12 formalar va 4 butsa (120-400), Oltin yo'l (`GP=500`). Kartalar, +1 kuch, to'plar faqat tokenga, shuning uchun pulga tasodifiy buyum sotilmaydi.
 - Belgilar: `icon("token")`/`.cn` feruza K, `icon("coin")`/`.cn.g` tilla to'p. `toast(t,p,n,1)` coin belgisini chiqaradi. `A.tk(n)` - token qanday yig'ilishi oynasi.
 - `--tw` endi yuqori o'ng tugmalar eniga qarab o'zi hisoblanadi (main.js ResizeObserver). Play mahsulot ID lari o'zgarmagan (`tanga_500`...).
+
+## 0.9.70: coin hisobi serverda, xarid tekshiruvi
+- Coin balansi endi serverda: `fk.wal` (egasi telefondagi 64 belgili kalit, serverda xeshi), `fk.wal_buy` (cheklar), `fk.wal_item` (coinga olingan buyumlar), `fk.coin_item` (narxlar), `fk.coin_sku`. `meta.gc` faqat oxirgi balansni ko'rsatadi, `PL.addGold` yo'q.
+- Telefon: `src/hamyon.js` kalit (`fk-hm`, bulut nusxasida ham ko'chadi), `src/pul.js` `sync()`, `spend(item,max)`, `buy(id)`. Buyum kodi: `k:` forma, `b:` butsa, `p:` qahramon, `g:` oltin yo'l (yil*12+oy). Bulutdan boshqa hamyon kelsa, `birlash` + `fk_w_merge` ikkalasini qo'shadi, eski kalit ham ishlayveradi.
+- **Coin narxi yoki coinli buyum o'zgarsa, `fk.coin_item` ni ham o'zgartirish shart** (`pos` - KITD/BOOTD/STARS ichidagi o'rni, haftalik chegirma shundan hisoblanadi). Moslik: `server/narx.mjs`.
+- Xarid: Edge Function `xarid` (`server/xarid.ts`, verify_jwt o'chiq, o'zi tekshiradi). Chekni Google'dan so'raydi, `fk_w_credit` (faqat service_role) bir marta yozadi, keyin consume. 6 soatda bir voided ro'yxati: qaytarilgan pulning coini ayriladi. Sir: `GOOGLE_SA` (Supabase > Edge Functions > Secrets, egasi o'zi kiritadi). Sir bo'lmasa GET `{ok:false}` va sotuv "Tez kunda" turadi.
+- Sinov: `server/pg.sh` (lokal Postgres) + `srv.mjs` (soxta Google) + `t.mjs`. Haqiqiy Google cheki bilan hali sinalmagan.
