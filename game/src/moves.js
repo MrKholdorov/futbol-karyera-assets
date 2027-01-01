@@ -12,7 +12,7 @@ const vh=Math.atan2(q.vx,q.vy),v=q.v,pv=s.v_??v;if(dt<=0)return;const jm=q.cut||
 const z=Math.min(1,dt*20),dv=jm?0:(v-pv)/dt,om=jm||v<1.2||pv<1.2?0:cl(wr(vh-(s.vh??vh))/dt,-18,18);s.dc=(s.dc||0)+(cl(dv,-45,45)-(s.dc||0))*z;s.om=(s.om||0)+(om-(s.om||0))*z;s.v_=v;s.vh=vh;s.slow=v<1?(s.slow||0)+dt:v>2.2?0:s.slow||0;s.mr=(s.mr||0)-dt;s.pk=v>(s.pk||0)?v:Math.max(v,s.pk-dt*5);
 /* yo'nalish: tana to'pga qaragan holda yonga yoki orqaga */
 const rel=wr(vh-q.f),ar=Math.abs(rel);s.rel=rel;s.lt_=(s.lt_||0)+dt;const L0=s.loc||"f",can=(!k||k==="tackle")&&!q.cue&&q.tk==null&&!q.hold&&!q.att&&v>.55;
-let L=!can||v>5.4?"f":ar>(L0==="b"?2.15:2.45)?"b":ar>(L0==="s"?.62:.85)&&v<4.9?"s":"f";const g=Math.sign(rel)||1;
+let L=!can||v>5.4?"f":ar>(L0==="b"?2.15:2.45)?"b":ar>(L0==="s"?.62:.85)&&v<4.9?"s":"f";/* joyidan otilganda yonlab siljimaydi: tana burilib, qisqa qadam bilan chopib ketadi */if(L==="s"&&i%11&&(s.dc>(L0==="s"?9:5.5)))L="f";const g=Math.sign(rel)||1;
 if(L!==L0||L==="s"&&g!==s.lg){if(s.lt_>.16||!can){s.loc=L;s.lg=g;s.lt_=0;if(L!=="f")s.q2=0;else if(L0!=="f"&&v>1.2)match(s)}}else s.loc=L;
 /* bir martalik harakatlar */
 let m=s.mv;const ok=!k&&!q.hold&&!q.att&&!jm&&!s.kick&&(!q.cue||q.cue==="turn")&&!(q.sh>.25)&&!(q.stm>0);
@@ -20,9 +20,9 @@ if(m){const c=C[m.n],e_=(c.n-1)/c.fps;if(!ok)m=s.mv=null;
 else if(m.n[0]==="s"){/* to'xtash: yozuv vaqti haqiqiy tezlikka bog'lanadi */const S=c.s,r=v*S[0]/Math.max(S[0],m.v0);let j=0;while(j<S.length-1&&S[j]>r)j++;const tm=j/c.fps;m.t=v<.35?m.t+dt*1.15:cl(tm,m.t+dt*.55,m.t+dt*2.3);if(s.dc>-2&&v>1.6)m.h=(m.h||0)+dt;else m.h=0;if(m.h>.07||s.dc>7||m.t>=(m.n==="stop"?.9:1.15)||v>m.v0+.6){m=s.mv=null;if(v>1.2)match(s)}}
 else{m.t+=dt*m.r;if(m.t>=m.e||v<.5||s.dc<-14){m=s.mv=null;if(v>1.2)match(s)}}}
 if(!m&&ok&&s.loc==="f"&&s.mr<=0){const lat=s.om*v;
-if(Math.abs(lat)>15&&v>2.2&&Math.abs(s.om)>2.6){const n=i%2?"cutL":"cutL2";m={n,t:.2,e:.7,r:lerp(1.25,1.75,cl((v-2.5)/5)),mir:lat<0}}
-else if(s.dc<-9&&v>1.4&&s.pk>3.6&&v<s.pk*.6&&Math.abs(s.om)<4){const n=(i+(s.nn||0))%3===0?"stop2":"stop";const S=C[n].s;let j=0;while(j<S.length-1&&S[j]>v)j++;const t=Math.max(0,j/C[n].fps-.05);m={n,t,v0:Math.max(pv,2.4)};s.pk=v;m.mir=side(s,P,samp,n,t)}
-else if(s.dc>6.5&&v>.9&&v<3&&s.slow>.12&&q.tk==null){m={n:"go",t:.4,e:.98,r:1.6};m.mir=side(s,P,samp,"go",.46);s.slow=0}
+if(Math.abs(lat)>11.5&&v>2.2&&Math.abs(s.om)>1.5){const n=i%2?"cutL":"cutL2";m={n,t:.2,e:.7,r:lerp(1.25,1.75,cl((v-2.5)/5)),mir:lat<0}}
+else if(s.dc<-7.5&&v>1.4&&s.pk>3.4&&v<s.pk*.86&&Math.abs(s.om)<3){const n="stop";const S=C[n].s;let j=0;while(j<S.length-1&&S[j]>v)j++;const t=Math.max(0,j/C[n].fps-.05);m={n,t,v0:Math.max(pv,2.4)};s.pk=v;m.mir=side(s,P,samp,n,t)}
+else if(s.dc>5.5&&v>.5&&v<3&&s.slow>.12&&q.tk==null){m={n:"go",t:.4,e:.98,r:1.6};m.mir=side(s,P,samp,"go",.46);s.slow=0}
 if(m){s.nn=(s.nn||0)+1;m.id=s.nn;s.mv=m;s.mr=m.n==="go"?.5:.42}}}
 /* yonga va orqaga yurish sikli; true qaytarsa poza tayyor */
 export function strafe(s,v,dt,out,C,samp,mirror,P){if(s.loc==="s"){const c=C.shuf,d=c.n/c.fps;s.q2+=dt/d*Math.pow(v/c.v,.92);samp("shuf",0,out,s.q2);if(s.lg<0)mirror(out);const w=1-ss((v-.3)/1.7);if(w>.02){samp("ready",s.t,P);out.mix(P,w*.75)}return true}

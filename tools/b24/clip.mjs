@@ -1,0 +1,1 @@
+import fs from'fs';const b=fs.readFileSync('live/public/hero/mocap2.bin'),n=b.readUInt32LE(0),C=JSON.parse(b.subarray(4,4+n)).c;for(const k in C){const{s,...r}=C[k];console.log(k,JSON.stringify(r).slice(0,160),s?s.length+' '+s.filter((_,i)=>i%6==0).join(','):'')}

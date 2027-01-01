@@ -335,3 +335,12 @@ Qolgan: kurashda qo'l tegishi yarmidan kam, vaziyatga mos zarba turlari.
 - Ketma-ket fint: bir xil surish 2,4 s ichida takrorlansa `KET` bo'yicha ikkinchi fint chiqadi (roul/croq>roll, elast/body>chop, rain/knock>heel). Faqat ko'cha maydonida. Mashqda `pre` bilan o'rgatiladi.
 - Sevinchlar: `raketa`, `baliq` tokenga, `polvon`, `dutor` coinga (`CELEBX.co`, server `fk.coin_item` `s:` kodi, `server/sevinch.sql`). Xarid `dokon.js` `dk-c`/`dk-co`.
 - Sinov: `tools/b23/` (`v.cjs cele|feint|kort`, `fiz.mjs` balans, `w.cjs` xarid, `o.cjs` menyudan o'yin, `rasm.cjs` maydon rasmi).
+
+## 0.9.74: tabiiy harakat (inersiya)
+- `inersiya.js`: tezlik o'zgarishi ellips bilan cheklanadi (oldinga, tormoz, yonga) va silliqlanadi. O'z o'yinchimiz 1.12 barobar, odamga qarshi kompyuter 0.72-0.8 barobar chaqqon: shu ikki son qiyinlikni belgilaydi. `siljish` driblingda to'p tegish nuqtasini, `tormoz` kelib to'xtash tezligini beradi.
+- `tirik.js`: turgan o'yinchi og'irligini oyoqdan oyoqqa o'tkazadi, nafas oladi, xavf yaqin bo'lsa prujinadek turadi. `feet()` dan oldin chaqiriladi.
+- Darvozabon 4.3 m/s gacha to'pga yuzlanib chekinadi (`fbl`).
+- O'yin ichidagi zarbalar (drive, power, low, fin, knuck) `tepish()` bilan: to'liq orqaga tortish va yakun.
+- O'yin to'xtaganda odamlar orasi kamida 1 m.
+- `net.js` VER=10: eski versiya bilan onlayn o'ynab bo'lmaydi.
+- Sinov: `tools/b24/` (kin, jav, lab.sh, fol.sh, top.sh, rec2.cjs oyoq sirpanishi, ku.sh).

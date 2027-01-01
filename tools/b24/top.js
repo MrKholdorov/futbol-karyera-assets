@@ -1,0 +1,2 @@
+(()=>{const g=__mt(),s=g.sim,P={x:s.b.x,z:s.b.y};const R=__game.stadium;__cam.p={};__cam.ac={root:{position:P}};__cam.d=7.5;__cam.y=2.6;__cam.a=window.__ang??.3;const st=s.step.bind(s);s.step=dt=>{st(dt);P.x+=(s.b.x-P.x)*.15;P.z+=(s.b.y-P.z)*.15};
+window.__log=()=>{const o=s.b.own;return{x:s.b.x,y:s.b.y,v:o?Math.hypot(o.vx,o.vy):0,cue:(o?o.act||o.cue||'':'')+' '+s.all.filter(q=>!q.off&&q.act&&q!==o).map(q=>q.act).join()}}})()

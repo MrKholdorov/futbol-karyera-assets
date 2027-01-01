@@ -36,7 +36,7 @@ else if(n==="thumb"){arm(o,g,g*.34,o.p.y+.42,.42,w)}
 else if(n==="look"){const u=Math.sin(t/D.look*PI*2)*g;add(o,1,0,u*.16*w);add(o,2,0,u*.7*w)}}
 /* tinch turganda o'zi tanlaydi; yugurayotganda yelkasi osha qarab oladi */
 export function rest(o,s,q,i,k,dt,ball,R){const gk=i%11===0&&i<22,bd=ball?Math.hypot(ball.position.x-R.position.x,ball.position.z-R.position.z):99,fr=!k&&!q.cue&&!q.hold&&!q.att&&!q.gs&&!q.ask&&q.tk==null&&!(q.stm>0)&&!q.jk&&i<22;
-const ok=fr&&q.v<.7&&bd>(gk?26:9);let r=s.rg;s.rn=(s.rn??1+rnd(s,i)*5)-(ok?dt:0);
+const ok=fr&&q.v<.7&&bd>(gk?17:9);let r=s.rg;s.rn=(s.rn??1+rnd(s,i)*5)-(ok?dt:0);
 if(!r&&ok&&s.rn<=0){const L=gk?GKS:bd<22?NEAR:FAR;r=s.rg={n:L[rnd(s,i)*L.length|0],t:0,w:0};s.rn=2.5+rnd(s,i)*6.5}
 if(r){r.t+=dt;const go=ok&&r.t<D[r.n];r.w+=((go?1:0)-r.w)*Math.min(1,dt*(ok?8:14));if(r.w>.01)pose2(o,r.n,r.t,ss(r.w),i,s,ball,R);else if(!go)s.rg=null}
 /* yugurishda atrofga qarash */

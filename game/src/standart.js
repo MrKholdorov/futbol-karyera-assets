@@ -24,7 +24,7 @@ const VL=mkf([
 [.6,.81,{0:[.03],1:[.1],3:[-.2,0,-.3],4:[-.6],5:[-.2,0,.3],6:[-.6],7:[-.1],8:[.35],9:[-.2],10:[.35]}]]);
 const qo=(o,v,W)=>{for(let j=0;j<13;j++)set(o,j,W,v[j*3],v[j*3+1],v[j*3+2]);o.p.y=lerp(o.p.y,v[39],W);o.p.x*=1-W;o.p.z*=1-W};
 /* to'xtagan to'pga zarba */
-export function tepish(o,q){const w=Math.max(.1,q.w),u=q.at-w,k=q.sk,W=ss((q.at+.02)/.09)*(1-ss((u-.5)/.17));if(W<=0)return;const v=at(ZR,Math.max(-.26,u*(u<0?.26/w:1)));qo(o,v,W);
+/* g: o'yin ichidagi zarbada yugurish ritmi biroz qoladi */export function tepish(o,q,g=1){const w=Math.max(.1,q.w),u=q.at-w,k=q.sk,W=ss((q.at+.02)/.09)*(1-ss((u-(g<1?.36:.5))/.17))*g;if(W<=0)return;const v=at(ZR,Math.max(-.26,u*(u<0?.26/w:1)));qo(o,v,W);
 const b=ss((u+.16)/.14)*(1-ss((u-.3)/.2))*W,f=ss((u-.0)/.1)*(1-ss((u-.26)/.2))*W;
 if(k==="power"){add(o,1,.12*b);o.p.y+=.09*bell(u,.02,.3)*W;set(o,9,f*.6,-1.95,0,-.1);set(o,11,f*.7,.55)}
 else if(k==="fin"){/* burama: gavda yonga yotadi, oyoq tanani kesib o'tib yakunlanadi */add(o,0,0,.1*b,.09*b);add(o,1,-.06*b,-.2*f,.12*b);set(o,9,f*.75,-1.35,.42,-.5);set(o,3,b*.5,-.35,0,-1.6)}
