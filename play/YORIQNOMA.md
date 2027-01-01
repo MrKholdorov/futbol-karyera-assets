@@ -96,14 +96,16 @@ O'yin sayt orqali ochilgani uchun yangi rejim va tuzatishlar ilovaga o'zi keladi
 
 Talablar Google sahifalarida 2026-yil 31-dekabrda tekshirildi: yangi ilovalar Android 16 (API 36) uchun yig'ilishi kerak, Bubblewrap 1.28.1 shunday yig'adi.
 
-## 7. Pul ishlash: tanga sotuvi
+## 7. Pul ishlash: coin sotuvi
 
-Do'konning "Tanga" bo'limi tayyor, lekin to'lov ulanmaguncha tugmalar "Tez kunda" deb turadi. Pulni faqat Google Play qabul qiladi, o'yinning o'zi karta raqamini so'ramaydi. Sotib olingan tangaga forma, butsa, o'yinchi, kartalar, kuch va Oltin yo'l olinadi.
+O'yinda ikki xil pul bor. **Token** faqat o'ynab yig'iladi va sotilmaydi: kartalar, +1 kuch, arzon kiyimlar, to'plar. **Coin** faqat sotib olinadi: doston qahramonlari (kuchi 91-93), noyob formalar va butsalar, Oltin yo'l.
+
+Do'konning "Coin" bo'limi tayyor, lekin to'lov ulanmaguncha tugmalar "Tez kunda" deb turadi. Pulni faqat Google Play qabul qiladi, o'yinning o'zi karta raqamini so'ramaydi.
 
 1. Play Console'da to'lov profilini (merchant account) oching. Bank va hujjat ma'lumotlarini faqat Google sahifasida kiriting.
 2. Beshta bir martalik mahsulot yarating. ID aynan shunday bo'lsin, narxni o'zingiz belgilaysiz:
 
-| ID | Tanga | Tavsiya narx |
+| ID | Coin | Tavsiya narx |
 |---|---|---|
 | `tanga_500` | 500 | $0.99 |
 | `tanga_1200` | 1200 | $1.99 |
@@ -111,10 +113,12 @@ Do'konning "Tanga" bo'limi tayyor, lekin to'lov ulanmaguncha tugmalar "Tez kunda
 | `tanga_7000` | 7000 | $7.99 |
 | `boshlangich` | 1000, maxsus forma va afsonaviy o'yinchi | $0.99 |
 
+ID dagi `tanga` so'zi o'yinchiga ko'rinmaydi. Mahsulot nomini "500 coin" kabi yozing.
+
 `boshlangich` har o'yinchiga bir marta ko'rinadi, olingandan keyin do'kondan yo'qoladi.
 
 3. `twa-manifest.json` da `"features": {"playBilling": {"enabled": true}}` deb yozing, keyin `bubblewrap update` va `bubblewrap build` qiling, yangi `.aab` ni yuklang.
 4. License testing ro'yxatiga o'z akkauntingizni qo'shib, avval pulsiz sinab ko'ring.
-5. 5-bo'limdagi javobni yangilang: **Ilova ichida xarid: ha**. Kontent reytingi so'rovida "tasodifiy buyumlar sotiladi" bandini ham belgilang, chunki to'plamdan tasodifiy karta chiqadi. Ehtimollari o'yinda yozilgan.
+5. 5-bo'limdagi javobni yangilang: **Ilova ichida xarid: ha**. Tasodifiy karta to'plamlari faqat tokenga ochiladi, token esa sotilmaydi, shuning uchun pulga tasodifiy buyum sotilmaydi.
 
-Tanga telefonda saqlanadi. O'yinchi hisobga kirgan bo'lsa, bulutda ham saqlanadi. Onlayn o'yin va kunlik chaqiriqda hammaning kuchi bir xil, sotib olingan kuch u yerda ustunlik bermaydi.
+Token va coin telefonda saqlanadi. O'yinchi hisobga kirgan bo'lsa, bulutda ham saqlanadi. Onlayn o'yin va kunlik chaqiriqda hammaning kuchi bir xil, sotib olingan kuch u yerda ustunlik bermaydi.

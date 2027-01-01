@@ -301,3 +301,9 @@ Qolgan: kurashda qo'l tegishi yarmidan kam, vaziyatga mos zarba turlari.
 
 ## 0.9.68: yangi tanga
 - Tanga ko'rinishi: tilla halqa, qora markaz, futbol to'pi naqshi. Kichik belgi SVG: `icons.js` `coin` va `menyu.css` `.cn` (ikkalasi bir xil, birga o'zgartiriladi). Kattasi 3D dan chiqarilgan rasm: `/ui/tanga.webp`, do'kon uyumlari `/ui/tanga1..4.webp`. Rasm o'zgarsa, yangi nom beriladi (sw.js eskisini saqlaydi).
+
+## 0.9.69: token va coin
+- Ikki xil pul. **Token** = `meta.coins` (eski "tanga"ning o'zi, balanslar saqlangan): faqat o'ynab yig'iladi, sotilmaydi. **Coin** = `meta.gc`: faqat Google Play orqali olinadi, o'yin uni sovg'a qilmaydi (`PL.gold()`, `PL.addGold(n)`). Biri ikkinchisiga almashmaydi.
+- Narx buyumning o'zida: `p` - token, `co` - coin (`KITD`, `BOOTD`, `STARS`). Coinga: 8 qahramon (600-800), d7-d12 formalar va 4 butsa (120-400), Oltin yo'l (`GP=500`). Kartalar, +1 kuch, to'plar faqat tokenga, shuning uchun pulga tasodifiy buyum sotilmaydi.
+- Belgilar: `icon("token")`/`.cn` feruza K, `icon("coin")`/`.cn.g` tilla to'p. `toast(t,p,n,1)` coin belgisini chiqaradi. `A.tk(n)` - token qanday yig'ilishi oynasi.
+- `--tw` endi yuqori o'ng tugmalar eniga qarab o'zi hisoblanadi (main.js ResizeObserver). Play mahsulot ID lari o'zgarmagan (`tanga_500`...).

@@ -20,8 +20,8 @@ const T = {
   metro: [["Ziyod", 79, 1, "qol"], ["Orif", 80, 1, "dev"], ["Dilshod", 80, 1, "zar"], ["Hasan", 89, 2, "zar"]]
 };
 export const CARDS = COURTS.flatMap(c => (T[c.id] || []).map(([n, o, r, t], i) => ({ id: `k_${c.id}${i}`, n, s: POS[i], o, r, t, c: c.id, card: 1 })));
-/* doston qahramonlari: to'plamdan chiqmaydi, faqat do'konda tanlab olinadi */
-export const STARS = [["Alpomish", 91, 0, "qol", 2400], ["Go'ro'g'li", 92, 0, "oyo", 2800], ["Rustam", 91, 3, "dev", 2400], ["Shiroq", 92, 3, "pas", 2800], ["Farhod", 91, 8, "fin", 2400], ["Nurali", 93, 8, "tez", 3200], ["Avazxon", 92, 10, "zar", 2800], ["Hasanxon", 93, 10, "fin", 3200]].map(([n, o, s, t, p], i) => ({ id: "d_" + i, n, s, o, r: 3, t, c: "", p, card: 1 }));
+/* doston qahramonlari: to'plamdan chiqmaydi, faqat do'konda coinga tanlab olinadi */
+export const STARS = [["Alpomish", 91, 0, "qol", 600], ["Go'ro'g'li", 92, 0, "oyo", 700], ["Rustam", 91, 3, "dev", 600], ["Shiroq", 92, 3, "pas", 700], ["Farhod", 91, 8, "fin", 600], ["Nurali", 93, 8, "tez", 800], ["Avazxon", 92, 10, "zar", 700], ["Hasanxon", 93, 10, "fin", 800]].map(([n, o, s, t, co], i) => ({ id: "d_" + i, n, s, o, r: 3, t, c: "", co, card: 1 }));
 /* sardorlar ham o'z maydonining odami hisoblanadi */
 const from = p => p.c || (p.id.startsWith("b_") ? p.id.slice(2) : "");
 export const bond = (p, L) => { const c = from(p); return c ? Math.min(3, L.filter(q => from(q) === c).length - 1) : 0 };
@@ -81,9 +81,9 @@ function open(k) {
   const P = PK[k], z = Z(); if (!P) return; if (!k && free()) K.set({ pf: 1 }); else if (!K.spend(P.c)) return;
   const L = draw3(k, z.py | 0); if (P.g) K.set({ py: L.some(p => p.r === 2) ? 0 : (z.py | 0) + 1 });
   /* avval saqlanadi, keyin ko'rsatiladi: ekran yopilsa ham karta yo'qolmaydi */
-  let back = 0; got = { k, L: L.map(p => { let t; if (!has(p)) { K.own(p.id); t = "Yangi" } else if (lv(p) < 3) { K.up(p.id); t = "Takror: kuchi +1" } else { back += BACK[p.r]; t = `Takror: ${BACK[p.r]} tanga` } return { p, t, o: K.co(p) } }) };
+  let back = 0; got = { k, L: L.map(p => { let t; if (!has(p)) { K.own(p.id); t = "Yangi" } else if (lv(p) < 3) { K.up(p.id); t = "Takror: kuchi +1" } else { back += BACK[p.r]; t = `Takror: ${BACK[p.r]} token` } return { p, t, o: K.co(p) } }) };
   if (back) { S.addCoins(back); X().refreshCoins() } seen = 0; sfx.click();
-  X().setScreen("kocha", `<div class="cto"><div class="row">${got.L.map(({ p, t, o }, i) => `<button class="fl r${p.r}" data-act="ct-f" data-v="${i}" aria-label="${i + 1}-karta"><span class="bk"><span class="logo-ball"></span></span><span class="crd r${p.r}" style="${im(p.c)}">${face(p)}<b>${o}</b><strong data-nt>${p.n}</strong><small>${SN[p.s]}, ${TR[p.t][0].toLowerCase()}</small><em>${RN[p.r]}. ${t}</em></span></button>`).join("")}</div><div class="btnrow"><button class="btn ghost" data-act="ct">Jamoaga qaytish</button><button class="btn" data-act="ct-o" data-v="${k}" disabled>Yana ochish: ${P.c} tanga</button></div></div>`, "full"); faces();
+  X().setScreen("kocha", `<div class="cto"><div class="row">${got.L.map(({ p, t, o }, i) => `<button class="fl r${p.r}" data-act="ct-f" data-v="${i}" aria-label="${i + 1}-karta"><span class="bk"><span class="logo-ball"></span></span><span class="crd r${p.r}" style="${im(p.c)}">${face(p)}<b>${o}</b><strong data-nt>${p.n}</strong><small>${SN[p.s]}, ${TR[p.t][0].toLowerCase()}</small><em>${RN[p.r]}. ${t}</em></span></button>`).join("")}</div><div class="btnrow"><button class="btn ghost" data-act="ct">Jamoaga qaytish</button><button class="btn" data-act="ct-o" data-v="${k}" disabled>Yana ochish: ${P.c} token</button></div></div>`, "full"); faces();
   const g = got; L.forEach((_, i) => setTimeout(() => got === g && flip(i), 900 + i * 750))
 }
 function flip(i) { const e = document.querySelectorAll(".cto .fl")[i]; if (!e || e.classList.contains("on")) return; e.classList.add("on"); got.L[i].p.r === 2 ? sfx.reward && sfx.reward() : sfx.click(); if (++seen === got.L.length) { const b = document.querySelector(".cto [data-act='ct-o']"); if (b) b.disabled = false; slot = got.L[2].p.s } }
