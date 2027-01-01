@@ -322,3 +322,9 @@ Qolgan: kurashda qo'l tegishi yarmidan kam, vaziyatga mos zarba turlari.
 - `public/hisobot.html` qo'lda tahrirlanmaydi: manbasi `tools/his.src.html`, `node tools/nom.mjs` buyum nomlarini qo'yadi. Ochish uchun sahifadagi kod `fk.own` da tasdiqlanadi.
 - `src/taklif.js`: `/?t=KOD` havolasi, uch o'yindan keyin ikkalasiga 200 token, uch do'stga `t1` formasi (`KITM`).
 - `til.js`: qisqa qoliplar ("{} va {}") endi gaplarga tegmaydi.
+
+## 0.9.72: haftalik turnir, klanlar jangi, bayramlar
+- `haftalik.js` (kalit `fk-wt`): kuniga 3 o'yin, hamma teng kuchda (`fx:1`), hafta bali eng yaxshi 5 o'yin yig'indisi. Ball va vaqtni server hisoblaydi: `fk_wt_get/go/end/claim`, jadval `fk.wt`, chipta `fk.tk` kind `wt`. Sovg'a kamida 5 kishi o'ynasa.
+- Klanlar jangi: `fk.cw`, juftlik `fk_cl_add` ichida topiladi (`fk.cw_pair`), hisob eng faol 5 a'zo bali, sovg'a `fk_cl_claim` ro'yxatida `{k:'war',n:1|0|-1}`. Ekran: klan.js `jang()`.
+- `bayram.js` (kalit `fk-by`): faqat mijozda, sanalar `EV` va hayit uchun `HY` (2031 gacha, keyin qo'shish kerak). 3 vazifa to'p (`BALLM`), 6 vazifa forma (`KITM`).
+- Eski `fk_dc_put` yopilgan. Server kodi: `server/musobaqa.sql`. Sinov: `server/t2.mjs`, `tools/v.cjs`.

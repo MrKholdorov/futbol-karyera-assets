@@ -2,7 +2,7 @@ import{rpc,auth}from"./net.js";import*as HM from"./hamyon.js";import*as S from".
 /* Bulutda saqlash. Asosiy usul: email va bir martalik kod (hisob egasidan boshqa hech kim o'qiy olmaydi).
    Emailsiz usul: 16 belgilik maxfiy kod. Ma'lumot telefonning o'zida shu kod bilan shifrlanadi,
    serverga faqat shifrlangan matn va kodning xeshi boradi */
-const X=()=>window.__ctx,KEY="fk-cloud",AB="ABCDEFGHJKMNPQRSTUVWXYZ23456789",FIX=["fk-meta-v2","fk-slots-v1","fk-on","fk-wc","fk-learn","fk-qk","fk-kocha","fk-tur","fk-dt","fk-kc","fk-hm"],own=k=>FIX.includes(k)||/^fk-slot-\d+$/.test(k);
+const X=()=>window.__ctx,KEY="fk-cloud",AB="ABCDEFGHJKMNPQRSTUVWXYZ23456789",FIX=["fk-meta-v2","fk-slots-v1","fk-on","fk-wc","fk-learn","fk-qk","fk-kocha","fk-tur","fk-dt","fk-kc","fk-hm","fk-by","fk-wt","fk-tf"],own=k=>FIX.includes(k)||/^fk-slot-\d+$/.test(k);
 const get=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch{return{}}},put=o=>{try{localStorage.setItem(KEY,JSON.stringify(o))}catch{}};
 const norm=s=>String(s||"").toUpperCase().replace(/[^A-Z0-9]/g,"").replace(/0/g,"O").replace(/[^A-Z2-9]/g,""),good=c=>c.length===16&&[...c].every(x=>AB.includes(x)),fmt=c=>c.match(/.{4}/g).join("-");
 const te=new TextEncoder,hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join(""),sha=s=>crypto.subtle.digest("SHA-256",te.encode(s));
