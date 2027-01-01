@@ -79,7 +79,7 @@ Bu javoblar o'yinning hozirgi holatiga mos. Yuborishdan oldin o'qib chiqing, ula
 
 - **Maxfiylik siyosati:** https://futbol-karyera.vercel.app/maxfiylik.html
 - **Hisobni o'chirish havolasi:** https://futbol-karyera.vercel.app/maxfiylik.html#ochirish
-- **Reklama:** yo'q (Play Market nusxasida reklama ko'rsatilmaydi). **Ilova ichida xarid:** hozircha yo'q. 7-bo'limdagi ishlarni qilsangiz, "ha" ga o'zgartiring.
+- **Reklama:** yo'q. **Ilova ichida xarid:** hozircha yo'q. 7-bo'limdagi ishlarni qilsangiz, "ha" ga o'zgartiring.
 - **Yosh:** 13 va undan katta. Undan kichik yosh tanlansa, Google'ning bolalar uchun qo'shimcha talablari qo'llanadi.
 - **Kontent reytingi:** zo'ravonlik, qimor va haqoratli so'z yo'q. O'yinchilar onlayn uchrashadi: chat yo'q, lekin bir-birining o'yindagi ismini, jamoa nomini, klan nomini va formadagi yozuvni ko'radi. Shuni albatta belgilang.
 - **Data safety:**
@@ -96,20 +96,22 @@ O'yin sayt orqali ochilgani uchun yangi rejim va tuzatishlar ilovaga o'zi keladi
 
 Talablar Google sahifalarida 2026-yil 31-dekabrda tekshirildi: yangi ilovalar Android 16 (API 36) uchun yig'ilishi kerak, Bubblewrap 1.28.1 shunday yig'adi.
 
-## 7. Pul ishlash: "Oltin yo'l" sotuvi
+## 7. Pul ishlash: tanga sotuvi
 
-O'yinda sotuv tayyor, lekin to'lov ulanmaguncha tugma "Tez kunda" deb turadi. Pulni faqat Google yoki Yandex qabul qiladi, o'yinning o'zi karta raqamini so'ramaydi.
-
-**Play Market orqali**
+Do'konning "Tanga" bo'limi tayyor, lekin to'lov ulanmaguncha tugmalar "Tez kunda" deb turadi. Pulni faqat Google Play qabul qiladi, o'yinning o'zi karta raqamini so'ramaydi. Sotib olingan tangaga forma, butsa, o'yinchi, kartalar, kuch va Oltin yo'l olinadi.
 
 1. Play Console'da to'lov profilini (merchant account) oching. Bank va hujjat ma'lumotlarini faqat Google sahifasida kiriting.
-2. Ilova ichidagi mahsulot yarating: turi bir martalik mahsulot, ID aynan `oltin_yol`. Narxni o'zingiz tanlaysiz.
+2. To'rtta bir martalik mahsulot yarating. ID aynan shunday bo'lsin, narxni o'zingiz belgilaysiz:
+
+| ID | Tanga | Tavsiya narx |
+|---|---|---|
+| `tanga_500` | 500 | $0.99 |
+| `tanga_1200` | 1200 | $1.99 |
+| `tanga_3000` | 3000 | $3.99 |
+| `tanga_7000` | 7000 | $7.99 |
+
 3. `twa-manifest.json` da `"features": {"playBilling": {"enabled": true}}` deb yozing, keyin `bubblewrap update` va `bubblewrap build` qiling, yangi `.aab` ni yuklang.
 4. License testing ro'yxatiga o'z akkauntingizni qo'shib, avval pulsiz sinab ko'ring.
+5. 5-bo'limdagi javobni yangilang: **Ilova ichida xarid: ha**. Kontent reytingi so'rovida "tasodifiy buyumlar sotiladi" bandini ham belgilang, chunki to'plamdan tasodifiy karta chiqadi. Ehtimollari o'yinda yozilgan.
 
-**Yandex O'yinlar orqali**
-
-1. O'yin katalogi uchun alohida nusxa kerak (fayl yo'llari va Yandex kutubxonasi boshqacha). Buni so'rasangiz, tayyorlab beraman.
-2. Reklamadan daromadni konsolda yoqing, xaridlar uchun Yandex hamkorlar bo'limiga yozing, mahsulot ID si `oltin_yol`.
-
-Oltin yo'lda faqat bezaklar bor: forma, butsa, to'p va soch rangi. Kuch sotilmaydi.
+Tanga telefonda saqlanadi. O'yinchi hisobga kirgan bo'lsa, bulutda ham saqlanadi. Onlayn o'yin va kunlik chaqiriqda hammaning kuchi bir xil, sotib olingan kuch u yerda ustunlik bermaydi.

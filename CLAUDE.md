@@ -283,3 +283,11 @@ Qolgan: kurashda qo'l tegishi yarmidan kam, vaziyatga mos zarba turlari.
 - To'lov va reklama: `src/pul.js`. Yandex faqat `window.YaGames` bor bo'lsa, Google faqat `getDigitalGoodsService` bo'lsa; aks holda reklama tugmasi umuman chiqmaydi, oltin yo'lda "Tez kunda". Mahsulot `oltin_yol`. Hozircha faqat soxta SDK bilan sinalgan, haqiqiy to'lov sinalmagan.
 - `toast` navbatli: kichik ekranda bittadan, kattada ikkitadan.
 - Sinovlar: soxta `fk_cl_*` va YaGames bilan klan, xarid, oy almashishi; haqiqiy o'yindan keyin natija ekrani 568x280 da.
+
+## 0.9.66: tanga sotuvi, kiyimlar, o'yinchilar, kuch 100 gacha, reklamasiz
+- Reklama va Yandex kodi olib tashlandi (foydalanuvchi: "hozircha reklamasiz"). `src/pul.js` endi faqat Google Play tangalari: `tanga_500/1200/3000/7000`. Token avval `fk-tq` ga yoziladi, keyin consume; `listPurchases` yarim qolganini tiklaydi. Foiz yozuvi haqiqiy narxdan hisoblanadi. Faqat soxta Digital Goods bilan sinalgan. Do'kon bo'lmasa "Tez kunda".
+- `src/dokon.js`: Tanga, Kiyimlar (`KITD`, `BOOTD`), O'yinchilar (tanlab olish: 120/450/1800, `karta.js` `STARS` 91-93 kuch, to'plamdan chiqmaydi). To'plamlar va to'p/sevinch eski joyida.
+- Oltin yo'l endi 1500 tanga (`mavsum.js` `GP`), alohida pullik mahsulot emas.
+- Kuch: o'yinchi 100 gacha (97 dan keyin +1 = 5 ball, `at1`), sherik ham 100 gacha (`fk-kocha.up[id]`, 40/80/140/240 tanga). `attrs` da 0.99 chegarasi faqat `extra` (o'z o'yinchisi) uchun 1.05, `sho` 1.
+- O'lchov (130 o'yin, raqib 88): 60 -> 17 %, 75 -> 33 %, 88 -> 52 %, 100 -> 66 % g'alaba. 24 o'yin kam, shovqin katta: kamida 100 o'yin.
+- Onlayn va kunlik chaqiriqda kuch hammada bir xil (`dost.js` `AT`, `m.fx`): sotilgan kuch u yerga o'tmasin.

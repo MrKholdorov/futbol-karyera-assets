@@ -21,7 +21,7 @@ function gift(){const m=S.getMeta(),s=Math.min(7,m.streak+1);dialog(`<h2>Kunlik 
 for(const b of[{id:"galaxy",name:"Galaktika",price:700,c1:"#b48cff",c2:"#1a0a4a"},{id:"emerald",name:"Zumrad",price:600,c1:"#5dffb0",c2:"#003d22"},{id:"rose",name:"Pushti olov",price:480,c1:"#ff7ac8",c2:"#4a0030"},{id:"plat",name:"Platina",price:900,c1:"#e8eef7",c2:"#3a4a63"}])S.BALLS.some(x=>x.id===b.id)||S.BALLS.push(b);
 /* ---------- amallar ---------- */
 const A={home,closeModal,back:home,
-claim:()=>{const r=S.claimDaily();closeModal();if(r){sfx.reward();window.__rkof&&window.__rkof(r.reward)||toast("Kunlik sovg'a",`${r.streak}-kun ketma-ket`,r.reward);refreshCoins();bump()}},
+claim:()=>{const r=S.claimDaily();closeModal();if(r){sfx.reward();toast("Kunlik sovg'a",`${r.streak}-kun ketma-ket`,r.reward);refreshCoins();bump()}},
 install:async()=>{if(inst){inst.prompt();try{await inst.userChoice}catch{}inst=null;return home()}if(ios)dialog(`<h2>iPhone'ga o'rnatish</h2><p style="margin:8px 0 12px">Safari'da pastdagi <b>Ulashish</b> tugmasini bosing, so'ng <b>«Bosh ekranga qo'shish»</b> ni tanlang. O'yin to'liq ekranda, ilova kabi ochiladi.</p><button class="btn" data-act="closeModal">Tushunarli</button>`)}};
 /* ---------- o'rnatish ---------- */
 let inst=null;const ios=/iphone|ipad|ipod/i.test(navigator.userAgent),app=()=>matchMedia("(display-mode: fullscreen), (display-mode: standalone)").matches||navigator.standalone;
