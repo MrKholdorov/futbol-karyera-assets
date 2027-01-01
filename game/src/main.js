@@ -8,7 +8,9 @@ let cur="home";
 function refreshCoins(){const n=S.getMeta().coins;document.querySelectorAll(".coin-val").forEach(e=>{e.textContent=n});const h=q("#hudCoins");if(h)h.textContent=n}
 const bump=()=>document.querySelectorAll(".chip").forEach(e=>{e.classList.remove("bump");void e.offsetWidth;e.classList.add("bump")});
 const muteIc=()=>{q("#muteBtn").innerHTML=icon(isMuted()?"mute":"sound")};
-function toast(t,p,c){const n=document.createElement("div");n.className="toast";n.innerHTML=`${icon("ball")}<div><b>${esc(t)}</b><span>${esc(p||"")}</span></div>${c?`<div class="rw">+${c}${coin()}</div>`:""}`;toasts.append(n);setTimeout(()=>n.remove(),3700)}
+/* xabarlar navbat bilan chiqadi: kichik ekranda bittadan, kattada ikkitadan, natijani yopib qo'ymasin */
+const tq=[];function toast(...a){if(toasts.childElementCount>=(innerHeight<345?1:2)){tq.length<6&&tq.push(a);return}toast1(...a)}
+function toast1(t,p,c){const n=document.createElement("div");n.className="toast";n.innerHTML=`${icon("ball")}<div><b>${esc(t)}</b><span>${esc(p||"")}</span></div>${c?`<div class="rw">+${c}${coin()}</div>`:""}`;toasts.append(n);setTimeout(()=>{n.remove();tq.length&&toast1(...tq.shift())},tq.length?2600:3700)}
 function setScreen(id,html,cls=""){cur=id;ui.innerHTML=`<div class="screen ${id} ${cls}" data-screen="${id}">${html}</div>`;ui.classList.remove("off");top.classList.remove("off");hud.hidden=true;refreshCoins()}
 function dialog(h){md.innerHTML=`<div class="dialog">${h}</div>`;md.hidden=false}
 function closeModal(){md.hidden=true;md.innerHTML=""}
@@ -19,7 +21,7 @@ function gift(){const m=S.getMeta(),s=Math.min(7,m.streak+1);dialog(`<h2>Kunlik 
 for(const b of[{id:"galaxy",name:"Galaktika",price:700,c1:"#b48cff",c2:"#1a0a4a"},{id:"emerald",name:"Zumrad",price:600,c1:"#5dffb0",c2:"#003d22"},{id:"rose",name:"Pushti olov",price:480,c1:"#ff7ac8",c2:"#4a0030"},{id:"plat",name:"Platina",price:900,c1:"#e8eef7",c2:"#3a4a63"}])S.BALLS.some(x=>x.id===b.id)||S.BALLS.push(b);
 /* ---------- amallar ---------- */
 const A={home,closeModal,back:home,
-claim:()=>{const r=S.claimDaily();closeModal();if(r){sfx.reward();toast("Kunlik sovg'a",`${r.streak}-kun ketma-ket`,r.reward);refreshCoins();bump()}},
+claim:()=>{const r=S.claimDaily();closeModal();if(r){sfx.reward();window.__rkof&&window.__rkof(r.reward)||toast("Kunlik sovg'a",`${r.streak}-kun ketma-ket`,r.reward);refreshCoins();bump()}},
 install:async()=>{if(inst){inst.prompt();try{await inst.userChoice}catch{}inst=null;return home()}if(ios)dialog(`<h2>iPhone'ga o'rnatish</h2><p style="margin:8px 0 12px">Safari'da pastdagi <b>Ulashish</b> tugmasini bosing, so'ng <b>«Bosh ekranga qo'shish»</b> ni tanlang. O'yin to'liq ekranda, ilova kabi ochiladi.</p><button class="btn" data-act="closeModal">Tushunarli</button>`)}};
 /* ---------- o'rnatish ---------- */
 let inst=null;const ios=/iphone|ipad|ipod/i.test(navigator.userAgent),app=()=>matchMedia("(display-mode: fullscreen), (display-mode: standalone)").matches||navigator.standalone;

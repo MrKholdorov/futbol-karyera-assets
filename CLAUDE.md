@@ -276,3 +276,10 @@ Qolgan: kurashda qo'l tegishi yarmidan kam, vaziyatga mos zarba turlari.
 - Tuzatish: `follow` tezlik yo'q bo'lsa 0 dan boshlaydi; `KM.sog` har kadrda kamerani tekshirib, buzilsa qaytadan qo'yadi; duelda `penOn` keyingi zarbagacha yoqiq.
 - `Z.look` bo'sh bo'lsa `lookH` zaxirasi (oldin qo'l-oyoq oq chiqardi).
 - Sinov saboqi: yangi rejimda har zarba natijasi (gol, qaytarish, xato) ortidan kamera sonlari `Number.isFinite` bilan tekshirilsin; faqat "xato yo'q" yetarli emas.
+
+## 0.9.65: klanlar, oltin yo'l, ixtiyoriy reklama
+- Klan: `src/klan.js`, serverda `fk.clans`, `fk.clan_members`, `fk.clan_pts` va `fk_cl_get/new/join/leave/set/add/claim`. Ball `mavsum.js` dagi `playMatch` o'ramidan `fk-oyin` hodisasi bilan keladi (`ball(R,o)`), navbat `fk-kl.q` da, server 40 s da bir marta va kuniga 150 ball qabul qiladi. Hafta dushanbadan. Havola `/?k=KOD`.
+- Oltin yo'l: `mavsum.js` `rewardsG(k)`, `GS` bosqichlari, holati `fk-meta-v2.yol.g/gg` va `yolg` (ochilgan oylar). Bezaklar `maxsus.js` `KITG/BOOTG/BALLG/HAIRG`. Qoida: kuch va tanga sotilmaydi.
+- To'lov va reklama: `src/pul.js`. Yandex faqat `window.YaGames` bor bo'lsa, Google faqat `getDigitalGoodsService` bo'lsa; aks holda reklama tugmasi umuman chiqmaydi, oltin yo'lda "Tez kunda". Mahsulot `oltin_yol`. Hozircha faqat soxta SDK bilan sinalgan, haqiqiy to'lov sinalmagan.
+- `toast` navbatli: kichik ekranda bittadan, kattada ikkitadan.
+- Sinovlar: soxta `fk_cl_*` va YaGames bilan klan, xarid, oy almashishi; haqiqiy o'yindan keyin natija ekrani 568x280 da.

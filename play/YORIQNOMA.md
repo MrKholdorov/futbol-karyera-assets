@@ -79,13 +79,13 @@ Bu javoblar o'yinning hozirgi holatiga mos. Yuborishdan oldin o'qib chiqing, ula
 
 - **Maxfiylik siyosati:** https://futbol-karyera.vercel.app/maxfiylik.html
 - **Hisobni o'chirish havolasi:** https://futbol-karyera.vercel.app/maxfiylik.html#ochirish
-- **Reklama:** yo'q. **Ilova ichida xarid:** yo'q.
+- **Reklama:** yo'q (Play Market nusxasida reklama ko'rsatilmaydi). **Ilova ichida xarid:** hozircha yo'q. 7-bo'limdagi ishlarni qilsangiz, "ha" ga o'zgartiring.
 - **Yosh:** 13 va undan katta. Undan kichik yosh tanlansa, Google'ning bolalar uchun qo'shimcha talablari qo'llanadi.
-- **Kontent reytingi:** zo'ravonlik, qimor va haqoratli so'z yo'q. O'yinchilar onlayn uchrashadi: chat yo'q, lekin bir-birining o'yindagi ismini, jamoa nomini va formadagi yozuvni ko'radi. Shuni albatta belgilang.
+- **Kontent reytingi:** zo'ravonlik, qimor va haqoratli so'z yo'q. O'yinchilar onlayn uchrashadi: chat yo'q, lekin bir-birining o'yindagi ismini, jamoa nomini, klan nomini va formadagi yozuvni ko'radi. Shuni albatta belgilang.
 - **Data safety:**
   - Email manzili: ixtiyoriy, faqat hisob uchun
   - O'yindagi ism va foydalanuvchi raqami: ixtiyoriy, hisob va o'yin ishlashi uchun
-  - O'yin natijalari va saqlangan o'yin: ixtiyoriy, o'yin ishlashi uchun
+  - O'yin natijalari, klan ballari va saqlangan o'yin: ixtiyoriy, o'yin ishlashi uchun
   - Ma'lumot uzatishda shifrlanadi: ha
   - O'chirishni so'rash mumkin: ha
   - Sotiladi yoki reklama uchun beriladi: yo'q
@@ -95,3 +95,21 @@ Bu javoblar o'yinning hozirgi holatiga mos. Yuborishdan oldin o'qib chiqing, ula
 O'yin sayt orqali ochilgani uchun yangi rejim va tuzatishlar ilovaga o'zi keladi. `.aab` faylini faqat ilova nomi, belgisi yoki Google talab qilgan Android darajasi o'zgarganda qayta yuklaysiz.
 
 Talablar Google sahifalarida 2026-yil 31-dekabrda tekshirildi: yangi ilovalar Android 16 (API 36) uchun yig'ilishi kerak, Bubblewrap 1.28.1 shunday yig'adi.
+
+## 7. Pul ishlash: "Oltin yo'l" sotuvi
+
+O'yinda sotuv tayyor, lekin to'lov ulanmaguncha tugma "Tez kunda" deb turadi. Pulni faqat Google yoki Yandex qabul qiladi, o'yinning o'zi karta raqamini so'ramaydi.
+
+**Play Market orqali**
+
+1. Play Console'da to'lov profilini (merchant account) oching. Bank va hujjat ma'lumotlarini faqat Google sahifasida kiriting.
+2. Ilova ichidagi mahsulot yarating: turi bir martalik mahsulot, ID aynan `oltin_yol`. Narxni o'zingiz tanlaysiz.
+3. `twa-manifest.json` da `"features": {"playBilling": {"enabled": true}}` deb yozing, keyin `bubblewrap update` va `bubblewrap build` qiling, yangi `.aab` ni yuklang.
+4. License testing ro'yxatiga o'z akkauntingizni qo'shib, avval pulsiz sinab ko'ring.
+
+**Yandex O'yinlar orqali**
+
+1. O'yin katalogi uchun alohida nusxa kerak (fayl yo'llari va Yandex kutubxonasi boshqacha). Buni so'rasangiz, tayyorlab beraman.
+2. Reklamadan daromadni konsolda yoqing, xaridlar uchun Yandex hamkorlar bo'limiga yozing, mahsulot ID si `oltin_yol`.
+
+Oltin yo'lda faqat bezaklar bor: forma, butsa, to'p va soch rangi. Kuch sotilmaydi.
