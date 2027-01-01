@@ -30,7 +30,10 @@ p:[["rasta","Past tepsang, ushlayman. Ushlasam, darhol o'zingga qaytaradi."],["b
 w:[["rasta","Tepadan oshirib yubording-a. Qo'lim yetmadi."],["rasta","Aziz haq ekan, sizda savdo halol. Men ham boraman."],["bozor","Ikki darvozabon, bitta darvoza. Kelishamiz."]],l:"Qo'lim tezroq ekan. Ertaga yana kel, rastam ochiq."},
 metro:{t:"Oxirgi bekat",a:[["hovli","Jahongir. Meni quvib o'tgan yagona odam."],["metro","Poyezdning jadvali bor. Mening esa yo'q: har safar boshqacha o'ynayman."],["","Unda biz ham har safar boshqacha yutamiz."]],
 p:[["metro","Fintmi, uzoqdan zarbami, devormi? O'zim ham bilmayman."],["tom","Yozuvga qara. U uslubini almashtirsa, biz ham almashtiramiz."],["","Shuncha sardorni yutdik. Har biridan bir narsa o'rgandik."]],
-w:[["metro","Oxirgi bekat... Endi faqat orqaga yo'l."],["","Yo'q. Yangi maydonga, hovliga."],["metro","Unda men ham birga boraman. Joy bormi?"],["jam","Yamoqli to'pni saqlab qo'yganman. Birinchi zarba seniki!"]],l:"Poyezdga kechikding. Keyingisi hozir keladi."}};
+w:[["metro","Oxirgi bekat... Endi faqat orqaga yo'l."],["","Yo'q. Yangi maydonga, hovliga."],["metro","Unda men ham birga boraman. Joy bormi?"],["jam","Yamoqli to'pni saqlab qo'yganman. Birinchi zarba seniki!"]],l:"Poyezdga kechikding. Keyingisi hozir keladi."},
+plyaj:{t:"Ta'til",a:[["hovli","Hamma bekat tugadi. Endi Chorvoqda dam olamizmi?"],["plyaj","Men Kamol. Bu yerda dam olinmaydi, qumda o'ynaladi. To'p sakramaydi, yerdan pas yarmida to'xtaydi."],["","Unda kuchliroq uzatamiz."]],
+p:[["plyaj","Biz to'pni bir marta tegib uzatamiz. Ushlab ko'ring-chi."],["tom","To'p ketidan chopma. Pas yo'lida turib ol."],["","Muzda ham, tomda ham o'rgandik. Qumda ham o'rganamiz."]],
+w:[["plyaj","Qumda meni hech kim yutmagan edi."],["","Endi bor. Kuzda hovliga kel."],["plyaj","Kelaman. Bitta shartim bor: yozda yana shu yerda o'ynaymiz."],["jam","Kelishdik. Endi rostdan ham suvga tushsak bo'ladi!"]],l:"Qumda yugurish boshqacha. Oyog'ing o'rgansin, keyin kel."}};
 export const luqma=id=>BOB[id]&&BOB[id].l;
 const lines=(id,k)=>id==="hovli"&&k==="a"?BOSHI:(BOB[id]||{})[k];
 const css=document.createElement("style");css.textContent=`

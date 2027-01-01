@@ -60,7 +60,7 @@ case"defl":this.say("defl",{p},3,{cd:5});break;
 case"stmb":this.say("bump",{},1,{cd:9});break;
 case"tackle":this.lt=this.t;{const sl=p.act==="slide";if(e.c&&e.c.me&&Math.random()<.5)this.say("tackme",{p:e.c},2,{cd:6});else this.say(e.duel?"duel":sl?"slide":"tack",{p},2,{cd:4})}break;
 case"bump":this.say("bump",{},1,{cd:11});break;
-case"feint":this.say(e.kind,{p},2,{cd:6});break;
+case"feint":this.say({roll:"croq",chop:"cut",heel:"knock"}[e.kind]||e.kind,{p},2,{cd:6});break;
 case"foul":this.q.length=0;if(e.pen)this.say("pen",{},5);else this.say("foul",{p},3);break;
 case"full":{this.q.length=0;const[A,B]=s.T.map(T=>T.score);if(A===B&&this.ko)break;this.say(A>B?"win":A<B?"lose":"draw",{},5,{q:7});break}
 case"goal":this.goal(e);break}}

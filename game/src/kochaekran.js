@@ -25,7 +25,7 @@ let el=null,D=null;
 export function mount(root){el=root;const d=document.createElement("div");d.className="ov";d.innerHTML=`<b></b><p class="q"><u><i></i></u></p><p class="m">${FL}<u><i></i></u></p>`;const k=document.createElement("div");k.className="kin";k.innerHTML="<strong></strong><span></span>";const z=document.createElement("div");z.className="kq";z.innerHTML="<span></span><span class=\"c\" hidden></span><span class=\"c\" hidden></span>";el.append(d,k,z);D={z,d,b:d.children[0],q:d.children[1],m:d.children[2],k}}
 /* to'p izi va olov uchqunlari */
 function fx(F){if(F.fx)return F.fx;const n=22,g=new T.Group,a=[];for(let i=0;i<n;i++){const s=new T.Sprite(new T.SpriteMaterial({map:F.gl,color:"#fff",transparent:true,opacity:0,blending:T.AdditiveBlending,depthWrite:false,fog:false}));s.visible=false;g.add(s);a.push({s,l:0,x:0,y:0,h:0,v:0})}F.scene.add(g);return F.fx={g,a,i:0,t:0}}
-export function start(g,F){el.classList.add("str");el.classList.toggle("duel",!!g.sim.pn);fx(F);g.kfx=1;window.__alm&&window.__alm.reset();D.b.textContent="";g.intro=0;const o=g.o;D.k.children[0].textContent=F.court.n;D.k.children[1].textContent=`${o.myName} va ${o.oppName}`}
+export function start(g,F){el.classList.add("str");el.classList.toggle("duel",!!g.sim.pn);fx(F);g.kfx=1;window.__alm&&window.__alm.reset();D.b.textContent="";g.intro=0;const o=g.o;D.k.children[0].textContent=F.court.n;D.k.children[1].textContent=F.court.ft||`${o.myName} va ${o.oppName}`}
 export function end(F){el.classList.remove("str","duel");D.k.classList.remove("on");if(F&&F.fx)for(const p of F.fx.a){p.s.visible=false;p.l=0}}
 /* kirish: kamera maydon ustidan suzib, o'z joyiga keladi */
 const V=new T.Vector3,C=new T.Vector3;

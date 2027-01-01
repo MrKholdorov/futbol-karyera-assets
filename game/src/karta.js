@@ -17,7 +17,8 @@ const T = {
   qala: [["Baxtiyor", 77, 1, "qol"], ["Eldor", 87, 2, "dev"], ["Mahmud", 68, 0, "zar"], ["Tolib", 66, 0, "pas"]],
   qor: [["Zohid", 87, 2, "qol"], ["Sobir", 68, 0, "dev"], ["Nuriddin", 78, 1, "fin"], ["Yodgor", 67, 0, "tez"]],
   rasta: [["Ravil", 68, 0, "oyo"], ["Otabek", 79, 1, "pas"], ["Hamza", 88, 2, "pas"], ["Sunnat", 69, 0, "zar"]],
-  metro: [["Ziyod", 79, 1, "qol"], ["Orif", 80, 1, "dev"], ["Dilshod", 80, 1, "zar"], ["Hasan", 89, 2, "zar"]]
+  metro: [["Ziyod", 79, 1, "qol"], ["Orif", 80, 1, "dev"], ["Dilshod", 80, 1, "zar"], ["Hasan", 89, 2, "zar"]],
+  plyaj: [["Ozod", 80, 1, "qol"], ["Mardon", 70, 0, "dev"], ["Umar", 81, 1, "pas"], ["Sirojiddin", 90, 2, "fin"]]
 };
 export const CARDS = COURTS.flatMap(c => (T[c.id] || []).map(([n, o, r, t], i) => ({ id: `k_${c.id}${i}`, n, s: POS[i], o, r, t, c: c.id, card: 1 })));
 /* doston qahramonlari: to'plamdan chiqmaydi, faqat do'konda coinga tanlab olinadi */

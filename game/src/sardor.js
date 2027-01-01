@@ -11,7 +11,8 @@ tom:{n:"Uzoqdan zarba",d:"Darvozani ko'rsa, uzoqdan ham tepadi",y:"Unga joy berm
 qala:{n:"Bosim",d:"Butun maydonda ikki kishilashib quvadi",y:"To'pni uzoq ushlamang. Tez pas bering: orqasida katta bo'sh joy bor",sty:"press",pr:1},
 qor:{n:"Devor ustasi",d:"To'pni devordan o'tkazib, yoningizdan chiqadi",y:"Devor bo'yida yonidan emas, oldidan to'sing. Uni maydon o'rtasiga suring",sty:"bal",dv:1,tz:.25},
 rasta:{n:"Chaqqon qo'l",d:"Darvozaboni past to'pni oladi va darhol oldinga uzatadi",y:"Baland teping yoki ustidan oshiring. Zarbadan keyin himoyaga qayting",sty:"count",kl:.26,kh:-.24,tz:.5,qt:1},
-metro:{n:"Ming qiyofa",d:"O'yin davomida uslubini almashtiradi",y:"Ekrandagi yozuvni kuzating: uslubi almashsa, o'yiningizni ham almashtiring",sty:"bal",al:["hovli","koprik","tom","qala","qor"]}};
+metro:{n:"Ming qiyofa",d:"O'yin davomida uslubini almashtiradi",y:"Ekrandagi yozuvni kuzating: uslubi almashsa, o'yiningizni ham almashtiring",sty:"bal",al:["hovli","koprik","tom","qala","qor"]},
+plyaj:{n:"Bir tegish",d:"To'pni ushlab turmaydi, birinchi teginishda uzatadi",y:"To'p ketidan quvmang. Pas yo'lini to'sib turing va o'rtada oling",sty:"poss",ps:1,uz:.35}};
 const F=["hm","tz","fn","uz","dv","ps","kf","kn","kl","kh","pr","qt"];
 /* o'yin uchun nusxa: k - kuchi (0..1) */
 export const uslub=(id,k)=>{const u=USL[id];if(!u)return null;const r={id,n:u.n,sty:u.sty,k};for(const f of F)r[f]=(u[f]||0)*k;if(u.al&&k>.9)r.al=u.al;return r};

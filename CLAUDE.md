@@ -328,3 +328,10 @@ Qolgan: kurashda qo'l tegishi yarmidan kam, vaziyatga mos zarba turlari.
 - Klanlar jangi: `fk.cw`, juftlik `fk_cl_add` ichida topiladi (`fk.cw_pair`), hisob eng faol 5 a'zo bali, sovg'a `fk_cl_claim` ro'yxatida `{k:'war',n:1|0|-1}`. Ekran: klan.js `jang()`.
 - `bayram.js` (kalit `fk-by`): faqat mijozda, sanalar `EV` va hayit uchun `HY` (2031 gacha, keyin qo'shish kerak). 3 vazifa to'p (`BALLM`), 6 vazifa forma (`KITM`).
 - Eski `fk_dc_put` yopilgan. Server kodi: `server/musobaqa.sql`. Sinov: `server/t2.mjs`, `tools/v.cjs`.
+
+## 0.9.73: plyaj, maydonga xos to'p, ketma-ket fintlar, coinli sevinchlar
+- 10-maydon `plyaj` (Chorvoq sohili). Maydon `fz:{rc,e,f}` bersa to'p boshqacha: `rc` dumalash ishqalanishi, `e` sakrash, `f` sakraganda saqlanadigan tezlik; `ft` ekrandagi izoh. `sim.js` `yer(fz)` har o'yin boshida chaqiriladi, `fz` yo'q bo'lsa oddiy qiymat. Simga tegadigan o'zgarish: `net.js` VER 9.
+- Maydon qo'shilsa: `kochamaydon.js` COURTS+ENV+WORDS, `kocha.js` OP/BOSS/QS/QD, `sardor.js` USL, `karta.js`, `hikoya.js`, `public/kocha/<id>.webp`. Kunlik chaqiriq va haftalik turnir eski kunlarda eski maydon sonini ishlatadi (20816, 20823 chegaralari).
+- Ketma-ket fint: bir xil surish 2,4 s ichida takrorlansa `KET` bo'yicha ikkinchi fint chiqadi (roul/croq>roll, elast/body>chop, rain/knock>heel). Faqat ko'cha maydonida. Mashqda `pre` bilan o'rgatiladi.
+- Sevinchlar: `raketa`, `baliq` tokenga, `polvon`, `dutor` coinga (`CELEBX.co`, server `fk.coin_item` `s:` kodi, `server/sevinch.sql`). Xarid `dokon.js` `dk-c`/`dk-co`.
+- Sinov: `tools/b23/` (`v.cjs cele|feint|kort`, `fiz.mjs` balans, `w.cjs` xarid, `o.cjs` menyudan o'yin, `rasm.cjs` maydon rasmi).

@@ -1,7 +1,7 @@
 import*as S from"./store.js";import{sfx}from"./audio.js";import{L}from"./sim.js";import{V,B4}from"./tugma.js";
 /* Boshqaruv darsi: har bosqichda bitta tugma yoki surish o'rgatiladi */
 const hy=Math.hypot,PI=Math.PI,TC=matchMedia("(pointer:coarse)").matches||navigator.maxTouchPoints>0;
-const NM={step:"qaychi",rain:"kamalak",drag:"orqaga tortish",roul:"ruletka",elast:"elastiko",knock:"otib o'tish",cut:"burilish",croq:"kroketa",body:"tana bilan aldash",fake:"yolg'on zarba",sharp:"keskin tegish"};
+const NM={step:"qaychi",rain:"kamalak",drag:"orqaga tortish",roul:"ruletka",elast:"elastiko",knock:"otib o'tish",cut:"burilish",croq:"kroketa",body:"tana bilan aldash",fake:"yolg'on zarba",sharp:"keskin tegish",roll:"kaft ostida",chop:"tovon burilish",heel:"tovonma-tovon"};
 export const COIN=10;
 /* t: telefon matni, k: klaviatura matni, b: tugma, a: surish yo'nalishi */
 export const STEPS=[
