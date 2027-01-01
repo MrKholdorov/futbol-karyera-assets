@@ -75,7 +75,7 @@ function pick(id) { const p = K.all().find(q => q.id === id); if (!p) return; sf
 /* ---------- to'plamlar ---------- */
 function packs() {
   const z = Z(), left = PITY - (z.py | 0);
-  X().setScreen("shop", `${shopBar(3)}<div class="pks">${PK.map((P, i) => `<article class="po" style="--c:${i ? "#d63f26" : "#1c39bb"};${im(i ? "qala" : "maktab")}"><i></i><h2>${P.n}</h2><p>${i ? `Uch karta, kamida bittasi noyob. ${left > 1 ? `Afsona chiqmasa ham, ${left}-to'plamda aniq chiqadi.` : "Shu to'plamda afsona aniq chiqadi."}` : "Uch karta. Takror kelgan karta o'yinchining kuchini +1 oshiradi."}</p><dl>${RN.slice(0, 3).map((n, r) => `<div><dt>${n}</dt><dd>${(P.v || P.w)[r]}%</dd></div>`).join("")}</dl><div class="bs">${go(!i && free() ? "Bepul ochish" : `Ochish ${coin} ${P.c}`, "ct-o", i)}</div></article>`).join("")}</div><p class="pkn">Yig'ilgan kartalar: ${count()}/${CARDS.length}</p>`, "rl"); tabS()
+  X().setScreen("shop", `${shopBar(4)}<div class="pks">${PK.map((P, i) => `<article class="po" style="--c:${i ? "#d63f26" : "#1c39bb"};${im(i ? "qala" : "maktab")}"><i></i><h2>${P.n}</h2><p>${i ? `Uch karta, kamida bittasi noyob. ${left > 1 ? `Afsona chiqmasa ham, ${left}-to'plamda aniq chiqadi.` : "Shu to'plamda afsona aniq chiqadi."}` : "Uch karta. Takror kelgan karta o'yinchining kuchini +1 oshiradi."}</p><dl>${RN.slice(0, 3).map((n, r) => `<div><dt>${n}</dt><dd>${(P.v || P.w)[r]}%</dd></div>`).join("")}</dl><div class="bs">${go(!i && free() ? "Bepul ochish" : `Ochish ${coin} ${P.c}`, "ct-o", i)}</div></article>`).join("")}</div><p class="pkn">Yig'ilgan kartalar: ${count()}/${CARDS.length}</p>`, "rl"); tabS()
 }
 function open(k) {
   const P = PK[k], z = Z(); if (!P) return; if (!k && free()) K.set({ pf: 1 }); else if (!K.spend(P.c)) return;

@@ -101,7 +101,7 @@ Talablar Google sahifalarida 2026-yil 31-dekabrda tekshirildi: yangi ilovalar An
 Do'konning "Tanga" bo'limi tayyor, lekin to'lov ulanmaguncha tugmalar "Tez kunda" deb turadi. Pulni faqat Google Play qabul qiladi, o'yinning o'zi karta raqamini so'ramaydi. Sotib olingan tangaga forma, butsa, o'yinchi, kartalar, kuch va Oltin yo'l olinadi.
 
 1. Play Console'da to'lov profilini (merchant account) oching. Bank va hujjat ma'lumotlarini faqat Google sahifasida kiriting.
-2. To'rtta bir martalik mahsulot yarating. ID aynan shunday bo'lsin, narxni o'zingiz belgilaysiz:
+2. Beshta bir martalik mahsulot yarating. ID aynan shunday bo'lsin, narxni o'zingiz belgilaysiz:
 
 | ID | Tanga | Tavsiya narx |
 |---|---|---|
@@ -109,6 +109,9 @@ Do'konning "Tanga" bo'limi tayyor, lekin to'lov ulanmaguncha tugmalar "Tez kunda
 | `tanga_1200` | 1200 | $1.99 |
 | `tanga_3000` | 3000 | $3.99 |
 | `tanga_7000` | 7000 | $7.99 |
+| `boshlangich` | 1000, maxsus forma va afsonaviy o'yinchi | $0.99 |
+
+`boshlangich` har o'yinchiga bir marta ko'rinadi, olingandan keyin do'kondan yo'qoladi.
 
 3. `twa-manifest.json` da `"features": {"playBilling": {"enabled": true}}` deb yozing, keyin `bubblewrap update` va `bubblewrap build` qiling, yangi `.aab` ni yuklang.
 4. License testing ro'yxatiga o'z akkauntingizni qo'shib, avval pulsiz sinab ko'ring.

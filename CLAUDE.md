@@ -291,3 +291,10 @@ Qolgan: kurashda qo'l tegishi yarmidan kam, vaziyatga mos zarba turlari.
 - Kuch: o'yinchi 100 gacha (97 dan keyin +1 = 5 ball, `at1`), sherik ham 100 gacha (`fk-kocha.up[id]`, 40/80/140/240 tanga). `attrs` da 0.99 chegarasi faqat `extra` (o'z o'yinchisi) uchun 1.05, `sho` 1.
 - O'lchov (130 o'yin, raqib 88): 60 -> 17 %, 75 -> 33 %, 88 -> 52 %, 100 -> 66 % g'alaba. 24 o'yin kam, shovqin katta: kamida 100 o'yin.
 - Onlayn va kunlik chaqiriqda kuch hammada bir xil (`dost.js` `AT`, `m.fx`): sotilgan kuch u yerga o'tmasin.
+
+## 0.9.67: boshlang'ich to'plam, haftalik do'kon, statistika
+- `dokon.js` "Haftalik" bo'limi (`dk-h`, do'kon shu yerdan ochiladi): `hafta(w)` har dushanba (telefon soati) 1 forma, 1 butsa, 1 qahramon, 1 afsona tanlaydi, hammada bir xil. Chegirma 30 % (`nx`, `tag`) boshqa bo'limlarda ham amal qiladi. Yangi hafta belgisi: `meta.hft`.
+- Boshlang'ich to'plam: Play mahsuloti `boshlangich` (`PL.START`): 1000 tanga + `KITB` b1 forma + hali yo'q birinchi afsona. Bir marta: `meta.bsh`. Consume qilinadi, chunki Digital Goods orqali boshqacha tasdiqlab bo'lmaydi. Faqat soxta do'kon bilan sinalgan.
+- To'plar va Sevinch endi "Bezaklar" bo'limida (ichida filtr).
+- `raqam.js`: Jamoam > Statistika (`stat`), `fk-kocha.sts`, `fk-oyin` hodisasidan. Eski o'yinlardan faqat n/w/g olinadi (`n0`). Penalti dueli umumiy hisobga kirmaydi. Chala tashlangan o'yin yozilmaydi.
+- `menyu.js` `tabS` tarjimadan keyin qayta ishlaydi: matn eni o'zgaradi.
