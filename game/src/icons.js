@@ -26,7 +26,7 @@ const P = {
 
 export function icon(name, cls = '') {
   if (name === 'coin') {
-    return `<svg class="ic coin ${cls}" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="#e9a500"/><circle cx="12" cy="12" r="9" fill="#ffc933"/><circle cx="12" cy="12" r="6.9" fill="none" stroke="#ffe39a" stroke-width="1.3"/><path d="M12 7.3l1.4 3 3.2.4-2.4 2.2.7 3.2-2.9-1.7-2.9 1.7.7-3.2-2.4-2.2 3.2-.4z" fill="#b87600"/></svg>`;
+    return `<svg class="ic coin ${cls}" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11.6" fill="#b06a00"/><circle cx="12" cy="11.7" r="11" fill="#ffb60d"/><circle cx="12" cy="12" r="8.7" fill="#131416"/><path d="M12.00 8.40L12.00 5.00M8.58 10.89L5.34 9.84M9.88 14.91L7.89 17.66M14.12 14.91L16.11 17.66M15.42 10.89L18.66 9.84" stroke="#ffc21a" stroke-width="1.1"/><path d="M12.00 7.90L8.10 10.73L9.59 15.32L14.41 15.32L15.90 10.73zM12.00 5.90L9.20 5.37L9.37 3.50L14.63 3.50L14.80 5.37zM6.20 10.11L4.83 12.62L3.10 11.87L4.73 6.87L6.56 7.28zM8.41 16.94L10.37 19.01L9.13 20.42L4.87 17.33L5.83 15.72zM15.59 16.94L18.17 15.72L19.13 17.33L14.87 20.42L13.63 19.01zM17.80 10.11L17.44 7.28L19.27 6.87L20.90 11.87L19.17 12.62z" fill="#ffc21a"/><path d="M4.1 7.400a9.900 9.900 0 0 1 8.900-5.300" fill="none" stroke="#fff3bf" stroke-width="1.1" stroke-linecap="round"/></svg>`;
   }
   return `<svg class="ic ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${P[name] || ''}</svg>`;
 }

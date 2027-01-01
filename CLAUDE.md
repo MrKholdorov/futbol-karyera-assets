@@ -298,3 +298,6 @@ Qolgan: kurashda qo'l tegishi yarmidan kam, vaziyatga mos zarba turlari.
 - To'plar va Sevinch endi "Bezaklar" bo'limida (ichida filtr).
 - `raqam.js`: Jamoam > Statistika (`stat`), `fk-kocha.sts`, `fk-oyin` hodisasidan. Eski o'yinlardan faqat n/w/g olinadi (`n0`). Penalti dueli umumiy hisobga kirmaydi. Chala tashlangan o'yin yozilmaydi.
 - `menyu.js` `tabS` tarjimadan keyin qayta ishlaydi: matn eni o'zgaradi.
+
+## 0.9.68: yangi tanga
+- Tanga ko'rinishi: tilla halqa, qora markaz, futbol to'pi naqshi. Kichik belgi SVG: `icons.js` `coin` va `menyu.css` `.cn` (ikkalasi bir xil, birga o'zgartiriladi). Kattasi 3D dan chiqarilgan rasm: `/ui/tanga.webp`, do'kon uyumlari `/ui/tanga1..4.webp`. Rasm o'zgarsa, yangi nom beriladi (sw.js eskisini saqlaydi).
