@@ -353,3 +353,10 @@ Qolgan: kurashda qo'l tegishi yarmidan kam, vaziyatga mos zarba turlari.
 - `havo.js`: "", shom, tun, yom. Maydonlarga `BOR` ro'yxati. Onlaynda xona egasi tanlaydi (`cfg.hv`), sinovda `window.__hv`. Yomg'ir fizikasi `yerH`.
 - `net.js` VER=11.
 - Sinov: `tools/b25/` (qab2.sh, yuz.cjs, havo.cjs, ochiq.mjs, on_h.cjs).
+
+## 0.9.76: futbolchi uslublari, gol takrori to'rt burchakdan, qiyinlik
+- `xil.js`: har o'yinchining uslubi `XIL` (uni, tez, kuc, fin, zar, pas, dev): yurish qiyofasi, tana hajmi, fint ro'yxati, zarba turi, kompyuter qarorlari, sevimli sevinchi. `oz(at)` o'z o'yinchimiz uslubini eng baland mahoratidan topadi. `xq(p,f)` jamoa uslubiga (`ub`) qo'shiladi.
+- Gol takrori: `kamera.js` `kochaR()` (yon, holatga qarab sekin burchak, chiroyli golda yana bittasi, yakunda gol urgan odamning yuzi). Yozuv `celeF` bilan sevinchni ham qamraydi. Bosilsa o'tkaziladi. Onlaynda takror yo'q.
+- Qiyinlik: `kocha.js` `QS` (kuch), `QD` (aql), `QB` (sardor qo'shimchasi, uslubi kuchli sardorga kam). O'lchash: `node tools/b26/zina.mjs <maydon 0-9> N [k0 k1]`, N kichik bo'lsa natija 10 foizgacha sakraydi.
+- `net.js` VER=12: eski versiya bilan onlayn o'ynab bo'lmaydi.
+- Sinov: `tools/b26/` (zina, uslub, qator, gol.cjs, rp3.cjs takror yozuvi, ui.cjs ekranlar). Takror ko'chada `.rp.sk` emas `.rp.otk` sinfini ishlatadi, `.sk` boshqa joyda yashirilgan.

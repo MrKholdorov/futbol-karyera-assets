@@ -1,0 +1,4 @@
+(()=>{const g=__mt(),s=g.sim,AL=s.all.filter(q=>!q.off&&!q.gk).slice(0,8),I=["uni","tez","kuc","fin","zar","pas","dev"];s.human=0;const st=s.step.bind(s);
+import('/src/xil.js').then(X=>{AL.forEach((p,i)=>{const k=X.XIL[I[i]];if(!k)return;const d=X.boyi({e:0,tg:1,cd:1,h:1,bt:1,tr:[0,0,0,0,0,.18],u:0},I[i],(v,a,b)=>Math.max(a,Math.min(b,v)));p.dn={...p.dn,...d};p.tr=[...d.tr,d.cd,1];p.vmm=1})});
+let t=0;const V=window.__v||6.2;s.step=dt=>{t+=dt;st(dt);AL.forEach((p,i)=>{p.act=null;p.stm=p.stun=0;p.st=1;const X=-12+V*((t)%4);p.x=X+(i-3)*1.35;p.y=-2;p.vx=V;p.vy=0;p.f=0;p.tk=(p.tk||0);p.cue=null;if(i>6){p.y=70;p.x=0}});s.b.own=null;s.b.x=10;s.b.y=-60;s.b.vx=s.b.vy=0;s.all.forEach(p=>{if(p.gk)p.x=p.t?30:-30})};
+const a=g.ac[s.all.filter(q=>!q.off).indexOf(AL[3])];__cam.p=AL[3];__cam.ac=a;__cam.a=window.__ang??1.1;__cam.d=window.__dist??9;__cam.y=1.1;__cam.f=window.__fv||40})()

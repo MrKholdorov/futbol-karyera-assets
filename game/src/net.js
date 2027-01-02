@@ -2,7 +2,7 @@
    Mezbon o'yinni hisoblaydi, mehmon holatni oladi va o'z tomonidan (maydonni 180 gradus burib) ko'radi */
 const URL_="https://osvwimlggsbbbydezgeh.supabase.co",KEY="sb_publishable_chtyejLX_JyGMUeUTn4JFg_e83PyHEE",PI=Math.PI,hy=Math.hypot,cl=(v,a,b)=>Math.max(a,Math.min(b,v));
 const st=(f,ms)=>(window.__raw?window.__raw.st:setTimeout)(f,ms),now=()=>Date.now()/1e3;
-export const VER=11;
+export const VER=12;
 /* email orqali kirish (Supabase Auth) */
 export async function auth(path,a,tok){const c=new AbortController,t=setTimeout(()=>c.abort(),15000);try{const r=await fetch(`${URL_}/auth/v1/${path}`,{method:"POST",headers:{apikey:KEY,"content-type":"application/json",...(tok?{authorization:"Bearer "+tok}:{})},body:JSON.stringify(a||{}),signal:c.signal});let x=null;try{x=await r.json()}catch{}if(!r.ok){const e=new Error("auth "+(x&&(x.error_code||x.code||x.msg)||r.status));e.st=r.status;throw e}return x}finally{clearTimeout(t)}}
 /* Google Play chekini tekshiradigan server funksiyasi. Chek berilmasa: tayyorligini so'raydi */

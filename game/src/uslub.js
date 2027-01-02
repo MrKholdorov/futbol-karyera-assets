@@ -40,6 +40,6 @@ const ok=fr&&q.v<.7&&bd>(gk?17:9);let r=s.rg;s.rn=(s.rn??1+rnd(s,i)*5)-(ok?dt:0)
 if(!r&&ok&&s.rn<=0){const L=gk?GKS:bd<22?NEAR:FAR;r=s.rg={n:L[rnd(s,i)*L.length|0],t:0,w:0};s.rn=2.5+rnd(s,i)*6.5}
 if(r){r.t+=dt;const go=ok&&r.t<D[r.n];r.w+=((go?1:0)-r.w)*Math.min(1,dt*(ok?8:14));if(r.w>.01)pose2(o,r.n,r.t,ss(r.w),i,s,ball,R);else if(!go)s.rg=null}
 /* yugurishda atrofga qarash */
-const sc=fr&&q.v>1&&q.v<6.6&&bd>5&&bd<48&&!(q.sh>.1)&&!(Math.abs(q.du)>.1);s.sn_=(s.sn_??rnd(s,i)*4)-(sc?dt:0);if(s.sn_<=0){s.sn_=2.2+rnd(s,i)*4.2;s.sc_={t:0,d:.5+rnd(s,i)*.3,g:rnd(s,i)<.5?-1:1}}
+const sc=fr&&q.v>1&&q.v<6.6&&bd>5&&bd<48&&!(q.sh>.1)&&!(Math.abs(q.du)>.1);s.sn_=(s.sn_??rnd(s,i)*4)-(sc?dt:0);if(s.sn_<=0){s.sn_=(2.2+rnd(s,i)*4.2)*(q.tr&&q.tr[7]||1);s.sc_={t:0,d:.5+rnd(s,i)*.3,g:rnd(s,i)<.5?-1:1}}
 const c=s.sc_;if(c){c.t+=dt;const u=env(c.t,c.d,.16,.18)*(sc?1:0);s.su=(s.su||0)+(u*c.g-(s.su||0))*Math.min(1,dt*18);if(c.t>c.d+.25)s.sc_=null}else s.su=(s.su||0)*(1-Math.min(1,dt*12));
 if(Math.abs(s.su)>.01){const h=s.hy||0,y=cl(h+s.su*1.05,-1.25,1.25)-h;add(o,2,0,y*.85,0);add(o,1,0,y*.18,0)}}
