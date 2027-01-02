@@ -38,7 +38,6 @@ if(K&&K.lv&&K.k!==undefined&&(k==="shot"||k==="long")){const w=ss((K.t-K.k-.05)/
 /* joyidan otilish: gavda ~35 gradusdan oshmaydi, bosh oldinga qaraydi */
 if(s.mv&&s.mv.n==="go"){const w=ss((s.mv.t-.48)/.16);o.q[0].premultiply(e(-.1*w));o.q[1].premultiply(e(-.34*w));o.q[2].premultiply(e(.2*w))}
 /* ko'krak bilan qabul: orqaga yengil yoy, tizzalar yumshoq */
-if(q.cue==="chest"&&!k){const u=Math.sin(PI*cl(q.cu/.5));o.q[1].premultiply(e(.36*u));o.q[2].premultiply(e(-.2*u));for(const z of[7,9])o.q[z].premultiply(e(-.14*u));for(const z of[8,10])o.q[z].multiply(e(.2*u));o.p.y-=.03*u}
 /* podkat: sirpanish davomida gavda ochilib boradi, orqa qo'l maysada sudraladi, oldingi qo'l muvozanatda */
 if(k==="slide"&&q.at<.75){const t=q.at,u=ss((t-.12)/.42)*(1-ss((t-.6)/.15)),j=Math.sin(t*31)*.025*u;o.q[1].premultiply(e(.17*u+j,-.2*u,0));o.q[2].premultiply(e(-.1*u-j,.16*u,0));o.q[3].premultiply(e(.22*u,0,-.12*u));o.q[5].premultiply(e(.12*u,0,.1*u))}
 /* bosh bilan zarba: bel bukilmaydi, bo'yin va ko'krak uradi, ko'z to'pda */

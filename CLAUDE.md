@@ -344,3 +344,12 @@ Qolgan: kurashda qo'l tegishi yarmidan kam, vaziyatga mos zarba turlari.
 - O'yin to'xtaganda odamlar orasi kamida 1 m.
 - `net.js` VER=10: eski versiya bilan onlayn o'ynab bo'lmaydi.
 - Sinov: `tools/b24/` (kin, jav, lab.sh, fol.sh, top.sh, rec2.cjs oyoq sirpanishi, ku.sh).
+
+## 0.9.75: kurash, qabul, sheriklar aqli, yuz ifodalari, ob-havo
+- `kurash.js`: turtkidan keyin gavda tebranishi (`chayqal`), podkat ustidan sakrash (`oshish`), yelka orqali dumalash (`dumala`).
+- Qabul: `sim.js` `receive()` to'p tanaga yetganda qaysi balandlikda bo'lishini hisoblab chest/thigh/toe tanlaydi, `havo()` to'p yo'lini beradi, `qabul.js` pozani, `feet.js` (`rcv`) oyoqni to'pga olib boradi. Xato ehtimoli `trap()` da `dri` ga bog'liq. Davomiylik `QD` da.
+- `aql.js` `bosh()`: bo'sh joyni qidiradi (kim birinchi yetadi, pas yo'li, xG). Uchinchi sherik yugurishi `b.pv_.z`.
+- `mimika.js` + `yuz.js` `EM`: zor, nafas, afsus, ogriq, sad, joy, shout. Uzoqdan ko'rinmasa yasalmaydi.
+- `havo.js`: "", shom, tun, yom. Maydonlarga `BOR` ro'yxati. Onlaynda xona egasi tanlaydi (`cfg.hv`), sinovda `window.__hv`. Yomg'ir fizikasi `yerH`.
+- `net.js` VER=11.
+- Sinov: `tools/b25/` (qab2.sh, yuz.cjs, havo.cjs, ochiq.mjs, on_h.cjs).

@@ -1,0 +1,26 @@
+/* Ob-havo va kun vaqti: "" asl holat, "shom" kun botishi, "tun" kechqurun chiroqlar, "yom" yomg'ir.
+   Onlayn o'yinda xona egasi tanlaydi va ikkala telefonga bir xil boradi. */
+import*as T from"three";
+const BOR={hovli:["shom","tun","yom"],maktab:["shom","tun","yom"],metro:["shom","tun","yom"],bozor:["tun","yom"],qala:["shom","yom"],koprik:["yom"],tom:["shom","yom"],plyaj:["shom"],qor:[],rasta:[]};
+export const havoOk=(id,h)=>(BOR[id]||[]).includes(h)?h:"";
+export const havoTanla=(id,r=Math.random())=>{const L=BOR[id]||[];if(!L.length||r<.4)return"";return L[Math.min(L.length-1,(r-.4)/.6*L.length|0)]};
+const NOM={shom:"Kun botishi",tun:"Kechqurun",yom:"Yomg'ir: to'p sirg'aladi"};
+/* yomg'irda to'p yerda uzoqroq sirg'aladi va pastroq sakraydi */
+export const yerH=(fz,h)=>h==="yom"?{rc:(fz&&fz.rc||1.5)*.7,e:(fz&&fz.e||.57)*.86,f:Math.max(1.1,fz&&fz.f||1)}:fz;
+const mx=(a,b,k)=>"#"+new T.Color(a).lerp(new T.Color(b),k).getHexString();
+export function havoli(C,h){if(!h)return C;const o={...C,hv:h,ft:NOM[h],ff:C.fz?C.ft:null};
+if(h==="shom")return{...o,day:1,sky:["#34477f","#e58f68","#ffc680"],sun:[-27,8.6,8.5,"#ffa763",3.9],hemi:["#f7dccf","#8f7468",1.75],fog:["#dca07c",Math.min(C.fog[1],60),Math.max(C.fog[2],190)]};
+if(h==="tun")return{...o,day:0,sky:["#070d24","#1d2a5c","#5a4a78"],sun:[-10,27,12,"#ffe6bd",3],hemi:["#7486e0","#2e2a3c",.92],fog:["#171f42",50,180]};
+const d=C.day||C.id==="qala"||C.id==="bozor";return{...o,day:C.id==="bozor"||C.id==="qala"?0:C.day,g:mx(C.g,"#1c222a",.34),sky:d?["#5d6a78","#8e9aa5","#aeb5b9"]:C.sky.map(c=>mx(c,"#2a303c",.45)),sun:[-8,30,9,d?"#dbe4ee":C.sun[3],d?1.25:C.sun[4]*.85],hemi:d?["#cbd6e2","#5f5f60",1.7]:[C.hemi[0],C.hemi[1],C.hemi[2]],fog:[d?"#98a3ac":mx(C.fog[0],"#2a303c",.3),Math.min(34,C.fog[1]),Math.min(130,C.fog[2])]}}
+/* ho'l yer: to'qroq, yaltiroq, ko'lmaklarda osmon aks etadi */
+export function hol(m,C){m.color.multiplyScalar(.66);if(!m.isMeshStandardMaterial)return m;m.roughness=.36;const c=new T.Color(C.sky[1]),s=new T.Color(C.sky[2]);m.onBeforeCompile=a=>{a.uniforms.hs0={value:c};a.uniforms.hs1={value:s};a.vertexShader=a.vertexShader.replace("#include <common>","#include <common>\nvarying vec3 hw;").replace("#include <begin_vertex>","#include <begin_vertex>\nhw=(modelMatrix*vec4(position,1.)).xyz;");
+a.fragmentShader=a.fragmentShader.replace("#include <common>",`#include <common>
+varying vec3 hw;uniform vec3 hs0,hs1;float hh(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5);}float hn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hh(i),hh(i+vec2(1,0)),f.x),mix(hh(i+vec2(0,1)),hh(i+vec2(1,1)),f.x),f.y);}
+float kol(){return smoothstep(.57,.7,hn(hw.xz*.34)*.7+hn(hw.xz*1.15+7.)*.3);}`).replace("#include <roughnessmap_fragment>","float roughnessFactor=mix(roughness,.12,kol());").replace("#include <opaque_fragment>",`{vec3 vd=normalize(cameraPosition-hw);float fr=pow(1.-clamp(vd.y,0.,1.),3.);float k=kol();outgoingLight=mix(outgoingLight*(1.-.25*k),mix(hs1,hs0,clamp(vd.y*1.4,0.,1.)),clamp(.05+.3*fr+k*(.09+.5*fr),0.,.62));}
+#include <opaque_fragment>`)};m.customProgramCacheKey=()=>"hol";return m}
+/* yomg'ir tomchilari va yerdagi sachrashlar */
+export function yomgir(S,low){const n=low?380:1000,P=new Float32Array(n*6),K=new Float32Array(n*4);for(let i=0;i<n;i++){const x=Math.random()*60-30,y=Math.random()*14,z=Math.random()*46-24,k=Math.random();P.set([x,y,z,x,y,z],i*6);K.set([k,0,k,1],i*4)}
+const tm=()=>performance.now()/1e3%3600,g=new T.BufferGeometry;g.setAttribute("position",new T.BufferAttribute(P,3));g.setAttribute("k",new T.BufferAttribute(K,2));
+const m=new T.LineSegments(g,new T.ShaderMaterial({uniforms:{t:{value:0}},transparent:true,depthWrite:false,vertexShader:"attribute vec2 k;uniform float t;varying float a;void main(){vec3 p=position;float v=13.+4.*k.x;p.y=mod(p.y-t*v,14.);p.x+=p.y*.1;p.y+=k.y*(.42+.25*k.x);p.x+=k.y*.05;vec4 q=modelViewMatrix*vec4(p,1.);a=(1.-k.y*.85)*smoothstep(1.2,4.,-q.z)*(.42+.3*k.x);gl_Position=projectionMatrix*q;}",fragmentShader:"varying float a;void main(){gl_FragColor=vec4(.86,.91,.97,a);}"}));m.frustumCulled=false;m.renderOrder=6;m.onBeforeRender=()=>{m.material.uniforms.t.value=tm()};S.add(m);
+const N=low?70:190,Q=new Float32Array(N*3);for(let i=0;i<N;i++)Q.set([Math.random(),Math.random(),Math.random()],i*3);const h=new T.BufferGeometry;h.setAttribute("position",new T.BufferAttribute(Q,3));
+const s=new T.Points(h,new T.ShaderMaterial({uniforms:{t:{value:0},s:{value:400}},transparent:true,depthWrite:false,vertexShader:"uniform float t,s;varying float u;void main(){float c=t*(2.2+position.z)+position.x*9.;u=fract(c);vec2 r=fract(sin(vec2(floor(c)+position.y*91.,floor(c)*1.7+position.x*57.))*vec2(4375.5,2719.3));vec4 q=modelViewMatrix*vec4(r.x*42.-21.,.03,r.y*26.-13.,1.);gl_Position=projectionMatrix*q;gl_PointSize=min(14.,s*(.05+.2*u)/max(1.,-q.z));}",fragmentShader:"varying float u;void main(){vec2 p=(gl_PointCoord-.5)*vec2(1.,2.2);float d=length(p);float a=smoothstep(.5,.42,d)*smoothstep(.26,.4,d)*(1.-u)*.5;if(a<.01)discard;gl_FragColor=vec4(.9,.95,1.,a);}"}));s.frustumCulled=false;s.renderOrder=3;s.onBeforeRender=(r,_,c)=>{const q=s.material.uniforms;q.t.value=tm();q.s.value=r.domElement.height/2*c.projectionMatrix.elements[5]};S.add(s)}
